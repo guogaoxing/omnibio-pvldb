@@ -1,0 +1,39 @@
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.venv/
+venv/
+
+# LaTeX build intermediates (keep compiled main.pdf, sources, tables, figures)
+latex/*.aux
+latex/*.bbl
+latex/*.blg
+latex/*.log
+latex/*.out
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.synctex.gz
+latex/*.toc
+latex/figures/*.aux
+latex/figures/*.log
+latex/archive_research12p/
+
+# Large binary data / temporary scratch (never push >100MB Parquets or raw dumps)
+*.parquet
+*.dmp
+*.dmp.gz
+*.tar.gz
+*.zip
+tmp/
+_tmp*/
+tests/_pdf_preview/
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

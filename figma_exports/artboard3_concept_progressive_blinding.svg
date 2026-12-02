@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="520" viewBox="0 0 1440 520" fill="none">
+  <title>Concept B — Progressive Side-Channel Coarsening (L0 → L2b → L3)</title>
+  <rect id="Canvas_Background" x="0" y="0" width="1440" height="520" fill="#FFFFFF"/>
+
+  <text x="36" y="42" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1B365D">Progressive Side-Channel Blinding &amp; Privacy–Utility Pareto (Exp 3B)</text>
+  <text x="36" y="65" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#475569">Closing HTS Assay Fingerprints While Retaining 99.39% Macro ML ρ and Lifting Unseen-Antigen Antibody Ranking (+0.0273)</text>
+  <g id="Tier_L0">
+    <rect x="36" y="106" width="248" height="374" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+    <path d="M 44 106 H 276 A 8 8 0 0 1 284 114 V 142 H 36 V 114 A 8 8 0 0 1 44 106 Z" fill="#B91C1C"/>
+    <text x="47" y="129.8" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#FFFFFF">L0: Unblinded Raw</text>
+    <rect x="209.0" y="114.0" width="66.0" height="20" rx="4" fill="#FEF2F2"/>
+    <text x="242.0" y="127.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#B91C1C">Baseline</text>
+    <text x="48" y="164.0" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Raw identifiers intact:</text>
+    <text x="48" y="181.2" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• UniProt / PDB / URLs</text>
+    <text x="48" y="198.4" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Authors / Titles / Labs</text>
+    <text x="48" y="215.6" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Fine assay strings</text>
+    <text x="48" y="239.3" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Direct MI Leakage:</text>
+    <text x="48" y="256.5" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Full identity exposure</text>
+    <text x="48" y="273.7" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Random split inflates</text>
+    <text x="48" y="290.9" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">ML ρ by +0.18 to +0.36!</text>
+    <rect x="46" y="446" width="228" height="24" rx="4" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
+    <text x="160.0" y="461.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#B91C1C">UNSAFE (Leakage)</text>
+  </g>
+  <g id="Tier_L1">
+    <rect x="316" y="106" width="248" height="374" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+    <path d="M 324 106 H 556 A 8 8 0 0 1 564 114 V 142 H 316 V 114 A 8 8 0 0 1 324 106 Z" fill="#92400E"/>
+    <text x="327" y="129.8" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#FFFFFF">L1: 9-Col Wipe</text>
+    <rect x="482.5" y="114.0" width="72.5" height="20" rx="4" fill="#FDE7C8"/>
+    <text x="518.8" y="127.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#92400E">0 nats MI</text>
+    <text x="328" y="164.0" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Prop. 1 Erasure:</text>
+    <text x="328" y="181.2" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Bijective TGT_/ORG_</text>
+    <text x="328" y="198.4" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• 9 metadata cols → &quot;&quot;</text>
+    <text x="328" y="215.6" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• 0 leaks / 104.8M cells</text>
+    <text x="328" y="239.3" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Residual Side-Channel:</text>
+    <text x="328" y="256.5" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Lab Re-ID: 97.2%</text>
+    <text x="328" y="273.7" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Tgt Re-ID: 55.9%</text>
+    <text x="328" y="290.9" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Macro ρ: 0.4967</text>
+    <rect x="326" y="446" width="228" height="24" rx="4" fill="#FEF8F0" stroke="#B45309" stroke-width="1"/>
+    <text x="440.0" y="461.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#92400E">HTS Lab Fingerprint</text>
+  </g>
+  <g id="Tier_L2a">
+    <rect x="596" y="106" width="248" height="374" rx="8" fill="#FFFFFF" stroke="#335C85" stroke-width="1.6"/>
+    <path d="M 604 106 H 836 A 8 8 0 0 1 844 114 V 142 H 596 V 114 A 8 8 0 0 1 604 106 Z" fill="#335C85"/>
+    <text x="607" y="129.8" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#FFFFFF">L2a: Assay Coarsen</text>
+    <rect x="756.0" y="114.0" width="79.0" height="20" rx="4" fill="#DCE7F3"/>
+    <text x="795.5" y="127.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1B365D">81 → 4 cls</text>
+    <text x="608" y="164.0" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Vocabulary Coarsening:</text>
+    <text x="608" y="181.2" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Method 81 → 4 classes</text>
+    <text x="608" y="198.4" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Metric 18 → 4 classes</text>
+    <text x="608" y="215.6" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Summary 459 → 8</text>
+    <text x="608" y="232.8" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Scrub binder sub-tags</text>
+    <text x="608" y="256.5" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Privacy / Utility:</text>
+    <text x="608" y="273.7" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Lab Re-ID: 91.6%</text>
+    <text x="608" y="290.9" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Tgt Re-ID: 47.4%</text>
+    <text x="608" y="308.1" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Macro ρ: 0.4836</text>
+    <rect x="606" y="446" width="228" height="24" rx="4" fill="#F2F6FA" stroke="#335C85" stroke-width="1"/>
+    <text x="720.0" y="461.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1B365D">99.7% ML Retained</text>
+  </g>
+  <g id="Tier_L2b">
+    <rect x="876" y="106" width="248" height="374" rx="8" fill="#EFF8F7" stroke="#0E625B" stroke-width="1.6"/>
+    <path d="M 884 106 H 1116 A 8 8 0 0 1 1124 114 V 142 H 876 V 114 A 8 8 0 0 1 884 106 Z" fill="#0E625B"/>
+    <text x="887" y="129.8" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#FFFFFF">L2b: Recommended</text>
+    <rect x="1029.5" y="114.0" width="85.5" height="20" rx="4" fill="#D4EFEA"/>
+    <text x="1072.2" y="127.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0E625B">Pareto Opt.</text>
+    <text x="888" y="164.0" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">L2a + Physics Buckets:</text>
+    <text x="888" y="181.2" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Drop merged summary</text>
+    <text x="888" y="198.4" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Temp → 3 regimes</text>
+    <text x="888" y="215.6" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Quantize readouts/cnts</text>
+    <text x="888" y="239.3" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Excess Re-ID Slashed:</text>
+    <text x="888" y="256.5" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Target: −78.3% excess</text>
+    <text x="888" y="273.7" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Lab: −65.1% excess</text>
+    <text x="888" y="290.9" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Macro ρ: 0.4936 (99.4%)</text>
+    <text x="888" y="308.1" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Ab ρ: +0.0273 LIFT!</text>
+    <rect x="886" y="446" width="228" height="24" rx="4" fill="#0E625B" stroke="#0E625B" stroke-width="1"/>
+    <text x="1000.0" y="461.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">BEST PARETO TIER</text>
+  </g>
+  <g id="Tier_L3">
+    <rect x="1156" y="106" width="248" height="374" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+    <path d="M 1164 106 H 1396 A 8 8 0 0 1 1404 114 V 142 H 1156 V 114 A 8 8 0 0 1 1164 106 Z" fill="#94A3B8"/>
+    <text x="1167" y="129.8" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#FFFFFF">L3: Seq-Only Floor</text>
+    <rect x="1339.0" y="114.0" width="56.0" height="20" rx="4" fill="#FFFFFF"/>
+    <text x="1367.0" y="127.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#475569">Floor</text>
+    <text x="1168" y="164.0" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">All assay/physics wiped:</text>
+    <text x="1168" y="181.2" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Sequence / SMILES only</text>
+    <text x="1168" y="198.4" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Modality token only</text>
+    <text x="1168" y="222.1" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">Empirical Floor:</text>
+    <text x="1168" y="239.3" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Lab Re-ID: 33.5%</text>
+    <text x="1168" y="256.5" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Tgt Re-ID: 14.0%</text>
+    <text x="1168" y="273.7" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• Macro ρ: 0.4972</text>
+    <text x="1168" y="290.9" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="11.3" fill="#475569">• ARI = NMI = 1.000</text>
+    <rect x="1166" y="446" width="228" height="24" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1280.0" y="461.8" text-anchor="middle" font-family="Inter, 'Linux Biolinum O', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#475569">Modality Floor Only</text>
+  </g>
+  <g id="Blinding_Arrows">
+    <path d="M 284.0 292.0 L 307.5 292.0" stroke="#1B365D" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <polygon points="314.0,292.0 305.0,296.2 305.0,287.8" fill="#1B365D"/>
+    <path d="M 564.0 292.0 L 587.5 292.0" stroke="#1B365D" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <polygon points="594.0,292.0 585.0,296.2 585.0,287.8" fill="#1B365D"/>
+    <path d="M 844.0 292.0 L 867.5 292.0" stroke="#0E625B" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <polygon points="874.0,292.0 865.0,296.2 865.0,287.8" fill="#0E625B"/>
+    <path d="M 1124.0 292.0 L 1147.5 292.0" stroke="#1B365D" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <polygon points="1154.0,292.0 1145.0,296.2 1145.0,287.8" fill="#1B365D"/>
+  </g>
+</svg>

@@ -1,0 +1,361 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{anyfontsize}
+\usepackage[tt=false]{libertine}
+\usepackage[varqu,varl,scale=0.92]{inconsolata}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds, decorations.pathreplacing}
+
+% --- Cohesive PVLDB Vol. 20 / SIGMOD Systems Palette (restrained 2-hue + warm governance) ---
+\definecolor{navyDark}{HTML}{1B365D}
+\definecolor{navyMid}{HTML}{335C85}
+\definecolor{navyLight}{HTML}{5C8EB8}
+\definecolor{navyFill}{HTML}{F2F6FA}
+\definecolor{navyTint}{HTML}{DCE7F3}
+
+\definecolor{tealDark}{HTML}{0E625B}
+\definecolor{tealMid}{HTML}{1F8A7E}
+\definecolor{tealFill}{HTML}{EFF8F7}
+\definecolor{tealTint}{HTML}{D4EFEA}
+
+\definecolor{amberDark}{HTML}{92400E}
+\definecolor{amberMid}{HTML}{B45309}
+\definecolor{amberFill}{HTML}{FEF8F0}
+\definecolor{amberTint}{HTML}{FDE7C8}
+
+\definecolor{crimson}{HTML}{B91C1C}
+\definecolor{crimsonBg}{HTML}{FEF2F2}
+
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{subink}{HTML}{334155}
+\definecolor{muted}{HTML}{475569}
+\definecolor{slateLine}{HTML}{94A3B8}
+\definecolor{panelBg}{HTML}{F8FAFC}
+\definecolor{panelBorder}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1.00cm, y=1.00cm,
+  font=\sffamily\fontsize{6.2}{7.3}\selectfont,
+  >=Stealth,
+  card/.style={
+    draw=#1, line width=0.68pt, rounded corners=2.4pt,
+    fill=white, inner sep=0pt
+  },
+  subcard/.style={
+    draw=#1, line width=0.48pt, rounded corners=1.6pt,
+    inner sep=0pt
+  },
+  flow/.style={
+    ->, line width=0.85pt, draw=navyDark, rounded corners=2.2pt
+  },
+  tflow/.style={
+    ->, line width=0.88pt, draw=tealDark, rounded corners=2.2pt
+  },
+  rflow/.style={
+    ->, line width=0.88pt, draw=crimson, rounded corners=2.2pt
+  },
+  aflow/.style={
+    ->, line width=0.85pt, draw=amberMid, rounded corners=2.2pt
+  },
+  tag/.style={
+    font=\sffamily\bfseries\fontsize{5.1}{5.8}\selectfont,
+    inner xsep=2.4pt, inner ysep=1.1pt, rounded corners=1.2pt
+  },
+  hdr/.style={
+    font=\sffamily\bfseries\fontsize{6.35}{7.2}\selectfont, text=white
+  },
+  subtxt/.style={
+    font=\sffamily\fontsize{5.2}{6.3}\selectfont, text=muted
+  },
+  pill/.style={
+    rounded corners=1.5pt, line width=0.45pt,
+    inner xsep=3.2pt, inner ysep=1.3pt,
+    font=\sffamily\bfseries\fontsize{5.05}{5.65}\selectfont
+  }
+]
+
+% ==========================================================================
+% CANVAS: ~18.9 cm x 6.3 cm (aspect ratio ~2.97; scales cleanly to 0.90\textwidth)
+% Zero crossing edges; zero clipped text; SIGMOD / PVLDB Best-Paper hierarchy
+% ==========================================================================
+
+% Subtle rotated left-margin layer rails
+\node[rotate=90, anchor=center, font=\sffamily\bfseries\fontsize{5.3}{5.9}\selectfont, text=slateLine]
+  at (-0.28, 4.46) {CURATION PIPELINE};
+\node[rotate=90, anchor=center, font=\sffamily\bfseries\fontsize{5.3}{5.9}\selectfont, text=slateLine]
+  at (-0.28, 0.98) {PHYSICS \& AUDIT};
+
+% ==========================================================================
+% BAND 1 (TOP): SOURCES -> COMPOSABLE ENGINE (OP 1..5) -> V4 LAKEHOUSE
+% y = 2.76 .. 6.26
+% ==========================================================================
+
+% --- 1A. Raw Scientific Sources (x = 0.00 .. 2.70, y = 2.76 .. 6.02) ---
+\draw[card=navyMid, fill=panelBg] (0.00, 2.76) rectangle (2.70, 6.02);
+\fill[navyDark, rounded corners=2pt] (0.00, 5.62) rectangle (2.70, 6.02);
+\fill[navyDark] (0.00, 5.62) rectangle (2.70, 5.74);
+\node[anchor=west, hdr] at (0.11, 5.82) {Raw Sources};
+\node[anchor=east, tag, fill=navyTint, text=navyDark] at (2.60, 5.82) {114 sets};
+
+% Mini stacked source file icons
+\foreach \dx/\dy in {0.10/0.10, 0.05/0.05, 0.00/0.00} {
+  \draw[draw=slateLine, fill=white, line width=0.42pt, rounded corners=0.9pt]
+    (0.14+\dx, 4.78+\dy) rectangle (2.46+\dx, 5.38+\dy);
+}
+\node[align=center, font=\sffamily\bfseries\fontsize{5.1}{5.9}\selectfont, text=navyDark]
+  at (1.30, 5.18) {19\,GB \texttt{.dmp.gz} $\cdot$ 16.4K pat};
+\node[align=center, font=\sffamily\fontsize{4.9}{5.6}\selectfont, text=muted]
+  at (1.30, 4.94) {6 modalities $\cdot$ 4 jurisdictions};
+
+\node[anchor=north west, subtxt, align=left] at (0.11, 4.65)
+  {$\bullet$\,ChEMBL 37 MySQL stream\\
+   $\bullet$\,BindingDB / BioLiP / PDB\\
+   $\bullet$\,HTS Display \& NGS reads\\
+   \phantom{$\bullet$\,}(AlphaSeq, Tite-Seq, etc.)\\
+   $\bullet$\,US/EP/CN/WO Patents\\
+   \phantom{$\bullet$\,}(HTML/CALS, ST.25/26)};
+
+% --- 1B. Domain-Agnostic Composable Engine Zone (x = 3.00 .. 15.56, y = 2.76 .. 6.26) ---
+\draw[draw=navyMid!70, densely dashed, line width=0.68pt, rounded corners=2.8pt, fill=panelBg]
+  (3.00, 2.76) rectangle (15.56, 6.26);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{6.5}{7.3}\selectfont, text=navyDark]
+  at (3.15, 6.06) {Domain-Agnostic Composable Curation Engine (\texttt{omnibio\_sys} $\cdot$ 6,623 LOC)};
+\node[anchor=east, tag, fill=tealTint, text=tealDark]
+  at (15.42, 6.06) {Pandas or Hybrid DuckDB 2.0};
+
+% --- 5 Streaming Operators inside Engine (y = 2.90 .. 5.84; w = 2.24; gap = 0.26) ---
+% Op 1: StreamIngest (x = 3.14 .. 5.38)
+\draw[card=navyMid, fill=white] (3.14, 2.90) rectangle (5.38, 5.84);
+\fill[navyDark, rounded corners=2pt] (3.14, 5.46) rectangle (5.38, 5.84);
+\fill[navyDark] (3.14, 5.46) rectangle (5.38, 5.58);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=white]
+  at (3.23, 5.65) {Op 1: StreamIngest};
+\node[anchor=north west, subtxt, align=left] at (3.23, 5.36)
+  {Arrow \texttt{iter\_batches}\\
+   Zero-unpack \texttt{.gz}/\texttt{.dmp}\\
+   $O(1)$ RAM, 0\,MB temp\\[2.5pt]
+   Parallel SMILES cache\\
+   12\,B hash (1.5M cap)\\[2.5pt]
+   128-bit exact dedup};
+\draw[draw=navyMid!45, fill=navyFill, rounded corners=1.2pt, line width=0.4pt]
+  (3.24, 3.00) rectangle (5.28, 3.30);
+\node[font=\sffamily\bfseries\fontsize{4.95}{5.5}\selectfont, text=navyDark]
+  at (4.26, 3.15) {30.7K SMILES/s ($W{=}8$)};
+
+% Op 2: PhysicsExtract (x = 5.64 .. 7.88)
+\draw[card=tealDark, fill=white] (5.64, 2.90) rectangle (7.88, 5.84);
+\fill[tealDark, rounded corners=2pt] (5.64, 5.46) rectangle (7.88, 5.84);
+\fill[tealDark] (5.64, 5.46) rectangle (7.88, 5.58);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=white]
+  at (5.73, 5.65) {Op 2: PhysicsExtract};
+\node[anchor=north west, subtxt, align=left] at (5.73, 5.36)
+  {Dense 2D HTML/CALS\\
+   \texttt{colspan} (16-lvl) grid\\[2.5pt]
+   Cross-table VH/VL join\\
+   (ST.25/ST.26 cascade)\\[2.5pt]
+   Pluggable $\Sigma_{\mathrm{phys}}$ rules:\\
+   LC-MS, SMARTS, \texttt{2-SH}};
+\draw[draw=tealMid!55, fill=tealFill, rounded corners=1.2pt, line width=0.4pt]
+  (5.74, 3.00) rectangle (7.78, 3.30);
+\node[font=\sffamily\bfseries\fontsize{4.95}{5.5}\selectfont, text=tealDark]
+  at (6.76, 3.15) {99.86\% P $\cdot$ 0.16\,s/pat};
+
+% Op 3: ResolveLineage (x = 8.14 .. 10.38)
+\draw[card=navyMid, fill=white] (8.14, 2.90) rectangle (10.38, 5.84);
+\fill[navyMid, rounded corners=2pt] (8.14, 5.46) rectangle (10.38, 5.84);
+\fill[navyMid] (8.14, 5.46) rectangle (10.38, 5.58);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=white]
+  at (8.22, 5.65) {Op 3: ResolveLineage};
+\node[anchor=north west, subtxt, align=left] at (8.23, 5.36)
+  {Multi-hop primary DAG\\
+   $G_{\mathrm{prov}}$ (174.7K refs)\\[2.5pt]
+   8-stage orphan rescue\\
+   RSID/Doc $\to$ PMID/DOI\\[2.5pt]
+   Anti-aggregator \&\\
+   depositor sanitizer};
+\draw[draw=navyMid!45, fill=navyFill, rounded corners=1.2pt, line width=0.4pt]
+  (8.24, 3.00) rectangle (10.28, 3.30);
+\node[font=\sffamily\bfseries\fontsize{4.95}{5.5}\selectfont, text=navyDark]
+  at (9.26, 3.15) {99.96\% primary attrib.};
+
+% Op 4: PartitionDedup (x = 10.64 .. 12.88) — with inline B=16 Bucket Schematic!
+\draw[card=navyDark, fill=white] (10.64, 2.90) rectangle (12.88, 5.84);
+\fill[navyDark, rounded corners=2pt] (10.64, 5.46) rectangle (12.88, 5.84);
+\fill[navyDark] (10.64, 5.46) rectangle (10.64+2.24, 5.58);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=white]
+  at (10.72, 5.65) {Op 4: PartitionDedup};
+
+% Inline mini B=16 BLAKE2b Bucket Strip (y = 4.92 .. 5.36)
+\node[anchor=west, font=\sffamily\bfseries\fontsize{4.85}{5.3}\selectfont, text=navyDark]
+  at (10.74, 5.33) {$\kappa(r)$ hash ($B{=}16$):};
+\foreach \i/\lbl/\fc in {0/{$b_0$}/navyTint, 1/{$b_1$}/navyFill, 2/{$\cdots$}/white, 3/{$b_{15}$}/tealTint} {
+  \pgfmathsetmacro{\bx}{10.74 + \i * 0.515}
+  \draw[draw=navyMid!70, fill=\fc, rounded corners=0.9pt, line width=0.4pt]
+    (\bx, 4.92) rectangle (\bx+0.47, 5.20);
+  \node[font=\sffamily\bfseries\fontsize{4.85}{5.2}\selectfont, text=ink]
+    at (\bx+0.235, 5.06) {\lbl};
+}
+\node[anchor=north west, subtxt, align=left] at (10.73, 4.84)
+  {In-bucket DuckDB 2.0\\
+   (or Pandas) at $N/16$\\[2.2pt]
+   7-tuple lattice $\mathcal{L}_F$\\
+   \texttt{SCFAM} + geom.\ mean\\
+   2.39\,GiB bucket scratch};
+\draw[draw=tealMid!60, fill=tealFill, rounded corners=1.2pt, line width=0.4pt]
+  (10.74, 3.00) rectangle (12.78, 3.30);
+\node[font=\sffamily\bfseries\fontsize{4.95}{5.5}\selectfont, text=tealDark]
+  at (11.76, 3.15) {265.7\,s $\cdot$ 3.96\,GiB RSS};
+
+% Op 5: FreezeBlind (x = 13.14 .. 15.38)
+\draw[card=tealMid, fill=white] (13.14, 2.90) rectangle (15.38, 5.84);
+\fill[tealMid, rounded corners=2pt] (13.14, 5.46) rectangle (15.38, 5.84);
+\fill[tealMid] (13.14, 5.46) rectangle (15.38, 5.58);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=white]
+  at (13.23, 5.65) {Op 5: FreezeBlind};
+\node[anchor=north west, subtxt, align=left] at (13.23, 5.36)
+  {Append-only bijection $\Phi$\\
+   \texttt{TGT\_}/\texttt{SRC\_}/\texttt{ORG\_}/\texttt{DS\_}\\[2.5pt]
+   Zero-drift hard abort\\
+   Inc.\ $\Delta$: 99.997\% skip\\[2.5pt]
+   Progressive coarsening:\\
+   \texttt{L1} wipe $\to$ \texttt{L2b} buckets};
+\draw[draw=navyMid!45, fill=navyFill, rounded corners=1.2pt, line width=0.4pt]
+  (13.24, 3.00) rectangle (15.28, 3.30);
+\node[font=\sffamily\bfseries\fontsize{4.95}{5.5}\selectfont, text=navyDark]
+  at (14.26, 3.15) {Inc.\ $\Delta$: 45.2\,s (0 drift)};
+
+% Horizontal pipeline flow arrows (y = 4.35)
+\draw[flow] (2.70, 4.35) -- (3.12, 4.35);
+\draw[flow] (5.38, 4.35) -- (5.62, 4.35);
+\draw[flow] (7.88, 4.35) -- (8.12, 4.35);
+\draw[flow] (10.38, 4.35) -- (10.62, 4.35);
+\draw[flow] (12.88, 4.35) -- (13.12, 4.35);
+
+% --- 1C. Verified V4 Lakehouse (x = 15.86 .. 18.60, y = 2.76 .. 6.02) ---
+\draw[card=tealDark, fill=tealFill!45!white] (15.86, 2.76) rectangle (18.60, 6.02);
+\fill[tealDark, rounded corners=2pt] (15.86, 5.62) rectangle (18.60, 6.02);
+\fill[tealDark] (15.86, 5.62) rectangle (18.60, 5.74);
+\node[anchor=west, hdr] at (15.97, 5.82) {V4 Lakehouse};
+\node[anchor=east, tag, fill=tealTint, text=tealDark] at (18.50, 5.82) {ZSTD-3};
+
+% 3 Stacked Parquet tier cards inside V4 Lakehouse
+\draw[subcard=navyMid, fill=white] (15.98, 4.86) rectangle (18.48, 5.50);
+\node[anchor=north west, font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=navyDark]
+  at (16.06, 5.44) {Unified (\texttt{39 col})};
+\node[anchor=north west, font=\sffamily\fontsize{5.0}{5.8}\selectfont, text=muted]
+  at (16.06, 5.17) {14.14M rows $\cdot$ 540\,MB};
+
+\draw[subcard=navyDark, fill=navyFill] (15.98, 4.10) rectangle (18.48, 4.74);
+\node[anchor=north west, font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=navyDark]
+  at (16.06, 4.68) {Pair-Unique (\texttt{44 col})};
+\node[anchor=north west, font=\sffamily\fontsize{5.0}{5.8}\selectfont, text=muted]
+  at (16.06, 4.41) {11.65M pairs $\cdot$ 1.15\,GB};
+
+\draw[subcard=tealDark, fill=white] (15.98, 3.34) rectangle (18.48, 3.98);
+\node[anchor=north west, font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=tealDark]
+  at (16.06, 3.92) {Blinded (\texttt{L1} / \texttt{L2b})};
+\node[anchor=north west, font=\sffamily\fontsize{5.0}{5.8}\selectfont, text=muted]
+  at (16.06, 3.65) {0 leaks / 104.8M cells};
+
+% Bottom OLAP footer inside Lakehouse
+\draw[draw=panelBorder, fill=white, rounded corners=1.2pt, line width=0.4pt]
+  (15.98, 2.88) rectangle (18.48, 3.22);
+\node[font=\sffamily\bfseries\fontsize{4.9}{5.5}\selectfont, text=ink]
+  at (17.23, 3.05) {DuckDB/Polars: 12--755\,ms};
+
+% ==========================================================================
+% BAND 2 (BOTTOM): PLUGGABLE DOMAIN-PHYSICS REGISTRY & READ-ONLY VERIFIER
+% y = 0.00 .. 1.96  (Routing Corridor y = 1.96 .. 2.76, ZERO crossings!)
+% ==========================================================================
+
+% --- 2A. Pluggable Domain-Physics Registry (x = 0.00 .. 7.56, y = 0.00 .. 1.96) ---
+\draw[card=tealDark, fill=tealFill!40!white] (0.00, 0.00) rectangle (7.56, 1.96);
+\fill[tealDark, rounded corners=2pt] (0.00, 1.58) rectangle (7.56, 1.96);
+\fill[tealDark] (0.00, 1.58) rectangle (7.56, 1.70);
+\node[anchor=west, hdr] at (0.12, 1.77) {Pluggable Domain-Physics Registry ($\Sigma_{\mathrm{phys}}$)};
+\node[anchor=east, tag, fill=tealTint, text=tealDark] at (7.45, 1.77) {Decoupled Plugins};
+
+% Left subcard: Active Bio Plugin
+\draw[subcard=tealMid!65, fill=white] (0.12, 0.12) rectangle (4.78, 1.48);
+\node[anchor=north west, font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=tealDark]
+  at (0.20, 1.43) {Biomolecular $\Sigma_{\mathrm{phys}}$ (Active)};
+\node[anchor=north west, subtxt, align=left] at (0.20, 1.15)
+  {$\bullet$\,RDKit/SMARTS isonitrile \& intermediate filter\\
+   $\bullet$\,Ig VH/VL, macrocycle \texttt{2-SH}, LC-MS $\mathrm{[M+H]^+}$\\
+   $\bullet$\,Thermo $\Delta G{=}RT\ln K_d$, \texttt{RU}/\texttt{nm}/$k_d$ \& bin guards};
+
+% Right subcard: Cross-Domain Plugins
+\draw[subcard=tealMid!60, densely dashed, fill=white] (4.92, 0.12) rectangle (7.44, 1.48);
+\node[anchor=north west, font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=navyDark]
+  at (5.00, 1.43) {Other Scientific Domains};
+\node[anchor=north west, subtxt, align=left] at (5.00, 1.15)
+  {$\bullet$\,\texttt{materials\_catalysis}\\
+   \phantom{$\bullet$\,}(TOF/Faradaic; \texttt{selftest})\\
+   $\bullet$\,Clinical trials (0 core edits)};
+
+% --- 2B. Independent Read-Only Verifier: AdversarialGate (x = 8.04 .. 16.00, y = 0.00 .. 1.96) ---
+\draw[card=amberDark, fill=amberFill!45!white] (8.04, 0.00) rectangle (16.00, 1.96);
+\fill[amberDark, rounded corners=2pt] (8.04, 1.58) rectangle (16.00, 1.96);
+\fill[amberDark] (8.04, 1.58) rectangle (16.00, 1.70);
+\node[anchor=west, hdr] at (8.16, 1.77) {Independent Read-Only Verifier (\textsc{AdversarialGate})};
+\node[anchor=east, tag, fill=amberTint, text=amberDark] at (15.89, 1.77) {Strictly Read-Only};
+
+% Inline 8-Gate Verification Strip (y = 1.06 .. 1.46) — braces protect '/' in RU/nm!
+\foreach \i/\lbl in {%
+  0/{G1 Schema}, 1/{G2 RDKit}, 2/{G3 Thermo}, 3/{G4 Bins},%
+  4/{G5 RU/nm}, 5/{G6 AntiAgg}, 6/{G7 0-Drift}, 7/{G8 Blind}%
+} {
+  \pgfmathsetmacro{\gx}{8.16 + \i * 0.968}
+  \draw[draw=amberMid!75, fill=white, rounded corners=1.1pt, line width=0.42pt]
+    (\gx, 1.06) rectangle (\gx+0.915, 1.46);
+  \node[font=\sffamily\bfseries\fontsize{4.55}{5.0}\selectfont, text=ink]
+    at (\gx+0.4575, 1.26) {\lbl};
+}
+
+% Bottom-left audit metrics
+\draw[subcard=amberMid!55, fill=white] (8.16, 0.12) rectangle (12.48, 0.95);
+\node[anchor=north west, subtxt, align=left] at (8.24, 0.90)
+  {\textbf{\color{ink}Blocks commit unless 0 errors} (\texttt{PASS})\\
+   Live QA: \textbf{\color{crimson}85.7\% (6/7)} 1st-pass reject\\
+   $\to$ \textbf{\color{ink}203} HTML/LC-MS audits $\to$ \textbf{\color{tealDark}0 live escapes}};
+
+% Bottom-right LLM Wrapper callout
+\draw[subcard=navyMid!70, fill=navyFill] (12.60, 0.12) rectangle (15.88, 0.95);
+\node[anchor=north west, font=\sffamily\bfseries\fontsize{5.3}{6.0}\selectfont, text=navyDark]
+  at (12.68, 0.90) {Also Wraps External LLMs};
+\node[anchor=north west, font=\sffamily\fontsize{4.95}{6.0}\selectfont, text=muted, align=left] at (12.68, 0.65)
+  {\texttt{Qwen2.5} (\texttt{L3}) \& \texttt{Gemini 4} (\texttt{F3}):\\
+   \textbf{\color{tealDark}0.00\% Tbl DER} $\cdot$ \textbf{\color{navyDark}2.2--2.8$\times$ E2E P} (\$0)};
+
+% ==========================================================================
+% CLEAN ZERO-CROSSING ORTHOGONAL ROUTING CORRIDOR (y = 1.96 .. 2.76)
+% ==========================================================================
+
+% 1. Pluggable Sigma_phys -> Op 2 (straight up at x = 6.26)
+\fill[tealDark] (6.26, 1.96) circle (0.045);
+\draw[tflow, densely dashed] (6.26, 1.96) -- (6.26, 2.88);
+\node[anchor=east, pill, draw=tealMid!75, fill=tealFill, text=tealDark]
+  at (6.12, 2.38) {Inject $\Sigma_{\mathrm{phys}}$};
+
+% 2. FAIL Feedback: AdversarialGate (9.30, 1.96) -> rail y=2.38 -> Op 2 (7.28, 2.88)
+\fill[crimson] (9.30, 1.96) circle (0.045);
+\draw[rflow] (9.30, 1.96) -- (9.30, 2.38) -- (7.28, 2.38) -- (7.28, 2.88);
+\node[anchor=west, pill, draw=crimson!75, fill=crimsonBg, text=crimson]
+  at (9.46, 2.38) {FAIL: Reject \& Remediate};
+
+% 3. Staged Read-Only Audit: Op 5 (14.26, 2.90) -> straight down to AdversarialGate (14.26, 1.98)
+\fill[amberMid] (14.26, 2.90) circle (0.045);
+\draw[aflow, densely dashed] (14.26, 2.90) -- (14.26, 1.98);
+\node[anchor=east, pill, draw=amberMid!75, fill=amberFill, text=amberDark]
+  at (14.10, 2.38) {Staged \texttt{.promoting}};
+
+% 4. PASS Commit: AdversarialGate right edge (16.00, 0.98) -> elbow (17.23, 0.98) -> V4 Lakehouse (17.23, 2.74)
+\fill[tealDark] (16.00, 0.98) circle (0.045);
+\draw[tflow, line width=1.0pt] (16.00, 0.98) -- (17.23, 0.98) -- (17.23, 2.74);
+\node[anchor=center, align=center, pill, draw=tealDark, fill=tealTint, text=tealDark]
+  at (17.23, 1.82) {\textbf{PASS}\\Atomic \texttt{os.replace}};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+% Auto-generated from results/exp2b_independent_recall_and_llm.json, results/exp2c_frontier_llm_results.json & results/exp2_patent_extraction_ablation.json
+\begin{table*}[t]
+\centering
+\caption{Exp 2 patent extraction: (Top) non-circular \texttt{GPAT-Recall-18} (2,747 raw-HTML gold rows; 789 in-window) across 11 pipelines incl.\ local \texttt{Qwen2.5-1.5B} (36 runs) \& blind frontier \texttt{Gemini 4 Neon} (36 zero-tool runs); API \$/1K E2E shows Budget/Frontier for \texttt{L1--L3} and Frontier rate for \texttt{F1--F3}. (Bottom) \texttt{GPAT-Gold-60} (3,636 gold) Deequ diagnostic \& 6 $\Sigma_{\text{phys}}$ ablations.}
+\label{tab:exp2_recall_llm}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{GPAT-Recall-18 Pipeline (2,747 Gold)} & \textbf{Tbl P} & \textbf{Tbl DER} & \textbf{InWin R} & \textbf{E2E P} & \textbf{Mic-R} & \textbf{Mac-R} & \textbf{ChmVal} & \textbf{E2E DER} & \textbf{s/pat} & \textbf{\$/1K E2E} \\
+\midrule
+B1: Naive HTML Scraper & 78.32\% & 21.68\% & -- & 0.00\% & 0.00\% & 0.00\% & 0.45\% & 100.00\% & 0.15 & -- \\
+B2: Raw Regex + SureChEMBL & 56.97\% & 43.03\% & -- & 10.65\% & 4.59\% & 8.20\% & 100.0\% & 89.35\% & 0.16 & \$0 \\
+B3: Syntax-Only (Deequ on B2) & 62.65\% & 37.35\% & -- & 11.94\% & 4.59\% & 8.20\% & 100.0\% & 88.06\% & 0.17 & \$0 \\
+L1: Qwen2.5-1.5B Zero-Shot (926 tok/p) & 72.79\% & 27.21\% & 12.04\% & 15.44\% & 0.76\% & 2.77\% & 47.06\% & 84.56\% & 37.01 & \$0.23/\$3.81 \\
+L2: Qwen2.5-1.5B Reflect (2$\times$, 1.9K) & 68.46\% & 31.54\% & 10.77\% & 15.38\% & 0.73\% & 2.50\% & 49.23\% & 84.62\% & 71.39 & \$0.48/\$7.97 \\
+\textbf{L3: Qwen2.5-1.5B + \gate{} (+0.01s)} & \textbf{88.57\%} & \textbf{11.43\%} & 11.79\% & \textbf{43.75\%} & 0.76\% & 2.77\% & \textbf{100.0\%} & \textbf{56.25\%} & 37.02 & \$0.23/\$3.81 \\
+F1: Gemini 4 Neon Zero-Shot (1.3K tok/p) & 99.15\% & 0.85\% & 44.36\% & 24.65\% & 3.17\% & 9.76\% & 46.46\% & 75.35\% & 189.6 & \$1.79 \\
+F2: Gemini 4 Neon Reflect (2$\times$, 3.1K) & 99.39\% & 0.61\% & 41.44\% & 26.44\% & 3.17\% & 9.76\% & 49.85\% & 73.56\% & 315.0 & \$3.69 \\
+\textbf{F3: Gemini 4 Neon + \gate{} (+0.02s)} & \textbf{100.00\%} & \textbf{0.00\%} & 44.36\% & \textbf{54.72\%} & 3.17\% & 9.76\% & \textbf{100.0\%} & \textbf{45.28\%} & 189.7 & \$1.79 \\
+B4: \textsc{OmniBio} Stage-1 (Pre-QA) & 97.89\% & 2.11\% & -- & 67.69\% & 23.33\% & 37.31\% & 99.16\% & 32.31\% & 0.16 & \$0 \\
+\textbf{B5: \textsc{OmniBio} Stage-2 (Full Live)} & \textbf{99.86\%} & \textbf{0.14\%} & -- & \textbf{99.86\%} & \textbf{25.12\%} & \textbf{40.46\%} & \textbf{100.0\%} & \textbf{0.14\%} & \textbf{0.16} & \textbf{\$0} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{GPAT-Gold-60 Gate Ablations (60 Pats, 3,636 Gold)}} & \textbf{Pats} & \textbf{Leaked} & \textbf{Prec} & \textbf{Rec} & \textbf{Strict F1} & \textbf{95\% CI} & \textbf{Chm/Sq} & \textbf{DER (\%)} \\
+\midrule
+\multicolumn{3}{@{}l}{B3b: Deequ Syntax Check on Stage-1 (94.2\% escape)} & -- & 1,927 & 0.6274 & 0.8925 & 0.7368 & [0.58,0.85] & 0.874 & \textbf{37.26\%} \\
+\multicolumn{3}{@{}l}{w/o Ig Domain \& Cross-Table VH/VL Join} & 18 & 994 & 0.7321 & 0.7472 & 0.7396 & [0.62,0.84] & 0.752 & 26.79\% \\
+\multicolumn{3}{@{}l}{w/o SMARTS Isonitrile \& Interm.\ Quarantine} & 4 & 799 & 0.8198 & 1.0000 & 0.9010 & [0.76,1.00] & 0.917 & 18.02\% \\
+\multicolumn{3}{@{}l}{w/o Macrocycle 2-SH Thiol \& Pep Integrity} & 5 & 322 & 0.9170 & 0.9788 & 0.9469 & [0.86,1.00] & 0.928 & 8.30\% \\
+\multicolumn{3}{@{}l}{w/o LC-MS [M+H]$^+$ Exact-Mass Balance} & 2 & 280 & 0.9285 & 1.0000 & 0.9629 & [0.90,1.00] & 0.999 & 7.15\% \\
+\multicolumn{3}{@{}l}{w/o Non-Affinity RU/nm/$k_d$ \& Unit Guard} & 5 & 93 & 0.9752 & 0.9937 & 0.9843 & [0.96,1.00] & 1.000 & 2.48\% \\
+\multicolumn{3}{@{}l}{w/o Cross-Family Patent Dedup} & 3 & 32 & 0.9913 & 1.0000 & 0.9956 & [0.99,1.00] & 1.000 & 0.87\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

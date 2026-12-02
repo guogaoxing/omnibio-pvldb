@@ -1,0 +1,27 @@
+% Auto-generated from results/exp4_downstream_ml_results.json
+\begin{table*}[t]
+\centering
+\caption{Exp 4 downstream ML validation: (Top) Exp 4A 3-seed \texttt{HistGBDT} ablations (paired Wilcoxon $|\text{err}|$ $p$); clinical patent holdouts (V4 vs.\ V2): SM HGB $+0.1509$ ($4.7\times 10^{-13}$), Ab HGB $+0.0846$ ($2.5\times 10^{-15}$), Pep Ridge $+0.0610$ ($9.6\times 10^{-11}$). (Bottom) Exp 4B verified GPU suites (diff $\le 5\times 10^{-5}$).}
+\label{tab:exp4_ml_gpu}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{A1: Leakage Inflation ($\rho$)}} & \multicolumn{3}{c}{\textbf{A2: Curation Ladder ($\rho$ / RMSE)}} & \multicolumn{3}{c}{\textbf{A3: CleanML Pre-QA ($\rho$)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+\textbf{Exp 4A Modality} & \textbf{Rand.} & \textbf{Blinded} & \textbf{Infl.\ ($p$)} & \textbf{Raw-V1} & \textbf{Cur.-V2} & \textbf{Cur.-V4} & \textbf{Clean} & \textbf{Pre-QA} & \textbf{$\Delta\rho$ ($p$)} \\
+\midrule
+Small Mol. & 0.750 & 0.453 & \textbf{+0.297} ($<10^{-300}$) & 0.427/1.54 & 0.418/1.53 & \textbf{0.435/1.50} & 0.775 & 0.626 & \textbf{-0.149} ($2.3\times 10^{-51}$) \\
+Peptide & 0.684 & 0.506 & \textbf{+0.178} ($1.6\times 10^{-211}$) & 0.000/6.50 & 0.412/1.44 & \textbf{0.430/1.43} & 0.708 & 0.556 & \textbf{-0.153} ($1.3\times 10^{-34}$) \\
+Antibody & 0.753 & 0.388 & \textbf{+0.365} ($<10^{-300}$) & -0.002/2.65 & 0.150/1.25 & \textbf{0.261/1.17} & 0.762 & 0.608 & \textbf{-0.154} ($1.1\times 10^{-35}$) \\
+Aptamer & 0.745 & 0.550 & \textbf{+0.195} ($9.2\times 10^{-99}$) & 0.108/1.63 & 0.315/1.46 & \textbf{0.315/1.46} & 0.699 & 0.470 & \textbf{-0.229} ($7.1\times 10^{-12}$) \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Exp 4B: Verified Zero-Leakage Public GPU Foundation-Model Pretraining Suites (2 Public Suites, 15+ Published Models)}} \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{SA: V3$\rightarrow$V4 Scale} (Public)} & \multicolumn{4}{l}{V3 (1.26M): Cold 0.1626, HTS 0.0408 $\rightarrow$ V4 (2.42M): \textbf{0.2035} / \textbf{0.4426}} & \multicolumn{4}{r@{}}{$+0.0409$ Cold-Ag (312); \textbf{$+0.4018$} HTS (91)} \\
+\multicolumn{2}{@{}l}{\textbf{SB: 15 Pub.\ FMs} (4 Mod)} & \multicolumn{4}{l}{Orig.\ Weights (0.0305) $\rightarrow$ \sys{}-Trained (\textbf{0.3723}): \textbf{15/15} lifted} & \multicolumn{4}{r@{}}{\textbf{$+0.3418$} mean $\rho$ ($6.1\times 10^{-5}$)} \\
+\multicolumn{2}{@{}l}{\textbf{SB: OmniDisplay} (4 Mod)} & \multicolumn{4}{l}{Zero-Shot $\rho=0.0876$ / Spec 0.5566 $\rightarrow$ \textbf{$\rho=0.3827$} / Spec \textbf{0.8535} / R5 0.7604} & \multicolumn{4}{r@{}}{\textbf{$+0.2951$} $\rho$, \textbf{$+0.2969$} Spec} \\
+\bottomrule
+\end{tabular}
+\end{table*}

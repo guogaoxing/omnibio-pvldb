@@ -1,0 +1,176 @@
+{
+  "report_schema_version": "2.1-pvldb-vol20-sds-8p-frontier",
+  "verifier_agent": "frontier-verifier",
+  "verified_at_utc": "2026-11-27T06:03:27Z",
+  "target_venue": "PVLDB Vol. 20 (VLDB 2027) [Scalable Data Science] Track",
+  "page_budget_rule": "strict_le_8_pages_main_body_excluding_references",
+  "verdict": "PASS",
+  "pytest_summary": {
+    "test_file": "OmniBio_PVLDB2027_Paper/tests/test_pvldb_artifact_integrity.py",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_sec": 5.47
+  },
+  "gates": {
+    "gate_1_omnibio_sys_and_hybrid_duckdb": {
+      "status": "PASS",
+      "tests_passed": 8,
+      "tests_total": 8,
+      "core_loc_verified": {
+        "data_model.py": 989,
+        "operators.py": 4960,
+        "adversarial_gate.py": 674,
+        "core_3file_sum": 6623,
+        "__init__.py": 196,
+        "selftest.py": 921,
+        "total_5file_sum": 7740
+      },
+      "duckdb_vs_pandas_parity_verified": true
+    },
+    "gate_2_all_12_result_files_and_disk_parity": {
+      "status": "PASS",
+      "tests_passed": 6,
+      "tests_total": 6,
+      "nan_inf_placeholder_count": 0,
+      "steelman_tmp_dir_cleaned": true,
+      "live_parquet_counts": {
+        "omnibio_multimillion_unified": 14137416,
+        "omnibio_v2_pair_unique_full": 11647306,
+        "omnibio_v2_pair_unique_antigen_blinded": 11647306,
+        "target_code_mapping": 52188,
+        "source_code_mapping": 81321,
+        "origin_lab_code_mapping": 45245,
+        "reference_provenance_master": 174742
+      },
+      "exp1_steelman_14m_pair_parity": 11647306,
+      "exp1_hybrid_sequential_bucket_scratch_gib": 2.39,
+      "exp1_duckdb_6gb_external_sort_spill_gib": 18.67,
+      "gpat_recall18_patents": 18,
+      "gpat_recall18_gold_rows": 2747,
+      "gpat_recall18_in_window_gold_rows": 789,
+      "gpat_recall18_stage2_micro_precision": 0.998553,
+      "gpat_recall18_stage2_micro_recall": 0.251183,
+      "gpat_recall18_stage2_residual_fp": 1,
+      "exp2b_llm_real_completions": 36,
+      "exp2b_llm_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "exp2c_frontier_llm_completions": 36,
+      "exp2c_frontier_model_id": "Gemini 4 Neon",
+      "exp2c_all_zero_tool_verified": true,
+      "exp2c_strict_json_rate": 1.0,
+      "exp2c_f1_track_a_precision": 0.991501,
+      "exp2c_f1_track_a_der": 0.008499,
+      "exp2c_f1_in_window_recall": 0.443599,
+      "exp2c_f1_track_b_precision": 0.246459,
+      "exp2c_f1_track_b_der": 0.753541,
+      "exp2c_f2_in_window_recall": 0.414449,
+      "exp2c_f2_in_window_tps_lost_vs_f1": 23,
+      "exp2c_f3_track_a_precision": 1.0,
+      "exp2c_f3_track_a_der": 0.0,
+      "exp2c_f3_track_b_precision": 0.54717,
+      "exp2c_f3_track_b_der": 0.45283,
+      "exp2c_f3_track_b_chem_valid": 1.0,
+      "exp2c_f3_tps_lost_vs_f1": 0,
+      "exp3b_exact_exp3_parity_max_diff": 0.0,
+      "exp3b_l2b_ml_retention_pct": 99.39,
+      "exp3b_l2b_antibody_spearman_delta": 0.0273
+    },
+    "gate_3_zero_hand_copy_tables_and_manuscript_parity": {
+      "status": "PASS",
+      "tests_passed": 6,
+      "tests_total": 6,
+      "tables_verified": [
+        "latex/tables/tab1_corpus_and_defects.tex",
+        "latex/tables/tab2_exp1_steelman_and_hybrid.tex",
+        "latex/tables/tab3_exp2_recall_llm_and_gates.tex",
+        "latex/tables/tab4_exp3_blinding_pareto.tex",
+        "latex/tables/tab5_exp4_ml_and_gpu_impact.tex"
+      ],
+      "tab2_bucket_scratch_2_39g_verified": true,
+      "tab3_11_pipelines_11_columns_incl_gemini4_neon_verified": true,
+      "unqualified_zero_gib_spill_claims_count": 0
+    },
+    "gate_4_pvldb_sds_format_and_strict_8p_limit": {
+      "status": "PASS",
+      "tests_passed": 5,
+      "tests_total": 5,
+      "archived_12p_pdf_preserved": true,
+      "archived_12p_pdf_bytes": 950230,
+      "sds_main_pdf_bytes": 864462,
+      "total_pages": 10,
+      "main_body_pages": 8,
+      "references_start_page": 9,
+      "pre_references_chars_on_page_9": 0,
+      "title_has_sds_tag": true,
+      "theorem_count": 0,
+      "proposition_count": 1,
+      "lessons_learned_section_present": true,
+      "overfull_hboxes_total": 0,
+      "overfull_hboxes_over_10pt": 0,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "unstable_labels": false,
+      "page1_col1_doi_clean_fit": true,
+      "embedded_vector_figures": [
+        "fig1_architecture_sds.pdf",
+        "fig2_exp1_steelman_scalability.pdf",
+        "fig3_exp2_llm_recall_pareto.pdf",
+        "fig4_exp3_exp4_blinding_and_ml.pdf"
+      ]
+    },
+    "gate_5_offline_dashboard_and_croissant_1_0": {
+      "status": "PASS",
+      "tests_passed": 2,
+      "tests_total": 2,
+      "dashboard_bytes": 1822306,
+      "dashboard_external_cdn_links": 0,
+      "dashboard_embedded_base64_figures": 4,
+      "dashboard_gemini4_neon_and_2_39g_scratch_verified": true,
+      "croissant_bytes": 82099,
+      "croissant_distributions_verified": 11,
+      "croissant_live_sha256_matches": 11,
+      "croissant_recordset_live_schema_matches": 4
+    },
+    "gate_6_zero_overlap_and_sibling_integrity": {
+      "status": "PASS",
+      "tests_passed": 2,
+      "tests_total": 2,
+      "biomodal_recent_edits": 0,
+      "complete_antigen_recent_edits": 0,
+      "sibling_write_code_hits": 0,
+      "zero_overlap_documented": true,
+      "exp2c_frontier_documented": true
+    },
+    "gate_7_visual_pdf_figure_and_reviewer_bar_audit": {
+      "status": "PASS",
+      "tests_passed": 1,
+      "tests_total": 1,
+      "figure_pngs_visually_inspected": 4,
+      "rendered_pdf_pages_visually_inspected": 10,
+      "temp_pdf_preview_cleaned": true
+    }
+  },
+  "frontier_upgrade_defects_found": 0,
+  "prior_sds_stage2_defects_caught_and_resolved": [
+    {
+      "id": "D1",
+      "summary": "Core LOC in main.tex and README.md updated from stale 6,840 to live disk count 6,623 (data_model.py 989 + operators.py 4,960 + adversarial_gate.py 674).",
+      "status": "VERIFIED_FIXED"
+    },
+    {
+      "id": "D2",
+      "summary": "Exp 5 Q2 Polars RSS unified from 3.63 GB to 3.55 GiB (matching Table 2) and warm scan phrasing clarified to Q1/Q4/Q5: 11.9--27.8 ms.",
+      "status": "VERIFIED_FIXED"
+    },
+    {
+      "id": "D3",
+      "summary": "Exp 4B Public Scaling & PLMs AULC margins separated accurately: From-Scratch (+0.076), 3D+Seq GBDT (+0.098), and all 8 PLM LoRAs (+0.121--+0.304 AULC).",
+      "status": "VERIFIED_FIXED"
+    },
+    {
+      "id": "D4",
+      "summary": "Eliminated Page 8 Col 1 vertical stretch gap and tightened Table->Figure spacing via clean table spacing + dblfloatsep=9pt + raggedbottom at Sec. 5; locked exact 8.00-page main body with REFERENCES flush at top of Page 9.",
+      "status": "VERIFIED_FIXED"
+    }
+  ]
+}

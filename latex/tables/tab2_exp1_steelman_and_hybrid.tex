@@ -1,0 +1,34 @@
+% Auto-generated from results/exp1_scalability_and_db_baselines.json, exp1_steelman_and_hybrid.json & exp5_lakehouse_query_workloads.json
+\begin{table*}[t]
+\centering
+\caption{Exp 1 end-to-end scale-up (wall s / peak RSS GiB) across wide-key, Steelman hash-key DuckDB/Polars, and \textsc{OmniBio} ($B{=}16$), plus live 14.14M V3$\rightarrow$V4 merges and Exp 5 OLAP. $^*$Sequential hash-bucket scratch (7.8$\times$ smaller than DuckDB's 18.67G global sort spill). $^\ddagger$Wide-key Polars-Stream/PyArrow OOM@2M; Pandas OOM@5M. $^\dagger$Skipped after OOM.}
+\label{tab:exp1_steelman}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Execution Engine (Key / Mode)} & \textbf{1M} & \textbf{2M} & \textbf{5M} & \textbf{10M} & \textbf{14.14M (Full)} & \textbf{Temp Disk} \\
+\midrule
+DuckDB 2.0 (Wide-Key Default)$^\ddagger$ & 9.7s / 9.94G & \textsc{OOM} (13.7G) & \textsc{OOM}$^\dagger$ & \textsc{OOM}$^\dagger$ & \textsc{OOM}$^\dagger$ & -- \\
+DuckDB 2.0 (Wide-Key, 2GB Spill) & 33.6s / 2.23G & \textsc{OOM} (2.1G) & \textsc{OOM}$^\dagger$ & \textsc{OOM}$^\dagger$ & \textsc{OOM}$^\dagger$ & -- \\
+Polars 2.2 (Wide-Key Eager)$^\ddagger$ & 2.2s / 5.28G & 4.2s / 10.06G & \textsc{OOM} (13.8G) & \textsc{OOM}$^\dagger$ & \textsc{OOM}$^\dagger$ & -- \\
+\midrule
+DuckDB 2.0 Steelman (Hash-Key, 6GB) & 6.1s / 3.50G & 18.0s / 5.83G & 115.8s / 6.14G & 485.5s / 6.32G & 721.1s / 6.52G & 18.67G \\
+DuckDB 2.0 Steelman (Hash-Key, 3GB) & 7.4s / 3.02G & 32.0s / 3.18G & 214.7s / 3.29G & \textsc{OOM} (2.7G) & \textsc{OOM}$^\dagger$ & 9.19G \\
+Polars 2.2 Steelman (Hash-Key Stream) & 1.4s / 3.82G & 2.7s / 5.59G & 6.3s / 7.97G & \textsc{OOM} (12.1G) & \textsc{OOM}$^\dagger$ & 0.00G \\
+\midrule
+\textbf{\textsc{OmniBio}-Python ($B{=}16$, Pandas)} & \textbf{43.5s} / \textbf{1.53G} & \textbf{91.0s} / \textbf{1.71G} & \textbf{224.2s} / \textbf{1.91G} & \textbf{442.4s} / \textbf{2.61G} & \textbf{505.3s} / \textbf{3.05G} & -- \\
+\textbf{\textsc{OmniBio}-Hybrid ($B{=}16$+DuckDB)} & \textbf{20.2s} / \textbf{1.69G} & \textbf{37.7s} / \textbf{1.83G} & \textbf{90.3s} / \textbf{2.30G} & \textbf{182.6s} / \textbf{3.38G} & \textbf{265.7s} / \textbf{3.96G} & \textbf{2.39G}$^*$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Live 14.14M V3$\rightarrow$V4 (+32,155 Global Patent Rows) Incremental Frozen-Code Delta Merge vs.\ Full Rebuild (99.997\% Bypassed, 0 Drift)}} \\
+\midrule
+\textbf{Engine (14.14M V3$\rightarrow$V4)} & \textbf{Inc.\ Wall / RSS} & \textbf{Full Wall / RSS} & \textbf{Speedup} & \textbf{Inc.\ vs.\ DDB-6G} & \textbf{Exact Pairs} & \textbf{0-Drift} \\
+\textsc{OmniBio}-Python ($B{=}16$) & \textbf{322.6s} / 3.84G & 545.9s / 4.65G & \textbf{1.69$\times$} & 2.24$\times$ & 11,647,306 & \checkmark \\
+\textbf{\textsc{OmniBio}-Hybrid ($B{=}16$+DuckDB)} & \textbf{45.2s} / \textbf{3.88G} & 299.3s / 5.58G & \textbf{6.62$\times$} & \textbf{15.96$\times$} & 11,647,306 & \checkmark \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Exp 5 OLAP (Q1--Q6, 100\% Parity):} DuckDB cold \textbf{0.140--0.755s} (106--302\,MB RSS; Q2 0.755s, Q3 0.277s, Q5 5.87M thermo 0.175s/0 err);} \\
+\multicolumn{7}{@{}l}{\hspace{1em}Polars warm \textbf{11.9\,ms--2.42s} (Q2 3.55G RSS); PyArrow cold 0.497--2.730s.} \\
+\bottomrule
+\end{tabular}
+\end{table*}

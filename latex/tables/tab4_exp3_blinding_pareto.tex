@@ -1,0 +1,25 @@
+% Auto-generated from results/exp3b_sidechannel_coarsening.json & results/exp3_provenance_and_blinding_audit.json
+\begin{table*}[t]
+\centering
+\caption{Exp 3B progressive coarsening Pareto (200K 3-seed stabilized \texttt{HistGBDT}) \& unseen-target ML utility. Majority/Modality floors: Lab 33.5\%/70.9\%, Tgt 14.0\%/25.8\%, Pat 82.2\%. \textbf{L2b} cuts excess Tgt/Lab Re-ID --78.3\%/--65.1\%, retains 99.39\% $\rho$, and lifts Ab $\rho$ (+0.0273).}
+\label{tab:exp3_pareto}
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Adversarial Re-ID Risk (200K, Lower = More Private)}} & \multicolumn{4}{c}{\textbf{Unseen-Target ML $\rho$ (Higher = Better)}} & \textbf{Split} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-10}
+\textbf{Blinding Policy Tier} & \textbf{Lab Acc / F1} & \textbf{Tgt Acc / NMI} & \textbf{Pat NMI} & \textbf{Pep NMI} & \textbf{Macro $\rho$ (Ret.)} & \textbf{SM $\rho$} & \textbf{Pep $\rho$} & \textbf{Ab $\rho$} & \textbf{ARI} \\
+\midrule
+L0: Unblinded Full Metadata & 99.64\% / 0.957 & 99.95\% / 0.999 & 1.000 & 0.999 & -- & -- & -- & -- & 1.00 \\
+L1: Standard \textsc{OmniBio} (9-Col Wipe) & 97.24\% / 0.680 & 55.86\% / 0.719 & 0.427 & 0.997 & 0.4967 (100.0\%) & 0.478 & 0.544 & 0.468 & 1.00 \\
+L2a: + Assay/Metric Coarsening (81$\rightarrow$4) & 91.58\% / 0.584 & 47.43\% / 0.658 & 0.346 & 0.563 & 0.4836 (97.4\%) & 0.472 & 0.525 & 0.454 & 1.00 \\
+\textbf{L2b: + Quantized Physics (Rec.)} & \textbf{80.10\% / 0.343} & \textbf{32.32\% / 0.607} & \textbf{0.216} & \textbf{0.251} & \textbf{0.4936 (99.4\%)} & 0.461 & 0.524 & \textbf{0.495} & \textbf{1.00} \\
+L2b (No Modality Column) & 50.43\% / 0.251 & 20.97\% / 0.220 & 0.213 & -- & 0.4936 (99.4\%) & 0.461 & 0.524 & 0.495 & 1.00 \\
+L3: Wiped Floor / Seq-Only Utility & 33.54\% / 0.010 & 13.97\% / 0.000 & 0.000 & 0.000 & 0.4972 (100.1\%) & 0.456 & 0.523 & 0.513 & 1.00 \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Full 11.65M Audit:} 104,825,754 wiped cells (0 leaks, 0.0000 nats MI), 0 regex/0 substr.\ errors; OA 87.86\% (94.04\% missing = Elsevier+ACS paywalls; 100\% Patents/Preprints).} \\
+\bottomrule
+\end{tabular}
+\end{table*}

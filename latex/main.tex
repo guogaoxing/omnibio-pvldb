@@ -1,0 +1,304 @@
+\documentclass[sigconf, nonacm]{acmart}
+\usepackage{pvldb}
+
+%% Standard scientific & systems typography packages (no margin tampering!)
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{balance}
+\usepackage{enumitem}
+
+%% PVLDB Vol. 20 (VLDB 2027) metadata
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbvolume{20}
+\renewcommand\vldbissue{1}
+\renewcommand\vldbyear{2027}
+\renewcommand\vldbauthors{\authors}
+\renewcommand\vldbtitle{\shorttitle}
+\renewcommand\vldbavailabilityurl{https://github.com/guogaoxing/omnibio-pvldb}
+\renewcommand\vldbpagestyle{plain}
+
+%% Concise semantic macros
+\newcommand{\sys}{\textsc{OmniBio}}
+\newcommand{\gate}{\textsc{AdversarialGate}}
+\newcommand{\sigphys}{\Sigma_{\text{phys}}}
+\newcommand{\gprov}{G_{\text{prov}}}
+\newcommand{\lat}{\mathcal{L}}
+\newcommand{\ub}{\_\allowbreak}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+
+\begin{document}
+
+\title[\sys{}: Scalable Scientific Pretraining Data Curation {[Scalable Data Science]}]{\sys{}: Constraint-Driven Curation, Provenance Lineage, and Zero-Leakage Blinding for Scientific Pretraining Data [Scalable Data Science]}
+
+%% Single-blind PVLDB Vol. 20 author block
+\author{Gaoxing Guo}
+\affiliation{%
+  \institution{Research Institute of Intelligent Complex Systems, Fudan University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{22210700110@m.fudan.edu.cn}
+
+\author{Siqi Sun}
+\authornote{Corresponding author.}
+\affiliation{%
+  \institution{Research Institute of Intelligent Complex Systems, Fudan University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{siqisun@fudan.edu.cn}
+
+\begin{abstract}
+Scientific foundation models require multi-million-row quantitative corpora synthesized from relational dumps, literature, high-throughput screens, and multi-jurisdiction patents. Yet web-scale LLM curation engines and semantic document extractors fail systematically on scientific workloads: syntactic rules miss domain-physics corruption, secondary aggregators erase primary lineage, wide sequence keys trigger out-of-memory cliffs, and mutable identifiers or assay side-channels leak held-out targets.
+
+We present \sys{}, a domain-agnostic scientific pretraining curation system uniting five streaming operators with a pluggable physics-constraint registry ($\sigphys$), an out-of-core hybrid DuckDB bucket engine, progressive side-channel coarsening, and a strictly read-only forensic verifier (\gate{}). Deployed across V1$\rightarrow$V4 on a 14.14M-row (11.65M pair-unique, 16,357-patent) biomolecular lakehouse, \sys{}-Hybrid completes 14.14M curation in 265.7\,s at 3.96\,GiB peak RSS and 2.39\,GiB sequential bucket scratch ($2.71\times$ faster and $7.8\times$ less temp disk than Steelman DuckDB 6GB's 18.67\,GiB sort spill) and upgrades live V3$\rightarrow$V4 in 45.2\,s ($15.96\times$ faster, 0 drift). It achieves 99.9551\% primary attribution, 0 leaks across 104.8M wiped cells, and 0.14\% non-circular patent DER (99.86\% precision, $231\times$ faster than local \texttt{Qwen2.5-1.5B} and $1{,}185\times$ faster / $538\times$ lower E2E DER than blind frontier \texttt{Gemini 4 Neon}, whose 0.85\% Table DER still leaves 75.35\% E2E DER until wrapped by \gate{}). Progressive coarsening (\texttt{L2b}) cuts excess target/lab Re-ID by 78.3\%/65.1\% while retaining 99.39\% ML $\rho$, lifting 15/15 published multi-modal foundation models ($+0.3418\,\rho$, $p=6.10\times 10^{-5}$).
+\end{abstract}
+
+\maketitle
+\vldbtopmatter
+
+%% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+%% ===========================================================================
+
+Scientific foundation models---from protein language models~\cite{lin2023esm2,meier2021esm1v} to biomolecular interaction predictors~\cite{abramson2024af3,cai2024gearbind}---increasingly hinge on \emph{scalable scientific pretraining data engineering} rather than neural architecture alone. Unlike web-text curation~\cite{soldaini2024dolma,penedo2024fineweb,chen2024datajuicer,fu2026omnitable}, quantitative scientific corpora must unify deeply heterogeneous sources: 19\,GB gzipped MySQL dumps~\cite{zdrazil2024chembl}, bulk assay tables~\cite{gilson2016bindingdb}, millions of display-selection reads~\cite{tsuboyama2023megascale,li2023alphaseq,phillips2021binding}, and tens of thousands of US/EP/CN/WO patents whose measurements live inside irregular HTML/CALS tables with nested \texttt{colspan} headers, split cross-table sequence joins, and OCR-corrupted chemical names~\cite{papadatos2016surechembl}.
+
+While recent database systems advance web-scale LLM curation (Data-Juicer~\cite{chen2024datajuicer,chen2025datajuicer2}, OmniTable~\cite{fu2026omnitable}, Lingua Manga~\cite{chen2023linguamanga}) and declarative/agentic document extraction (Evaporate~\cite{arora2023evaporate}, LOTUS~\cite{patel2025lotus}, DocETL~\cite{shankar2025docetl}, Palimpzest~\cite{liu2025palimpzest}, Abacus~\cite{russo2026abacus}, Document-to-Database~\cite{zhang2026doc2db}, MOAR~\cite{wei2026moar}, TWIX~\cite{lin2026twix}, MoDora~\cite{wu2026modora}), deploying them end-to-end on evolving multi-million-row scientific corpora exposes four critical systems challenges:
+\begin{enumerate}[leftmargin=*, nosep, topsep=1.5pt]
+  \item \textbf{(C1) Domain-Physics Invariant Blindness \& LLM Drift.} Syntactic checks (Deequ~\cite{schelter2018deequ}) and generic FDs~\cite{zhang2026doc2db} admit valid numbers violating physics: Octet thickness (\texttt{nm}) read as \texttt{nM}, Biacore \texttt{RU}/$k_d$ misread as $K_d$, SureChEMBL \texttt{[C-]\#[N+]} isonitriles, and uncyclized \texttt{2-SH} thiols or Boc/Fmoc intermediates. In our audit, \textbf{94.2\%} of Stage-1 patent defects escape Deequ; DocETL-style reflection drifts or cuts recall at $>2\times$ tokens, and even frontier \texttt{Gemini 4 Neon} (99.15\% table precision) suffers \textbf{75.35\%} E2E DB DER without physical verification.
+  \item \textbf{(C2) Secondary-Aggregator Provenance Erosion.} Public benchmarks frequently strip primary citations in favor of secondary mirrors (BindingDB, ChEMBL, HuggingFace) or numeric PubChem depositors, blocking cross-jurisdiction patent-family dedup and reproducible conflict resolution.
+  \item \textbf{(C3) Wide-Key Memory Cliffs \& Incremental Upgrade Cost.} Deduplicating 14M+ wide rows (protein sequences + SMILES) exhausts RAM in SQL/DataFrame engines, while monolithic sort spill consumes tens of gigabytes and forces full re-sorts on incremental waves.
+  \item \textbf{(C4) Split Leakage, Identifier Drift, \& Assay Side-Channels.} Pre-dedup or target-overlapping random splits inflate ML $\rho$ by $+0.18$--$+0.36$~\cite{kapoor2023leakage,grafberger2022mlinspect}. Yet naive erasure breaks version stability if entity codes drift, while fine assay strings fingerprint originating HTS labs.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.89\textwidth]{figures/fig1_architecture_sds.pdf}
+  \vspace{-0.5pt}
+  \caption{Generalized architecture of \sys{} (\texttt{omnibio\ub sys}): five streaming operators (Pandas or hybrid DuckDB 2.0 in-bucket) decoupled from pluggable $\sigphys$ and gated by strictly read-only \gate{}.}
+  \Description{Architecture diagram of OmniBio showing five composable operators, pluggable domain-physics constraints, hybrid DuckDB bucket execution, and read-only AdversarialGate.}
+  \label{fig:arch}
+  \vspace{-3mm}
+\end{figure*}
+
+We present \textbf{\sys{}} (Figure~\ref{fig:arch}), a production-tested scientific pretraining data curation and lakehouse system engineered across four corpus generations (V1$\rightarrow$V4) on a flagship \textbf{14,137,416-row} (\textbf{11,647,306 pair-unique}) biomolecular lakehouse spanning 6 modalities, 114 datasets, and 16,357 US/EP/CN/WO patents. \sys{} decouples domain-agnostic curation operators from a pluggable constraint registry ($\sigphys$) so other scientific domains (e.g., catalysis, clinical trials) reuse the core engine verbatim. Our four Scalable Data Science contributions are:
+\begin{itemize}[leftmargin=*, nosep, topsep=1pt]
+  \item \textbf{Formal Invariant Model \& Progressive Side-Channel Blinding (Sec.~\ref{sec:model}).} We define a primary provenance DAG ($\gprov$), a 7-tuple total-order precedence lattice ($\lat$), pluggable physical predicates ($\sigphys$), and \emph{Proposition~\ref{prop:blinding}} (monotonic zero-drift and erasure invariants), extended with progressive assay/physics coarsening (\texttt{L1}$\rightarrow$\texttt{L2b}) that cuts excess target/lab Re-ID by 78.3\%/65.1\% while retaining 99.39\% unseen-target ML $\rho$ (and \emph{improving} Antibody $\rho$ by $+0.0273$).
+  \item \textbf{Hybrid Out-of-Core Streaming Operators \& Read-Only \gate{} (Sec.~\ref{sec:arch}).} We build \texttt{omnibio\ub sys} (6,623 core LOC) combining zero-unpack streaming, $B{=}16$ BLAKE2b hash-partitioned deduplication with vectorized in-bucket DuckDB 2.0 execution (\sys{}-Hybrid), zero-drift incremental merges bypassing 99.997\% untouched pairs, and an 8-gate read-only verifier (\gate{}) that rejected 85.7\% (6/7) of first-pass patent miners across 203 live audits, drives frontier LLM Table DER to 0.00\%, and lifts LLM E2E precision $2.22\times$--$2.83\times$ at \$0 extra tokens.
+  \item \textbf{Rigorous Steelman, Non-Circular Recall, Local/Frontier LLM, \& ML Evaluation (Sec.~\ref{sec:eval}).} We evaluate against both wide-key and \emph{Steelman 128-bit hash-key} DuckDB 2.0 / Polars 2.2 baselines up to 14.14M rows (Exp 1 \& 5); pair \texttt{GPAT-Gold-60} with a non-circular \texttt{GPAT-Recall-18} audit (2,747 raw-HTML gold rows) across both local \texttt{Qwen2.5-1.5B} and blind frontier \texttt{Gemini 4 Neon} baselines (Exp 2); verify the \texttt{L0}--\texttt{L3} blinding Pareto and 104.8M-cell zero-leak audit (Exp 3); and prove downstream impact across controlled 4-modality CPU ablations and 2 verified public GPU pretraining suites (Exp 4).
+  \item \textbf{Distilled Operational Lessons (Sec.~\ref{sec:lessons}).} We distill four actionable engineering principles from evolving \sys{} V1$\rightarrow$V4 for scientific data-science pipelines.
+\end{itemize}
+
+%% ===========================================================================
+\section{Data Model, Invariants, and Progressive Blinding}
+\label{sec:model}
+%% ===========================================================================
+
+\subsection{Schema, Provenance DAG (\texorpdfstring{$\gprov$}{G\_prov}), and Lattice (\texorpdfstring{$\lat$}{L})}
+
+\sys{} models pretraining curation over typed Apache Arrow tables. The 39-attribute unified relation $R_{\text{uni}}$ stores identifiers/modality, quantitative or selection readouts ($y$, $\mathrm{pAffinity}$, $\Delta G$, $T_C$, method, metric), canonical binder keys ($\phi{=}\text{format}$, $\beta_1$, $\beta_2$, $c{=}\text{CCD}$), target keys (\texttt{target\ub id}, \texttt{target\ub name}, \texttt{target\ub sequence}, UniProt/PDB), primary provenance, and labels/splits. For any tuple $r \in R_{\text{uni}}$, its canonical target key is $\tau(r) = r.\texttt{target\ub sequence}$ if non-empty else $\texttt{"TID:"}\Vert r.\texttt{target\ub id}$, and its 128-bit entity-pair identity is:
+\begin{equation}
+  \kappa(r) = \mathsf{BLAKE2b}_{16}\!\left(\tau(r) \Vert \phi(r) \Vert \beta_1(r) \Vert \beta_2(r) \Vert c(r)\right).
+\end{equation}
+The deduplicated 44-attribute relation $R_{\text{pair}}$ enforces $\kappa(r) \rightarrow R_{\text{pair}}$, attaching frozen bijective codes (\texttt{target\ub code}, \texttt{source\ub code}, \texttt{origin\ub lab\ub code}) and conflict lineage (\texttt{n\ub merged\ub measurements}, \texttt{merged\ub methods\ub summary}). Across V4 (Table~\ref{tab:corpus_defects}), $R_{\text{uni}}$ holds 14,137,416 rows across 6 modalities (\texttt{Small Molecule} 7.90M, \texttt{Antibody} 2.38M, \texttt{Peptide} 2.14M, \texttt{Aptamer} 1.02M, \texttt{Folding} 677K, \texttt{Protein\ub Binder} 17.5K), collapsing 2.49M replicates into 11,647,306 unique pairs in $R_{\text{pair}}$.
+
+\input{tables/tab1_corpus_and_defects.tex}
+
+\paragraph{Primary Provenance DAG ($\gprov$).} We represent attribution as a DAG $\gprov = (V_{\text{agg}} \sqcup V_{\text{prim}}, E)$ where $V_{\text{agg}}$ are secondary mirrors/curators (BindingDB, ChEMBL, HuggingFace exports, numeric PubChem depositors, DataCite curators) and $V_{\text{prim}}$ are primary scientific origins across 5 classes (\texttt{Primary\ub Literature}, \texttt{Patent}, \texttt{Preprint\ub OA}, \texttt{PDB\ub Deposition}, \texttt{In\ub House\ub WetLab}). Directed hops $(u \to v) \in E$ trace RSID/ChEMBL-Doc $\to$ PMID $\to$ DOI/OpenAlex $\to$ sanitized primary lab/assignee; unreachable rows are explicitly isolated as \texttt{Unresolved\ub Secondary} rather than misattributed.
+
+\paragraph{7-Tuple Total-Order Precedence Lattice ($\lat$).} Given frozen snapshot state $F = (F_{\text{src}}, F_{\text{org}}, F_{\text{win}})$ from version $v{-}1$, every row $r$ receives key:
+\begin{align}
+  \lat_F(r) = \big(&\mathrm{prov\_rank},\; \mathrm{frozen\_prim}_F,\; \mathrm{mod\_rank},\; \mathrm{quant\_valid},\nonumber\\
+  &\mathrm{metric\_pri},\; \mathrm{method\_tier},\; \mathrm{record\_id}\big)(r),
+\end{align}
+ordered lexicographically descending on components 1--6 (primary $>$ unresolved; prior winner hash $\mathrm{frozen\_prim}_F{=}2$ $>$ prior primary pair $1$ $>$ new $0$; higher-specificity modality; finite quantitative readout; equilibrium $K_d{=}10 > K_i{=}9 > \Delta G{=}8 > \text{IC}_{50}{=}6 > \dots > \text{NGS}{=}1$; biophysical gold standard SPR/ITC/BLI/Tite-Seq $4$ $>$ ELISA/AlphaSeq $3$ $>$ cell $2$ $>$ screen $1$) and ascending on unique $\mathrm{record\_id}$. Thus $(\lat_F, \preceq)$ induces a strict total order on every duplicate group $G_\kappa$, yielding a unique, permutation-invariant winner $w_\kappa$. Over same-top-tier quantitative replicates $T_\kappa \subseteq G_\kappa$ (excluding folding stability), \sys{} replaces $w_\kappa.y$ with the log-space geometric mean $\hat{y}_\kappa = \exp(\frac{1}{|T_\kappa|}\sum_{r\in T_\kappa}\ln r.y)$ and recomputes thermodynamic parity:
+\begin{equation}
+  \mathrm{pAff}_\kappa = 9 - \log_{10}(\hat{y}_\kappa),\quad \Delta G_\kappa = R(273.15{+}T_C)\ln(\hat{y}_\kappa{\cdot}10^{-9}),
+\end{equation}
+with $R = 1.987204\times 10^{-3}\,\text{kcal/(mol}\cdot\text{K)}$ and majority-LOD handling for censored AlphaSeq cohorts.
+
+\subsection{Pluggable Domain-Physics Registry (\texorpdfstring{$\sigphys$}{Sigma\_phys})}
+
+\sys{} registers deterministic, vectorized predicates $\psi_j: R \to \{0,1\}^{|R|} \times \mathcal{M}_j$ dynamically into \texttt{Physics\-Constraint\-Registry} without modifying core operators (verified in \texttt{selftest.py} on a non-biological \texttt{materials\ub catalysis} stoichiometry/turnover plugin). Our biomolecular $\sigphys$ enforces six coupled physical invariants:
+(1) \emph{Thermodynamic Parity \& Bounds}: $y \in [10^{-6}, 10^{10}]\,\text{nM}$ ($1\,\text{fM}$--$10\,\text{M}$), $|\mathrm{pAffinity} - (9{-}\log_{10} y)| \le \varepsilon_p$ ($0.05$ unified / $10^{-4}$ aggregated), $|\Delta G - RT\ln(y\cdot 10^{-9})| \le 0.35\,\text{kcal/mol}$, and V2 three-state right-censoring ($\texttt{;rel=>}, y < 10\,\mu\text{M} \Rightarrow \text{binding\_label} \neq 1$);
+(2) \emph{Molecular Graph \& SMARTS Quarantine}: 100\% RDKit canonical SMILES plus rejection of SureChEMBL nitrile-inversion isonitriles (\texttt{[C-]\#[N+]}) and 10 synthesis-intermediate classes (Bpin, Fmoc, N-Boc/tBu, organometallics Si/Sn/Pd/B, etc.);
+(3) \emph{LC-MS $\mathrm{[M+H]^+}$ Exact-Mass Balance}: checks candidate SMILES MW against patent LC-MS $m/z$ within $\pm 1.65\,\text{Da}$ across 10 ESI/APCI adducts plus $^{37}\text{Cl}$/$^{81}\text{Br}$ $+2$ isotopologues;
+(4) \emph{Macrocycle \& Peptide Integrity}: 20-AA bounds ($4$--$100$\,aa, anti-INN word and $X{+}X$ doubling guards) and macrocyclic SMILES ($25 \le \text{HA} \le 750$, $\ge 3$ amides, ring $\ge 9$, zero uncyclized \texttt{2-SH} thiols);
+(5) \emph{Ig Domain \& VH/VL Pairing}: $\text{VH} \ge 95$\,aa, $\text{VL} \ge 85$\,aa, $\text{VH} \neq \text{VL}$, rejecting isolated CDRs, Fc tails, and linkerless scFv; and
+(6) \emph{Assay-Column \& Potency-Bin Purity}: blocks kinetic $k_d$, Biacore \texttt{RU}, Octet \texttt{nm} loading, \texttt{SD/SEM}, constant reagent columns, and symbolic decade-bin midpoints ($550/5500\,\text{nM}$).
+
+\subsection{Zero-Drift Invariants and Progressive Blinding}
+
+Across versions $v = 1,2,\dots$, $\mathsf{FreezeBlind}$ maintains append-only injective maps $\Phi_d^{(v)}: \mathcal{E}_d^{(v)} \hookrightarrow \mathcal{C}_d$ over $d \in \{\text{tgt}, \text{src}, \text{org}, \text{ds}\}$ (\texttt{TGT\ub XXXXXX}, \texttt{SRC\ub XXXXXX}, \texttt{ORG\ub XXXXXX}, \texttt{DS\ub XXX}). Under standard blinding policy $\Pi_{\text{L1}}$, operator $\mathcal{B}_{\Pi_{\text{L1}}}(R_{\text{pair}})$ substitutes identifiers with $\Phi_d^{(v)}$, rewrites \texttt{record\ub id} as \texttt{OB2P\ub XXXXXXXX}, clears the 9 metadata columns $W_\Pi$ (UniProt/PDB IDs, assay/conditions, titles, URLs, citations, locations, aggregator) to \texttt{""}, and scrubs \texttt{.pdb} tokens.
+
+\begin{proposition}[Monotonic Zero-Drift and Erasure Invariants]
+\label{prop:blinding}
+When $R_{\text{uni}}^{(v)} = R_{\text{uni}}^{(v-1)} \cup \Delta^{(v)}$ is processed by $\mathsf{PartitionDedup}(\lat_F)$ and $\mathsf{FreezeBlind}(\Phi^{(v-1)}, \Pi_{\text{L1}})$ guarded by transactional gate $\mathsf{verify\_zero\_frozen\_code\_drift}$:
+\begin{enumerate}[leftmargin=*, nosep]
+  \item \textbf{Monotonic Zero-Drift:} Every prior entity $e \in \mathrm{dom}(\Phi_d^{(v-1)})$ remains mapped identically ($\Phi_d^{(v)}(e) = \Phi_d^{(v-1)}(e)$), while new entities allocate strictly monotonic counters $> \max(\Phi_d^{(v-1)})$.
+  \item \textbf{Exact Cluster-Split Utility:} Injectivity of $\Phi_d^{(v)}$ preserves exact equivalence classes on $\mathcal{B}_{\Pi}(R_{\text{pair}}^{(v)})$ ($\mathrm{ARI}=\mathrm{NMI}=1.0$).
+  \item \textbf{Direct-Identifier Erasure:} Clearing $W_\Pi$ to \texttt{""} forces $H(X_{W_\Pi}) = 0$, hence zero mutual information $I(Y; X_{W_\Pi}) = 0$ for any sensitive label $Y$ observed solely through $W_\Pi$.
+\end{enumerate}
+\end{proposition}
+
+\noindent\emph{Justification.} (1) Each frozen winner $w_\kappa^{(v-1)}$ holds $\mathrm{frozen\_prim}_F{=}2$, dominating delta rows ($\le 1$) under $\lat_F$; append-only seeding plus the pre-promotion abort gate guarantees zero drift by induction on $v$. (2) Bijective renaming preserves contingency counts. (3) Constant output has zero entropy.
+
+\paragraph{Progressive Side-Channel Coarsening (\texttt{L1}$\rightarrow$\texttt{L2b}$\rightarrow$\texttt{L3}).} Proposition~\ref{prop:blinding}(3) guarantees zero direct leakage through $W_\Pi$, yet retaining fine-grained physical fields ($X_{\text{phys}}$) can still leak origin labs when one lab monopolizes a specialized HTS assay (e.g., Tite-Seq, AlphaSeq, cDNA-proteolysis) or fine sub-format strings (e.g., \texttt{DNA\ub Encoded\ub Library\ub Compound} leaking 2.10 nats MI). Rather than leaving this gap unmitigated, \sys{} extends \texttt{BlindingPolicy} with deterministic progressive tiers:
+\textbf{\texttt{L1}} (standard 9-col wipe);
+\textbf{\texttt{L2a}} (coarsens \texttt{experimental\ub method} $81{\to}4$ assay classes, \texttt{affinity\ub metric\ub type} $18{\to}4$, \texttt{merged\ub methods\ub summary} $459{\to}8$, and scrubs fine \texttt{binder\ub format} sub-labels);
+\textbf{\texttt{L2b}} (recommended: \texttt{L2a} + drops \texttt{merged\ub methods\ub summary}, buckets \texttt{assay\ub temperature\ub C} into 3 coarse regimes, and quantizes continuous readouts/merge counts); and
+\textbf{\texttt{L3}} (sequence/SMILES-only lower bound). Section~\ref{sec:exp3} demonstrates that \texttt{L2b} slashes Re-ID side-channels sharply while preserving 99.39\% ML utility and improving unseen-antigen Antibody ranking.
+
+%% ===========================================================================
+\section{System Architecture and Hybrid Operators}
+\label{sec:arch}
+%% ===========================================================================
+
+Implemented in \texttt{omnibio\ub sys} (6,623 core LOC across \texttt{data\ub model.py}, \texttt{operators.py}, and \texttt{adversarial\ub gate.py}), \sys{} composes five streaming operators with an independent read-only verifier (Figure~\ref{fig:arch}):
+
+\begin{itemize}[leftmargin=*, nosep, topsep=1pt]
+  \item \textbf{Op 1: \texttt{StreamIngestOperator}.} Streams raw \texttt{.gz} and ChEMBL-style MySQL \texttt{.dmp.tar.gz} (\texttt{r|gz}) in $O(1)$ RAM and 0\,MB scratch disk while skipping non-target tables. A bounded-memory parallel \texttt{Smiles\-Canonicalizer\-Cache} distributes unseen SMILES across $W$ RDKit processes while storing only 12-byte BLAKE2b digests for already-canonical/invalid entries ($M_{\text{cap}}{=}1.5\text{M}$ cap), followed by 128-bit exact replicate filtering.
+  \item \textbf{Op 2: \texttt{PhysicsExtractOperator}.} Parses irregular multi-jurisdiction HTML/CALS patent tables via dense 2D \texttt{colspan}/\allowbreak\texttt{rowspan} grid expansion (up to 16 header levels) and transposed-table recovery; links separated VH/VL antibody sequences to affinity tables via \texttt{Cross\-Table\-Clone\-Joiner} (4-level ST.25/ST.26 cascade + Ig domain classifier); validates macrocycles (RDKit topology + 2-SH thiol rejection) and small molecules (OPSIN~\cite{lowe2011opsin}/SureChEMBL gated by LC-MS mass balance and SMARTS quarantine); and handles right-censored $\text{pIC}_{50}$ inequality inversion.
+  \item \textbf{Op 3: \texttt{ResolveLineageOperator}.} Materializes $\gprov$ (174,742 normalized refs spanning 1941--2027) via an 8-stage resolution cascade (DOI/PMID/Patent $\to$ ChEMBL Doc $\to$ BindingDB RSID $\to$ OpenAlex/CrossRef/EuropePMC $\to$ patent family) and enforces anti-aggregator/depositor/curator sanitization.
+  \item \textbf{Op 4: \texttt{PartitionDedupOperator} (\sys{}-Python \& \sys{}-Hybrid).} Solves wide-key memory cliffs via two-pass external hash partitioning: \emph{Pass 1} streams Arrow batches ($b{=}250\text{K}$) into $B{=}16$ ZSTD Parquet buckets by $\kappa(r)$ (skew $\max/\min \approx 1.017$); \emph{Pass 2} processes one bucket at a time ($\approx N/B$ rows), runs \texttt{SCFAM:} cross-family dedup, sorts under $\lat_F$, and computes log-space geometric means. With \texttt{bucket\ub backend="duckdb"} (\textbf{\sys{}-Hybrid}), each $N/16$ bucket executes the exact 7-tuple $\lat_F$ window ranking, geometric mean, and AlphaSeq majority-LOD rule inside memory-capped DuckDB 2.0 (100\% bit-verified parity across all 44 columns on 100K real rows + edge cases).
+  \item \textbf{Op 5: \texttt{FreezeBlindOperator} \& Incremental $\Delta$ Merge.} Allocates append-only $\Phi_d^{(v)}$, enforces \texttt{verify\ub zero\ub frozen\ub code\ub drift}, applies $\Pi_{\text{L1}}$ or $\Pi_{\text{L2b}}$, and stages \texttt{.promoting} Parquets for atomic \texttt{os.replace} (streaming DuckDB \texttt{COPY} in Hybrid Pass 3). On incremental waves $\Delta^{(v)}$, Op 5 streams $R_{\text{pair}}^{(v-1)}$ to bypass $>99.99\%$ untouched pairs and re-aggregates only colliding pairs $C \cup \Delta^{(v)}$ under $\lat_F$, cutting $O(N\log(N/B))$ full re-sorting to $O(P)$ linear scan + $O(|\Delta|\log|\Delta|)$ sort at $O(N/B + b)$ RAM.
+\end{itemize}
+
+\paragraph{Read-Only Adversarial Separation (\gate{}).} Self-checking extractors---whether rule scripts or LLMs---inherit their author's blind spots. \sys{} therefore enforces strict read-only separation via \gate{} (\texttt{adversarial\ub gate.py}), which audits every staged table across 8 orthogonal gates (schema/vocab, RDKit/isonitrile, thermodynamic parity/censoring, bin-midpoint $550/5500$\,nM \& constant-column traps, forbidden \texttt{RU/nm/}$k_d$/\texttt{SD} regexes, anti-aggregator provenance, pair uniqueness/zero-drift, and 9-column zero-leak blinding). No artifact promotes unless \texttt{verdict == "PASS"}. As Table~\ref{tab:corpus_defects} shows, \gate{} intercepted 7 defect families ($>$2.17M rows fixed, 0 live escapes) and rejected \textbf{85.7\% (6/7)} of first-pass V3/V4 patent miners across 203 live HTML/LC-MS audits before Round-2 convergence. Because \gate{} is decoupled, it also wraps standalone LLM outputs directly (Sec.~\ref{sec:exp2}).
+
+%% ===========================================================================
+\section{Experimental Evaluation}
+\label{sec:eval}
+%% ===========================================================================
+
+\paragraph{Environment \& Protocol.} All systems, extraction, LLM, blinding, OLAP, and CPU ML benchmarks run on an Intel Core Ultra 9 285H workstation (16 logical cores, 31.43\,GB RAM, NVMe SSD, Windows 11) with Python 3.13.5, \texttt{omnibio\ub sys 1.0.0}, DuckDB 2.0.1, Polars 2.2.0, PyArrow 19.0.0, Pandas 2.2.3, scikit-learn 1.6.1, RDKit 2026.03.6, local \texttt{Qwen/Qwen2.5-1.5B-Instruct}~\cite{yang2024qwen25}, and blind zero-tool \texttt{Gemini 4 Neon} (\texttt{gemini-4-neon}, Nov.\ 2026) frontier inference (Exp 2C). Live V4 Parquets (\texttt{unified}: 539.6\,MB / 14.14M rows; \texttt{pair\ub unique\ub full}: 1,147.7\,MB / 11.65M pairs; \texttt{blinded}: 968.6\,MB; \texttt{provenance\ub master}: 11.7\,MB / 174.7K refs) are mounted strictly read-only. Every Exp 1/5 engine runs in an isolated subprocess with 25\,ms \texttt{psutil} RSS polling, 250\,ms spill/scratch-disk polling, and a deterministic 14.0\,GiB \texttt{OOM\ub GUARD}. Quality, blinding, and ML benchmarks report 1,000-bootstrap 95\% CIs and paired Wilcoxon tests across 3 seeds.
+
+\subsection{Exp 1 \& 5: Steelman Scalability, \sys{}-Hybrid, and OLAP}
+\label{sec:exp1}
+
+\input{tables/tab2_exp1_steelman_and_hybrid.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig2_exp1_steelman_scalability.pdf}
+  \vspace{-0.5pt}
+  \caption{Exp 1 scalability across wide-key, Steelman hash-key DuckDB/Polars, and \sys{} ($B{=}16$): (a) wall-clock runtime (100K$\rightarrow$14.14M); (b) peak RSS \& temp disk (sort spill vs.\ 2.39\,GiB bucket scratch) vs.\ OOM cliffs; (c) live 14.14M V3$\rightarrow$V4 incremental vs.\ full rebuild and $B{=}16$ knee.}
+  \Description{Three-panel systems benchmark plots showing scale-up runtime, peak RSS and spill disk, and live 14.14M V3 to V4 incremental versus full rebuild.}
+  \label{fig:exp1_scale}
+  \vspace{-3mm}
+\end{figure*}
+
+\paragraph{Wide-Key OOM Cliffs vs.\ Steelman Hash-Key Engines vs.\ \sys{}-Hybrid.}
+We test whether general-purpose engines fail only on wide composite keys (sequences + SMILES) or whether memory/spill cliffs persist after applying our 128-bit surrogate-hash optimization. Table~\ref{tab:exp1_steelman} and Figure~\ref{fig:exp1_scale} evaluate \emph{both} regimes under identical $\lat$, geometric mean, bijective coding, and 9-col blinding (100\% exact pair parity across all completing runs):
+\begin{itemize}[leftmargin=*, nosep]
+  \item \emph{Wide-Key Baselines Fail Early:} Grouping directly on wide keys hits memory cliffs: DuckDB Default (13.70\,GiB), DuckDB 2GB Spill (OOM at 2.14\,GiB), Polars Stream (13.70\,GiB), and PyArrow (13.77\,GiB) all OOM at \textbf{2M rows}; Polars Eager (13.76\,GiB) and Pandas (12.92\,GiB) OOM at \textbf{5M}.
+  \item \emph{Steelman Hash-Key Unlocks DuckDB at High Memory/Spill Cost:} With 128-bit surrogate hashes, Polars Stream leads up to 5M (\textbf{6.3\,s}, 7.97\,GiB RSS) before hitting the OOM guard at 10M (12.13\,GiB), while DuckDB 3GB finishes 5M (214.7\,s, 9.19\,GiB spill) before OOM at 10M. Given 6\,GiB RAM, \textbf{DuckDB Steelman 6GB} finishes 14.14M rows (11,647,306 pairs) in \textbf{721.1\,s} at \textbf{6.52\,GiB} RSS and \textbf{18.67\,GiB} SSD sort spill---yet stateless SQL \texttt{DENSE\_RANK()} mutates \textbf{100.0\%} of \texttt{TGT\_}/\texttt{SRC\_}/\texttt{ORG\_} codes across V3$\rightarrow$V4!
+  \item \emph{\sys{}-Hybrid ($B{=}16$+DuckDB) Wins at 5M--14.14M Scale:} $B{=}16$ partitioning sustains flat 53--55K rows/s via sequential ZSTD bucket scratch. \sys{}-Python finishes 14.14M in 505.3\,s (3.05\,GiB RSS), while \textbf{\sys{}-Hybrid} finishes in \textbf{265.7\,s} (\textbf{$2.71\times$} faster than DuckDB 6GB, \textbf{$1.90\times$} faster than Python) at \textbf{3.96\,GiB} RSS ($1.65\times$ lower RAM) and \textbf{2.39\,GiB} sequential bucket scratch (\textbf{$7.8\times$} smaller than DuckDB's 18.67\,GiB sort spill), leading DuckDB 6GB already at 5M (90.3\,s vs.\ 115.8\,s) and 10M (182.6\,s vs.\ 485.5\,s).
+\end{itemize}
+
+\paragraph{Microbenchmarks (Exp 1B--1E) \& Interactive OLAP (Exp 5).}
+Sweeping $B \in \{1..64\}$ on 2M rows confirms $O(N/B)$ scaling: $B{=}16$ cuts peak RSS \textbf{$4.34\times$} ($6.33\to 1.46$\,GiB) at $+7.2\%$ wall time (skew $1.017\times$). \texttt{ZSTD-3} compresses 2M rows $5.61\times$ ($1.90\text{GB} \to 338.9\text{MB}$, $3.22\times$ smaller than Snappy) with faster full scans ($0.890$\,s vs.\ $0.996$\,s). On live 14.14M V3$\rightarrow$V4 upgrades ($+32{,}155$ rows), incremental delta merge bypasses \textbf{99.997\%} of untouched pairs (318 colliding pairs) with 0 drift: \sys{}-Python runs in 322.6\,s ($1.69\times$ vs.\ 545.9\,s full), while \textbf{\sys{}-Hybrid Incremental} finishes in \textbf{45.2\,s} (3.88\,GiB RSS)---\textbf{$6.62\times$} faster than Hybrid full rebuild (299.3\,s), \textbf{$7.14\times$} faster than Python incremental, and \textbf{$15.96\times$} faster than DuckDB 6GB full rebuild! \texttt{Smiles\-Canonicalizer\-Cache} scales $6.36\times$ at $W{=}8$ ($30.7\text{K}$ rows/s), and zero-unpack streaming over 1.60\,GB \texttt{CSV.gz} runs $1.14\times$ faster with 0\,MB temp disk. Exp 5 (Table~\ref{tab:exp1_steelman} bottom) confirms 100\% parity across DuckDB, Polars, and PyArrow on live ZSTD V4 Parquets (Q1--Q6): DuckDB leads cold latency (\textbf{0.140--0.755\,s}, 106--302\,MB RSS, auditing 5.87M quantitative rows in 0.175\,s with \textbf{0} thermo errors and 11.65M split integrity in 0.755\,s vs.\ Polars' 3.55\,GiB), while Polars leads warm scan/filter queries (Q1/Q4/Q5: \textbf{11.9--27.8\,ms}).
+
+\subsection{Exp 2: Non-Circular Recall, Local \& Frontier LLMs, and QA Gates}
+\label{sec:exp2}
+
+\input{tables/tab3_exp2_recall_llm_and_gates.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.89\textwidth]{figures/fig3_exp2_llm_recall_pareto.pdf}
+  \vspace{-0.5pt}
+  \caption{Exp 2 patent extraction: (a) \texttt{GPAT-Recall-18} Table vs.\ E2E DER across rules, \texttt{Qwen2.5-1.5B} (\texttt{L1--L3}), blind frontier \texttt{Gemini 4 Neon} (\texttt{F1--F3}), and \sys{} (\texttt{B4--B5}); (b) 5-category Stage-2 FN taxonomy; (c) \texttt{GPAT-Gold-60} leave-one-gate-out ablations on $\sigphys$.}
+  \Description{Three-panel patent extraction chart showing GPAT-Recall-18 Defect Escape Rates across eleven systems including local Qwen2.5 and blind frontier Gemini 4 Neon LLM baselines, five-category false negative taxonomy, and six GPAT-Gold-60 leave-one-gate-out ablations.}
+  \label{fig:exp2_llm}
+  \vspace{-3mm}
+\end{figure*}
+
+To evaluate both \emph{defect rejection} and \emph{non-circular recall}, we pair two benchmarks: (i) \textbf{\texttt{GPAT-Gold-60}} (60 US/EP/CN/WO patents, 4,174 HTML tables, 2,744 \texttt{colspan} tags, 5,290 Stage-1 $\to$ 3,636 Stage-2 gold rows) for $\sigphys$ gate ablations; and (ii) \textbf{\texttt{GPAT-Recall-18}} (18 stratified patents: 6 Ab / 6 Pep / 6 SM; 7 US / 5 EP / 4 CN / 2 WO; 9 clean / 6 remediated / 3 dropped), with \textbf{2,747 gold affinity rows} (789 in-window) curated directly from raw HTML tables \emph{independently} of Stage-2. We benchmark 11 pipelines on Track A (pure table extraction) and Track B (end-to-end DB ingestion)---including 36 deterministic local \texttt{Qwen2.5-1.5B-Instruct} runs (\texttt{L1--L3}) and 36 strictly blind, isolated zero-tool frontier \texttt{Gemini 4 Neon} runs (\texttt{F1--F3}, 100\% strict JSON) on byte-identical prompts: Zero-Shot (\texttt{L1/F1}), DocETL 2-pass reflection (\texttt{L2/F2}), and Zero-Shot + read-only \gate{} (\texttt{L3/F3}). Table~\ref{tab:exp2_recall_llm} and Figure~\ref{fig:exp2_llm} show four findings:
+
+\begin{enumerate}[leftmargin=*, nosep]
+  \item \textbf{Honest Non-Circular Precision/Recall Trade-Off \& Residual FP.} Against all 2,747 raw-HTML gold rows, \sys{} Stage-2 (\texttt{B5}) achieves \textbf{99.86\% Precision} [99.52\%, 100.00\%] (690/691, \textbf{0.14\% DER})---candidly surfacing \textbf{1 residual FP} (\texttt{US9592293B2} clone \texttt{3H7}: a collapsed \texttt{NB} cell shifted $k_{\text{off}}{=}5.58{\times}10^{-5}\,\text{s}^{-1}$ into $K_D$ as $55{,}800\,\text{nM}$). Non-circular recall is \textbf{25.12\% Micro / 40.46\% Macro} (\textbf{60.25\%} Clean-9; \textbf{82.5\%} SM Clean-3). Figure~\ref{fig:exp2_llm}b audits all 2,057 FNs: \textbf{37.24\% (766)} unparsable bitmap structures/conjugates (\texttt{FN2}), \textbf{36.46\% (750)} \emph{deliberate wholesale quarantine} of defective filings (\texttt{FN1}), \textbf{16.53\% (340)} secondary cell/mutant assays (\texttt{FN4}), \textbf{6.66\% (137)} missed secondary tables (\texttt{FN3}), and \textbf{3.11\% (64)} USPTO header typos/censored tables (\texttt{FN5}).
+  \item \textbf{Frontier LLMs Solve Table Reading Yet Fail E2E Physics; Read-Only \gate{} Bridges the Gap at \$0 Extra Tokens.} On local \texttt{Qwen2.5-1.5B}, \texttt{L1} (926 tok/p, 37.0\,s/p) suffers \textbf{27.21\%} Table / \textbf{84.56\%} E2E DER; DocETL reflection (\texttt{L2}, $2.08\times$ tok) \emph{worsens} Table DER to \textbf{31.54\%} (overwriting 6/6 \texttt{CN115975029B} $\text{IC}_{50}$ rows with $10^9\times$-off $K_D$), whereas \gate{} (\texttt{L3}, $+0.01$\,s/p, \$0) cuts Table DER \textbf{58.0\%} ($11.43\%$) and lifts E2E precision \textbf{$2.83\times$} ($43.75\%$). Scaling to blind frontier \texttt{Gemini 4 Neon} (\texttt{F1}) solves pure HTML table reading---\textbf{99.15\%} Track A precision (\textbf{0.85\%} Table DER, \textbf{44.36\%} In-Window recall, \textbf{$3.54\times$} more table TPs than \texttt{L1}: 350 vs.\ 99)---yet \emph{still fails E2E DB ingestion} at \textbf{75.35\%} Track B DER (\textbf{24.65\%} E2E P, 46.46\% ChemVal) because text-only reasoning cannot verify RDKit graphs, uncyclized \texttt{2-SH} thiols, LC-MS $\mathrm{[M+H]^+}$ mass balance, or cross-table VH/VL ST.26 joins. Pass-2 reflection (\texttt{F2}, $2.32\times$ tok, 315.0\,s/p, \$3.69/1K E2E) still cuts In-Window recall ($44.36\%\to 41.44\%$, $-23$ TPs) at 73.56\% E2E DER. Wrapping \texttt{F1} with read-only \gate{} (\texttt{F3}, $+0.02$\,s/p, \$0 extra tokens) quarantines 3/3 Track A errors and 194 defective E2E rows (149 chem/seq, 30 LC-MS, 10 \texttt{2-SH}, 4 Fab/VL, 1 bounds), driving Table DER to \textbf{0.00\%} (100\% P) and boosting E2E P \textbf{$2.22\times$} ($24.65\%\to 54.72\%$, \textbf{100.0\%} ChemVal, $-30.1$\,pp DER, 0 TPs lost; Ab/Pep/SM DER 78.9\%/53.8\%/25.6\%).
+  \item \textbf{\sys{} Dominates the Cost--Quality Pareto.} \sys{} Stage-2 (\texttt{B5}, \textbf{0.16\,s/pat}, \textbf{\$0 API}) is \textbf{$231\times$} faster than \texttt{L1} and \textbf{$1{,}185\times$} faster than \texttt{F1} (189.6\,s/p, \$1.79/1K E2E), with \textbf{$7.93\times$} higher E2E recall ($25.12\%$ vs.\ $3.17\%$) and \textbf{$538\times$} lower E2E DER ($0.14\%$ vs.\ $75.35\%$; $604\times$ vs.\ \texttt{L1}).
+  \item \textbf{94.2\% of Stage-1 Defects Escape Deequ; All 6 $\sigphys$ Gates Are Load-Bearing.} On \texttt{GPAT-Gold-60} (Table~\ref{tab:exp2_recall_llm} bottom, Figure~\ref{fig:exp2_llm}c), Deequ on Stage-1 (\texttt{B3b}) removes only 118/2,045 defects (DER $38.66\%\to 37.26\%$, \textbf{94.2\% escape}). Disabling any single $\sigphys$ gate triggers leakage---led by Ig VH/VL join (26.79\% DER, 994 rows) and SMARTS isonitrile/intermediate quarantine (18.02\%, 799 rows), down through macrocycle 2-SH (8.30\%), LC-MS mass balance (7.15\%), RU/nm/$k_d$ guards (2.48\%), and cross-family dedup (0.87\%).
+\end{enumerate}
+
+\subsection{Exp 3: Provenance Audit \& Progressive Blinding Pareto}
+\label{sec:exp3}
+
+\input{tables/tab4_exp3_blinding_pareto.tex}
+
+\paragraph{Zero-Drift, Residual Orphans, \& Paywall Ceiling.} Direct snapshot diffs across V2-P3$\rightarrow$V3$\rightarrow$V4 confirm Proposition~\ref{prop:blinding}(1) at full scale: \textbf{0 missing} and \textbf{0 mutated} frozen codes across 52,188 \texttt{TGT\ub }, 81,321 \texttt{SRC\ub }, 45,245 \texttt{ORG\ub }, and 114 \texttt{DS\ub } entries. Primary attribution reaches \textbf{99.9551\%}, leaving exactly 6,348 irreducible \texttt{Unresolved\ub Secondary} rows (0.0449\%; 99.72\% from a stripped-provenance legacy \texttt{jglaser} dump). Open-access URL coverage reaches \textbf{87.86\%} (100.0\% on all 2.09M patent, 4.90M preprint, and PDB rows); 99.33\% of missing-OA rows are closed-access DOI literature dominated by \textbf{Elsevier (51.61\%) + ACS (42.44\%) = 94.04\% combined}, with OA rising monotonically from 13.6\% (1990s) to 96.8\% (2020--27). Full-table scanning of all 11,647,306 blinded rows certifies \textbf{0 leaks} across 104,825,754 wiped cells, 0 regex/substring leaks, and exact $\text{ARI}=\text{NMI}=1.0000$.
+
+\paragraph{Exp 3B: Progressive Side-Channel Coarsening Privacy--Utility Pareto.}
+On the 200K stratified audit (3-seed \texttt{HistGBDT}), \texttt{L1} erasure hits 0.0000 nats MI on all 9 wiped columns, yet fine assay strings (\texttt{Tite-Seq}, \texttt{AlphaSeq}, \texttt{cDNA-proteolysis}) expose an HTS lab side-channel (97.24\% Lab Acc vs.\ 70.90\% modality floor; 55.86\% Target Acc vs.\ 25.78\% floor). Table~\ref{tab:exp3_pareto} and Figure~\ref{fig:exp3_exp4}a show the \texttt{L0}$\to$\texttt{L3} Pareto paired with \texttt{TGT\ub }-disjoint unseen-target ML utility (3 seeds, 1,000-bootstrap CIs):
+\begin{itemize}[leftmargin=*, nosep]
+  \item \textbf{\texttt{L2b} Cuts Excess Re-ID by 65--78\%:} Moving \texttt{L1}$\to$\texttt{L2b} cuts Top-50 Target excess accuracy above the modality floor by \textbf{$-78.3\%$} ($55.86\%\to 32.32\%$, F1 $-67.2\%$), Top-50 Lab excess by \textbf{$-65.1\%$} ($97.24\%\to 80.10\%$, F1 $-49.6\%$; 50.43\% w/o modality), Patent NMI by \textbf{$-49.4\%$} ($0.427\to 0.216$), and Peptide lab NMI by \textbf{$-74.8\%$} ($0.997\to 0.251$).
+  \item \textbf{99.39\% Utility Retained---and Unseen Antibody $\rho$ \emph{Improves}:} Across SM, Peptide, and Antibody unseen targets, \texttt{L2b} retains \textbf{99.39\%} macro $\rho$ ($0.4967\to 0.4936$, RMSE $+0.0028$, $\text{ARI}{=}1.00$). On 612 unseen Antibody antigens, \texttt{L2b} \emph{lifts} $\rho$ by \textbf{$+0.0273$} ($0.4680\to 0.4953$, 95\% CI $[+0.0048, +0.0503]$, RMSE $1.216\to 1.194$) by eliminating lab-tag shortcut overfitting.
+\end{itemize}
+
+\subsection{Exp 4: Downstream ML Ablations and GPU Pretraining Suites}
+\label{sec:exp4}
+
+\input{tables/tab5_exp4_ml_and_gpu_impact.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.89\textwidth]{figures/fig4_exp3_exp4_blinding_and_ml.pdf}
+  \vspace{-0.5pt}
+  \caption{Exp 3B \& Exp 4 impact: (a) \texttt{L1}$\rightarrow$\texttt{L3} Privacy--Utility Pareto (\texttt{L2b} slashes Re-ID, lifts Ab $\rho$); (b) Exp 4A(i) leakage inflation ($+0.18$--$+0.36\,\rho$); (c) Exp 4A(ii) V1$\rightarrow$V4 ladder on unseen targets; (d) Exp 4B 15/15 published multi-modal foundation models lifted on public \texttt{OmniDisplay-4M} ($+0.3418\,\rho$, $p=6.10\times 10^{-5}$).}
+  \Description{Four-panel chart showing Exp 3B blinding Pareto frontier, Exp 4A leakage inflation, V1 to V4 curation ladder, and Exp 4B paired Spearman lift across 15 published multi-modal foundation models on public OmniDisplay-4M.}
+  \label{fig:exp3_exp4}
+  \vspace{-3mm}
+\end{figure*}
+
+Table~\ref{tab:exp4_ml_gpu} and Figure~\ref{fig:exp3_exp4}b--d establish that \sys{}'s curation directly drives statistically significant ML gains:
+\begin{itemize}[leftmargin=*, nosep]
+  \item \textbf{Exp 4A Controlled CPU Ablations (4 Modalities, 3-Seed HGB/Ridge):} (i) \emph{Leakage Inflation}: Pre-dedup random splits inflate HGB $\rho$ by \textbf{$+0.178$ to $+0.365$} across all four modalities ($p \le 9.25\times 10^{-99}$; worst on Antibody $+0.365$ due to 97.2\% replicate density), eliminated by \sys{}'s blinded \texttt{TGT\ub }-disjoint split. (ii) \emph{Equal-Budget V1$\rightarrow$V4 Ladder}: On strictly unseen targets at fixed train size, repairing V1 folding contamination and adding V3/V4 patents lifts Peptide $0.000 \to 0.430$ ($p < 10^{-300}$), Antibody $-0.002 \to 0.261$ (V4 vs.\ V2 $+0.111$, $p=7.48\times 10^{-9}$), Aptamer $0.108 \to 0.315$, and Small Molecule $0.427 \to 0.435$ (and $+0.151$ SM / $+0.085$ Ab / $+0.061$ Pep on held-out clinical patent targets). (iii) \emph{CleanML Defect Injection}: Injecting realistic pre-QA cohort defect rates degrades HGB in 20/20 individual injections on clean seen-target tests, collapsing $\rho$ by \textbf{$-0.149$ to $-0.229$} ($p \le 7.08\times 10^{-12}$).
+  \item \textbf{Exp 4B Verified Public GPU Foundation-Model Suites (2 Public Suites):} Programmatically cross-verified against raw benchmark CSVs/logs (max abs.\ diff $\le 5\times 10^{-5}$): (1) \emph{Suite A (Public V3$\rightarrow$V4 Scaling)}: Scaling curated public corpora from V3 (1.26M) $\to$ V4 (2.42M) lifts Cold-Antigen ranking by \textbf{$+0.0409\,\rho$} ($0.1626\to 0.2035$, 312 panels) and HTS-UnseenBinder ranking by \textbf{$+0.4018\,\rho$} ($0.0408\to 0.4426$, 91 panels). (2) \emph{Suite B (Public \texttt{OmniDisplay-4M} Multi-Modal Benchmark)}: Training on blinded \sys{} lifts \textbf{15/15} published journal foundation models across all 4 modalities (\texttt{ESM-2}, \texttt{AntiBERTa2-CSSP}, \texttt{AbMPNN}, \texttt{ProteinMPNN}, \texttt{PeptideCLM}, \texttt{ChemBERTa-2}, \texttt{RiNALMo}, \texttt{RaptGen}, \texttt{DeepSELEX}, etc.) from $0.0305 \to 0.3723$ mean $\rho$ (\textbf{$+0.3418\,\rho$}, $p=6.10\times 10^{-5}$; Figure~\ref{fig:exp3_exp4}d), and lifts 4-modality Macro $\rho$ from $0.0876 \to 0.3827$ ($+0.2951$) and Specificity AUROC from $0.5566 \to 0.8535$ ($+0.2969$).
+\end{itemize}
+
+\raggedbottom
+%% ===========================================================================
+\section{Operational Lessons Learned and Related Work}
+\label{sec:lessons}
+%% ===========================================================================
+
+\paragraph{Four Operational Lessons for Scalable Scientific Data Science.}
+Evolving \sys{} across four live snapshots (V1$\rightarrow$V4) distilled four generalizable principles for scientific data systems:
+\begin{enumerate}[leftmargin=*, nosep, topsep=1pt]
+  \item \textbf{Hash Partitioning + Hybrid Vectorized Buckets Beat Wide-Key SQL and Monolithic Spill.} 128-bit surrogate hashes remove 2M-row OOM cliffs, yet monolithic spill thrashes disk (18.67\,GiB, 721\,s in DuckDB 6GB) and stateless SQL mutates 100\% of frozen codes. $B{=}16$ partitioning + in-bucket DuckDB finishes 14.14M rows $2.71\times$ faster (265.7\,s, 3.96\,GiB RSS, 2.39\,GiB bucket scratch---$7.8\times$ smaller) and runs zero-drift incremental merges in 45.2\,s ($15.96\times$).
+  \item \textbf{Frontier LLMs Solve Table Reading Yet Fail E2E Physics---Read-Only Physical Oracles Are Mandatory.} Scaling \texttt{Qwen2.5-1.5B} $\to$ blind zero-tool \texttt{Gemini 4 Neon} (100\% strict JSON) cuts Table DER $32\times$ ($27.2\%\to 0.85\%$) yet still leaves 75.35\% E2E DB DER without RDKit/LC-MS/ST.26 verification, while Pass-2 reflection drifts (\texttt{L2}) or drops 23 TPs (\texttt{F2}) at $>2\times$ tokens. Read-only \gate{} drives frontier Table DER to 0.00\%, lifts E2E precision $2.22\times$--$2.83\times$ at \$0 extra tokens, and rejected 85.7\% of flawed first-pass miners.
+  \item \textbf{Zero-Defect Pretraining Intentionally Trades Wholesale Quarantine Recall for 99.86\% Precision.} Chasing 100\% patent recall injects bitmap ambiguity and shifted cells. Wholesale quarantine (\texttt{FN1}: 36.5\% of FNs) yields 99.86\% raw-HTML precision (60.3\%--82.5\% clean-patent recall), preventing the $-0.15$ to $-0.23\,\rho$ CleanML collapse.
+  \item \textbf{Erasure Alone Leaves Assay Side-Channels---Coarsening Closes the Gap and Regularizes ML.} Wiping identifiers achieves 0 nats MI on cleared columns yet leaves HTS assay fingerprints. Coarsening (\texttt{L2b}) cuts excess target/lab Re-ID by 78.3\%/65.1\% and \emph{improves} unseen-antigen Antibody $\rho$ ($+0.0273$) by eliminating lab-tag shortcut overfitting.
+\end{enumerate}
+
+\paragraph{Related Work.}
+\emph{Pretraining Curation:} Data-Juicer~\cite{chen2024datajuicer,chen2025datajuicer2}, OmniTable~\cite{fu2026omnitable}, Lingua Manga~\cite{chen2023linguamanga}, Dolma~\cite{soldaini2024dolma}, and FineWeb~\cite{penedo2024fineweb} scale text/media filtering and MinHash dedup, whereas \sys{} targets quantitative scientific corpora requiring domain-physics laws ($\sigphys$), precedence lattices ($\lat$), and zero-drift blinding.
+\emph{Document-to-Table Extraction:} Evaporate~\cite{arora2023evaporate}, ELEET~\cite{urban2024eleet}, LOTUS~\cite{patel2025lotus}, DocETL~\cite{shankar2025docetl}, Palimpzest~\cite{liu2025palimpzest}, ZenDB~\cite{lin2025zendb}, Abacus~\cite{russo2026abacus}, MOAR~\cite{wei2026moar}, TWIX~\cite{lin2026twix}, MoDora~\cite{wu2026modora}, and Document-to-Database/DataMosaic~\cite{zhang2026doc2db,zhang2026datamosaic} optimize LLM operators or relational-FD repair; \sys{} couples 2D HTML/CALS grids and cross-table biological joins with deterministic physical invariants, streaming 14M-row dedup, and read-only verification that hardens local and frontier LLMs (\texttt{L3}/\texttt{F3}).
+\emph{Provenance, Cleaning, \& Leakage:} Provenance systems~\cite{buneman2001provenance,green2007semirings,lin2026blip}, tabular cleaning/ER (HoloClean~\cite{rekatsinas2017holoclean}, Deequ~\cite{schelter2018deequ}, Raha/Baran~\cite{mahdavi2019raha,mahdavi2020baran}, ActiveClean~\cite{krishnan2016activeclean}, RetClean~\cite{eltabakh2024retclean}, Magneto~\cite{liu2025magneto}, GIDCL~\cite{yan2025gidcl}, MinPrep~\cite{zhen2026minprep}, LLM-CER~\cite{wang2026llmcer}), ML debugging (CleanML~\cite{li2021cleanml}, mlinspect~\cite{grafberger2022mlinspect},~\cite{kapoor2023leakage}), and Croissant/Datasheets~\cite{akhtar2024croissant,gebru2021datasheets} tackle isolated facets; \sys{} unifies multi-hop provenance ($\gprov$), physics-gated extraction across 114 raw archives~\cite{zdrazil2024chembl,gilson2016bindingdb,papadatos2016surechembl,jankauskaite2019skempi2,dunbar2014sabdab,raybould2021covabdab,chungyoun2024flab,liu2015pdbbind}, progressive blinding, Croissant 1.0 metadata, and foundation-model validation.
+
+%% ===========================================================================
+\section{Limitations, Generality, and Conclusion}
+\label{sec:conclusion}
+%% ===========================================================================
+
+\paragraph{Limitations \& Generality.} Four boundaries remain: (1) \emph{Bitmap Tables} drive 37.2\% of patent FNs, motivating future $\sigphys$-gated VLM/OCSR or frontier-LLM (\texttt{F3}) fallbacks paired with deterministic physical verifiers; (2) \emph{Paywalls} account for 94.04\% (Elsevier/ACS) of missing OA URLs; (3) \emph{Irreducible Orphans} leave 0.0449\% legacy rows unresolvable; and (4) \emph{Modality Floor} yields a 70.9\% lab baseline under \texttt{L2b} (removable by dropping modality when strict lab anonymity is required). Because \sys{}'s operators, $\gprov$, $\lat$, blinding, and \gate{} contain zero biology-hardcoded control flow, porting to catalysis or clinical registries requires only registering new predicates in \texttt{Physics\-Constraint\-Registry}.
+
+\paragraph{Conclusion.} \sys{} unifies five streaming operators, hybrid DuckDB bucket execution, progressive blinding, and read-only adversarial verification. On 14.14M biomolecular records, it finishes full curation in 265.7\,s (3.96\,GiB RSS, 2.39\,GiB bucket scratch, $2.71\times$ faster than Steelman DuckDB 6GB) and live upgrades in 45.2\,s, achieves 99.86\% non-circular patent precision $1{,}185\times$ faster than blind frontier LLMs ($231\times$ vs.\ local LLMs) at \$0 API cost, closes assay side-channels while lifting unseen-antibody $\rho$, and improves foundation models across 4-modality CPU ablations and 15/15 published multi-modal models on public GPU suites. All operators, benchmarks, Croissant 1.0 metadata, and blinded artifacts are released at \url{https://github.com/guogaoxing/omnibio-pvldb}.
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

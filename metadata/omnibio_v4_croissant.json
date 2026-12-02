@@ -1,0 +1,2354 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "omnibio": "https://github.com/guogaoxing/omnibio-pvldb/ns#",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "sha256": "cr:sha256",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "OmniBio-V4",
+  "alternateName": "OmniBio: Constraint-Driven Curation, Provenance Lineage, and Zero-Leakage Blinding for Scientific Pretraining Data [Scalable Data Science]",
+  "description": "OmniBio V4 is a 14,137,416-row (11,647,306 pair-unique) 1D sequence and SMILES multi-modal biomolecular interaction pretraining lakehouse spanning 6 modalities, 114 datasets, and 16,357 global patents (US/WO/EP/CN), built via 5 composable streaming operators (with hybrid DuckDB 2.0 in-bucket execution) and an independent read-only forensic verifier (AdversarialGate). Achieves 99.9551% primary attribution, 87.8633% open-access URL coverage, 0 frozen-code drift across V2->V3->V4 (52,188 TGT_, 81,321 SRC_, 45,245 ORG_, 114 DS_), 0 metadata leaks across 104,825,754 wiped cells, 99.86% non-circular patent precision on GPAT-Recall-18 (2,747 raw-HTML gold rows), and L2b progressive coarsening retaining 99.39% unseen-target ML Spearman.",
+  "version": "4.0.0-sds",
+  "url": "https://github.com/guogaoxing/omnibio-pvldb",
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": "Gaoxing Guo",
+      "email": "22210700110@m.fudan.edu.cn",
+      "affiliation": {
+        "@type": "sc:Organization",
+        "name": "Research Institute of Intelligent Complex Systems, Fudan University"
+      }
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Siqi Sun",
+      "email": "siqisun@fudan.edu.cn",
+      "affiliation": {
+        "@type": "sc:Organization",
+        "name": "Research Institute of Intelligent Complex Systems, Fudan University"
+      }
+    }
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "isLiveDataset": false,
+  "keywords": [
+    "scalable data science",
+    "scientific pretraining data curation",
+    "domain-physics invariants",
+    "provenance lineage",
+    "hybrid out-of-core deduplication",
+    "progressive side-channel blinding",
+    "patent table extraction",
+    "PVLDB 2027"
+  ],
+  "rai:dataCollection": "Streaming ingestion of open-access primary literature, ChEMBL 37, BindingDB 2026-11, display selection repositories, and global multi-jurisdiction Google Patents (US/EP/CN/WO) governed by deterministic domain-physics constraints (Sigma_phys) and closed-loop read-only auditing.",
+  "rai:dataPreprocessingProtocol": "1) StreamIngestOperator (Arrow iter_batches + bounded parallel RDKit SMILES cache + zero-unpack gzip/MySQL); 2) PhysicsExtractOperator (2D HTML/CALS colspan recovery, cross-table VH/VL join, macrocycle/SMARTS/isonitrile quarantine, LC-MS [M+H]+ exact-mass balance, thermodynamic parity); 3) ResolveLineageOperator (multi-hop primary provenance DAG & anti-aggregator sanitizer); 4) PartitionDedupOperator (B=16 external BLAKE2b hash partitioning with Pandas or Hybrid DuckDB 2.0 in-bucket SQL, 7-tuple PrecedenceLattice, cross-family patent dedup, log-space geometric mean); 5) FreezeBlindOperator (append-only TGT_/SRC_/ORG_/DS_/OB2P_ codes, zero-drift hard gate, incremental delta merge, L1 9-col erasure and optional L2a/L2b progressive assay/physics side-channel coarsening).",
+  "rai:dataLimitations": "1) 6,348 unified rows (0.0449%) remain Unresolved_Secondary (99.72% stripped-provenance legacy jglaser dump); 2) 1,715,820 rows (12.14%) lack OA URLs (99.33% closed-access paywalled DOI literature, 94.04% Elsevier+ACS); 3) Bitmap chemical/affinity patent tables account for 37.24% of non-circular FNs on GPAT-Recall-18; 4) L1 erasure guarantees 0.0000 nats MI on all 9 wiped columns while HTS assays leave a lab side-channel mitigated by L2b progressive coarsening (-78.3% excess Target / -65.1% excess Lab Re-ID at 99.39% ML retention); 5) 4,128 proprietary In_House_WetLab rows remain internal and excluded from public redistribution.",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "omnibio_unified_v4_parquet",
+      "name": "omnibio_multimillion_unified.parquet",
+      "description": "39-column unified V4 measurement corpus (14,137,416 rows, 539.56 MB ZSTD Parquet).",
+      "contentUrl": "https://github.com/guogaoxing/omnibio-pvldb/releases/v4/omnibio_multimillion_unified.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentSize": "539558409 B",
+      "sha256": "ff9404f3748fa281fa4e8d0917b1c2dd51b68c2c6bd9459b4c58115487dc8dc1"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "omnibio_pair_unique_full_parquet",
+      "name": "omnibio_v2_pair_unique_full.parquet",
+      "description": "44-column deduplicated pair-unique full table (11,647,306 unique pairs, 1147.68 MB ZSTD Parquet).",
+      "contentUrl": "https://github.com/guogaoxing/omnibio-pvldb/releases/v4/omnibio_v2_pair_unique_full.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentSize": "1147676030 B",
+      "sha256": "0350d99ab5fe0e5282ecd80f3f8b28d3ed805d107b30b2e1c61fdb0c930970a8"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "omnibio_pair_unique_blinded_parquet",
+      "name": "omnibio_v2_pair_unique_antigen_blinded.parquet",
+      "description": "44-column zero-leakage blinded training corpus (11,647,306 unique pairs, 968.58 MB ZSTD Parquet; 9 metadata columns wiped: target_pdb_id, target_uniprot_id, platform_or_assay, assay_conditions_or_replicate, original_title_or_patent_title, open_access_source_url, source_citation, source_location, aggregator_source).",
+      "contentUrl": "https://github.com/guogaoxing/omnibio-pvldb/releases/v4/omnibio_v2_pair_unique_antigen_blinded.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentSize": "968578527 B",
+      "sha256": "75073af672dd18d3bf6fa0b56bf74c0f8e1635124b20399a8f044963f4e96c67"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "reference_provenance_master_parquet",
+      "name": "reference_provenance_master.parquet",
+      "description": "Primary provenance registry (174,742 unique normalized references, years 1941-2027).",
+      "contentUrl": "https://github.com/guogaoxing/omnibio-pvldb/releases/v4/reference_provenance_master.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentSize": "11729911 B",
+      "sha256": "5434cdce89916675d267b645f6bd9cca73277c46959e8a68ede1ac8e7a55bede"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "gpat_gold60_manifest_csv",
+      "name": "gpat_gold60_manifest.csv",
+      "description": "GPAT-Gold-60 multi-jurisdiction patent audit benchmark manifest (60 patents, 3636 verified gold rows).",
+      "contentUrl": "results/gpat_gold60_manifest.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "17621 B",
+      "sha256": "3c52d9d50609c933d94b62edee8c861f8ed5f3f575c4895850b5872020f6b127"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "gpat_recall18_independent_gold_jsonl",
+      "name": "gpat_recall18_independent_gold.jsonl",
+      "description": "Non-circular GPAT-Recall-18 raw-HTML independent gold benchmark (18 patents, 2,747 raw-HTML gold rows).",
+      "contentUrl": "results/gpat_recall18_independent_gold.jsonl",
+      "encodingFormat": "application/jsonl",
+      "contentSize": "1168315 B",
+      "sha256": "1f3b14032642365ce1b40e24cb3c715e3ecde973649d8e865ff0987d1c442863"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "exp2b_independent_recall_and_llm_json",
+      "name": "exp2b_independent_recall_and_llm.json",
+      "description": "Exp 2B non-circular recall audit, real Qwen2.5-1.5B-Instruct LLM baselines (L1/L2/L3), and API cost-quality Pareto.",
+      "contentUrl": "results/exp2b_independent_recall_and_llm.json",
+      "encodingFormat": "application/json",
+      "contentSize": "240966 B",
+      "sha256": "6a30e5b49e601bbb366b03c2f5d774bb445923e8d24a3a6df455bd3c88ead5da"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "exp2c_frontier_llm_completions_jsonl",
+      "name": "exp2c_frontier_llm_completions.jsonl",
+      "description": "Exp 2C strictly blind zero-tool frontier LLM (Gemini 4 Neon) completions on GPAT-Recall-18 (36 calls: 18 F1 Zero-Shot + 18 F2 Reflect, 100% strict JSON).",
+      "contentUrl": "results/exp2c_frontier_llm_completions.jsonl",
+      "encodingFormat": "application/jsonl",
+      "contentSize": "67365 B",
+      "sha256": "46920c999715fd37d8d039526be4b9f45cdcd399d8fd7f00d09931210ceafd8a"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "exp2c_frontier_llm_results_json",
+      "name": "exp2c_frontier_llm_results.json",
+      "description": "Exp 2C Dual-Track (Track A Pure Table / Track B E2E DB), In-Window, read-only AdversarialGate (F3), and Cost-Quality Pareto evaluation of blind frontier Gemini 4 Neon on GPAT-Recall-18.",
+      "contentUrl": "results/exp2c_frontier_llm_results.json",
+      "encodingFormat": "application/json",
+      "contentSize": "91499 B",
+      "sha256": "f411549d0168b3170804557e06ad97f77f2c082c882f8bccdf0372d6b10c2078"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "exp3b_sidechannel_coarsening_json",
+      "name": "exp3b_sidechannel_coarsening.json",
+      "description": "Exp 3B progressive side-channel coarsening (L0..L3) Privacy-Utility Pareto on 200K stratified audit and TGT_-disjoint ML utility.",
+      "contentUrl": "results/exp3b_sidechannel_coarsening.json",
+      "encodingFormat": "application/json",
+      "contentSize": "155217 B",
+      "sha256": "c115dabc4c601e0be9893bbe2fed4c1d5dc6bf0f99e34d35675401c55e240f35"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "exp1_steelman_and_hybrid_json",
+      "name": "exp1_steelman_and_hybrid.json",
+      "description": "Exp 1 Steelman 128-bit hash-key DuckDB/Polars (18.67 GiB sort spill) vs. OmniBio-Hybrid (B=16+DuckDB, 2.39 GiB sequential bucket scratch) scale-up and live 14.14M V3->V4 incremental benchmark.",
+      "contentUrl": "results/exp1_steelman_and_hybrid.json",
+      "encodingFormat": "application/json",
+      "contentSize": "37413 B",
+      "sha256": "91709085ee2d4522bfb894c382bb393823c29df023f237e04a43eecd400f773a"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified_measurements_v4",
+      "name": "unified_measurements_v4",
+      "description": "39-column unified biomolecular interaction measurements (14,137,416 rows).",
+      "key": [
+        {
+          "@id": "unified_measurements_v4/record_id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/record_id",
+          "name": "record_id",
+          "description": "Canonical OmniBio V4 field 'record_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/dataset_id",
+          "name": "dataset_id",
+          "description": "Canonical OmniBio V4 field 'dataset_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "dataset_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/modality",
+          "name": "modality",
+          "description": "Canonical OmniBio V4 field 'modality' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/binder_format",
+          "name": "binder_format",
+          "description": "Canonical OmniBio V4 field 'binder_format' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "binder_format"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/ligand_or_binder_type",
+          "name": "ligand_or_binder_type",
+          "description": "Canonical OmniBio V4 field 'ligand_or_binder_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "ligand_or_binder_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/platform_or_assay",
+          "name": "platform_or_assay",
+          "description": "Canonical OmniBio V4 field 'platform_or_assay' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "platform_or_assay"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/experimental_method",
+          "name": "experimental_method",
+          "description": "Canonical OmniBio V4 field 'experimental_method' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "experimental_method"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/measurement_scope",
+          "name": "measurement_scope",
+          "description": "Canonical OmniBio V4 field 'measurement_scope' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "measurement_scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/affinity_metric_type",
+          "name": "affinity_metric_type",
+          "description": "Canonical OmniBio V4 field 'affinity_metric_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "affinity_metric_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/affinity_value_nM",
+          "name": "affinity_value_nM",
+          "description": "Canonical OmniBio V4 field 'affinity_value_nM' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "affinity_value_nM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/pAffinity",
+          "name": "pAffinity",
+          "description": "Canonical OmniBio V4 field 'pAffinity' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "pAffinity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/delta_g_kcal_mol",
+          "name": "delta_g_kcal_mol",
+          "description": "Canonical OmniBio V4 field 'delta_g_kcal_mol' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "delta_g_kcal_mol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/enrichment_score",
+          "name": "enrichment_score",
+          "description": "Canonical OmniBio V4 field 'enrichment_score' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "enrichment_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/assay_temperature_C",
+          "name": "assay_temperature_C",
+          "description": "Canonical OmniBio V4 field 'assay_temperature_C' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "assay_temperature_C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/assay_conditions_or_replicate",
+          "name": "assay_conditions_or_replicate",
+          "description": "Canonical OmniBio V4 field 'assay_conditions_or_replicate' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "assay_conditions_or_replicate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/binder_seq_or_smiles",
+          "name": "binder_seq_or_smiles",
+          "description": "Canonical OmniBio V4 field 'binder_seq_or_smiles' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "binder_seq_or_smiles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/binder_chain2_seq",
+          "name": "binder_chain2_seq",
+          "description": "Canonical OmniBio V4 field 'binder_chain2_seq' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "binder_chain2_seq"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/ligand_ccd",
+          "name": "ligand_ccd",
+          "description": "Canonical OmniBio V4 field 'ligand_ccd' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "ligand_ccd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/binder_representation_format",
+          "name": "binder_representation_format",
+          "description": "Canonical OmniBio V4 field 'binder_representation_format' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "binder_representation_format"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/cdr_or_core_motif",
+          "name": "cdr_or_core_motif",
+          "description": "Canonical OmniBio V4 field 'cdr_or_core_motif' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "cdr_or_core_motif"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/target_id",
+          "name": "target_id",
+          "description": "Canonical OmniBio V4 field 'target_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "target_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/target_name",
+          "name": "target_name",
+          "description": "Canonical OmniBio V4 field 'target_name' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "target_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/target_sequence",
+          "name": "target_sequence",
+          "description": "Canonical OmniBio V4 field 'target_sequence' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "target_sequence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/target_pdb_id",
+          "name": "target_pdb_id",
+          "description": "Canonical OmniBio V4 field 'target_pdb_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "target_pdb_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/target_uniprot_id",
+          "name": "target_uniprot_id",
+          "description": "Canonical OmniBio V4 field 'target_uniprot_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "target_uniprot_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/original_source_type",
+          "name": "original_source_type",
+          "description": "Canonical OmniBio V4 field 'original_source_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "original_source_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/original_reference_id",
+          "name": "original_reference_id",
+          "description": "Canonical OmniBio V4 field 'original_reference_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "original_reference_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/normalized_ref_id",
+          "name": "normalized_ref_id",
+          "description": "Canonical OmniBio V4 field 'normalized_ref_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "normalized_ref_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/experiment_origin_lab_or_company",
+          "name": "experiment_origin_lab_or_company",
+          "description": "Canonical OmniBio V4 field 'experiment_origin_lab_or_company' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "experiment_origin_lab_or_company"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/original_title_or_patent_title",
+          "name": "original_title_or_patent_title",
+          "description": "Canonical OmniBio V4 field 'original_title_or_patent_title' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "original_title_or_patent_title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/open_access_source_url",
+          "name": "open_access_source_url",
+          "description": "Canonical OmniBio V4 field 'open_access_source_url' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "open_access_source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/source_citation",
+          "name": "source_citation",
+          "description": "Canonical OmniBio V4 field 'source_citation' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "source_citation"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/source_location",
+          "name": "source_location",
+          "description": "Canonical OmniBio V4 field 'source_location' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "source_location"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/aggregator_source",
+          "name": "aggregator_source",
+          "description": "Canonical OmniBio V4 field 'aggregator_source' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "aggregator_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/binding_label",
+          "name": "binding_label",
+          "description": "Canonical OmniBio V4 field 'binding_label' (int32).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "binding_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/is_nonspecific",
+          "name": "is_nonspecific",
+          "description": "Canonical OmniBio V4 field 'is_nonspecific' (bool).",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "is_nonspecific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/split",
+          "name": "split",
+          "description": "Canonical OmniBio V4 field 'split' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/seq_or_smiles",
+          "name": "seq_or_smiles",
+          "description": "Canonical OmniBio V4 field 'seq_or_smiles' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "seq_or_smiles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified_measurements_v4/doi_or_pmid",
+          "name": "doi_or_pmid",
+          "description": "Canonical OmniBio V4 field 'doi_or_pmid' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_unified_v4_parquet"
+            },
+            "extract": {
+              "column": "doi_or_pmid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "pair_unique_full_v4",
+      "name": "pair_unique_full_v4",
+      "description": "44-column deduplicated pair-unique table with frozen bijective codes (11,647,306 pairs).",
+      "key": [
+        {
+          "@id": "pair_unique_full_v4/record_id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/record_id",
+          "name": "record_id",
+          "description": "Canonical OmniBio V4 field 'record_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/dataset_id",
+          "name": "dataset_id",
+          "description": "Canonical OmniBio V4 field 'dataset_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "dataset_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/modality",
+          "name": "modality",
+          "description": "Canonical OmniBio V4 field 'modality' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/binder_format",
+          "name": "binder_format",
+          "description": "Canonical OmniBio V4 field 'binder_format' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "binder_format"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/ligand_or_binder_type",
+          "name": "ligand_or_binder_type",
+          "description": "Canonical OmniBio V4 field 'ligand_or_binder_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "ligand_or_binder_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/platform_or_assay",
+          "name": "platform_or_assay",
+          "description": "Canonical OmniBio V4 field 'platform_or_assay' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "platform_or_assay"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/experimental_method",
+          "name": "experimental_method",
+          "description": "Canonical OmniBio V4 field 'experimental_method' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "experimental_method"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/measurement_scope",
+          "name": "measurement_scope",
+          "description": "Canonical OmniBio V4 field 'measurement_scope' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "measurement_scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/affinity_metric_type",
+          "name": "affinity_metric_type",
+          "description": "Canonical OmniBio V4 field 'affinity_metric_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "affinity_metric_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/affinity_value_nM",
+          "name": "affinity_value_nM",
+          "description": "Canonical OmniBio V4 field 'affinity_value_nM' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "affinity_value_nM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/pAffinity",
+          "name": "pAffinity",
+          "description": "Canonical OmniBio V4 field 'pAffinity' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "pAffinity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/delta_g_kcal_mol",
+          "name": "delta_g_kcal_mol",
+          "description": "Canonical OmniBio V4 field 'delta_g_kcal_mol' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "delta_g_kcal_mol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/enrichment_score",
+          "name": "enrichment_score",
+          "description": "Canonical OmniBio V4 field 'enrichment_score' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "enrichment_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/assay_temperature_C",
+          "name": "assay_temperature_C",
+          "description": "Canonical OmniBio V4 field 'assay_temperature_C' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "assay_temperature_C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/assay_conditions_or_replicate",
+          "name": "assay_conditions_or_replicate",
+          "description": "Canonical OmniBio V4 field 'assay_conditions_or_replicate' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "assay_conditions_or_replicate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/binder_seq_or_smiles",
+          "name": "binder_seq_or_smiles",
+          "description": "Canonical OmniBio V4 field 'binder_seq_or_smiles' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "binder_seq_or_smiles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/binder_chain2_seq",
+          "name": "binder_chain2_seq",
+          "description": "Canonical OmniBio V4 field 'binder_chain2_seq' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "binder_chain2_seq"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/ligand_ccd",
+          "name": "ligand_ccd",
+          "description": "Canonical OmniBio V4 field 'ligand_ccd' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "ligand_ccd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/binder_representation_format",
+          "name": "binder_representation_format",
+          "description": "Canonical OmniBio V4 field 'binder_representation_format' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "binder_representation_format"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/cdr_or_core_motif",
+          "name": "cdr_or_core_motif",
+          "description": "Canonical OmniBio V4 field 'cdr_or_core_motif' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "cdr_or_core_motif"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/target_id",
+          "name": "target_id",
+          "description": "Canonical OmniBio V4 field 'target_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "target_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/target_name",
+          "name": "target_name",
+          "description": "Canonical OmniBio V4 field 'target_name' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "target_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/target_sequence",
+          "name": "target_sequence",
+          "description": "Canonical OmniBio V4 field 'target_sequence' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "target_sequence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/target_pdb_id",
+          "name": "target_pdb_id",
+          "description": "Canonical OmniBio V4 field 'target_pdb_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "target_pdb_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/target_uniprot_id",
+          "name": "target_uniprot_id",
+          "description": "Canonical OmniBio V4 field 'target_uniprot_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "target_uniprot_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/original_source_type",
+          "name": "original_source_type",
+          "description": "Canonical OmniBio V4 field 'original_source_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "original_source_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/original_reference_id",
+          "name": "original_reference_id",
+          "description": "Canonical OmniBio V4 field 'original_reference_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "original_reference_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/normalized_ref_id",
+          "name": "normalized_ref_id",
+          "description": "Canonical OmniBio V4 field 'normalized_ref_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "normalized_ref_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/experiment_origin_lab_or_company",
+          "name": "experiment_origin_lab_or_company",
+          "description": "Canonical OmniBio V4 field 'experiment_origin_lab_or_company' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "experiment_origin_lab_or_company"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/original_title_or_patent_title",
+          "name": "original_title_or_patent_title",
+          "description": "Canonical OmniBio V4 field 'original_title_or_patent_title' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "original_title_or_patent_title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/open_access_source_url",
+          "name": "open_access_source_url",
+          "description": "Canonical OmniBio V4 field 'open_access_source_url' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "open_access_source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/source_citation",
+          "name": "source_citation",
+          "description": "Canonical OmniBio V4 field 'source_citation' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "source_citation"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/source_location",
+          "name": "source_location",
+          "description": "Canonical OmniBio V4 field 'source_location' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "source_location"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/aggregator_source",
+          "name": "aggregator_source",
+          "description": "Canonical OmniBio V4 field 'aggregator_source' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "aggregator_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/binding_label",
+          "name": "binding_label",
+          "description": "Canonical OmniBio V4 field 'binding_label' (int32).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "binding_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/is_nonspecific",
+          "name": "is_nonspecific",
+          "description": "Canonical OmniBio V4 field 'is_nonspecific' (bool).",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "is_nonspecific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/split",
+          "name": "split",
+          "description": "Canonical OmniBio V4 field 'split' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/seq_or_smiles",
+          "name": "seq_or_smiles",
+          "description": "Canonical OmniBio V4 field 'seq_or_smiles' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "seq_or_smiles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/doi_or_pmid",
+          "name": "doi_or_pmid",
+          "description": "Canonical OmniBio V4 field 'doi_or_pmid' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "doi_or_pmid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/target_code",
+          "name": "target_code",
+          "description": "Canonical OmniBio V4 field 'target_code' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "target_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/source_code",
+          "name": "source_code",
+          "description": "Canonical OmniBio V4 field 'source_code' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "source_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/origin_lab_code",
+          "name": "origin_lab_code",
+          "description": "Canonical OmniBio V4 field 'origin_lab_code' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "origin_lab_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/n_merged_measurements",
+          "name": "n_merged_measurements",
+          "description": "Canonical OmniBio V4 field 'n_merged_measurements' (int32).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "n_merged_measurements"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_full_v4/merged_methods_summary",
+          "name": "merged_methods_summary",
+          "description": "Canonical OmniBio V4 field 'merged_methods_summary' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_full_parquet"
+            },
+            "extract": {
+              "column": "merged_methods_summary"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "pair_unique_blinded_v4",
+      "name": "pair_unique_blinded_v4",
+      "description": "44-column zero-leakage blinded training snapshot (11,647,306 pairs, 9 metadata columns cleared).",
+      "key": [
+        {
+          "@id": "pair_unique_blinded_v4/record_id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/record_id",
+          "name": "record_id",
+          "description": "Canonical OmniBio V4 field 'record_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/dataset_id",
+          "name": "dataset_id",
+          "description": "Canonical OmniBio V4 field 'dataset_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "dataset_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/modality",
+          "name": "modality",
+          "description": "Canonical OmniBio V4 field 'modality' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/binder_format",
+          "name": "binder_format",
+          "description": "Canonical OmniBio V4 field 'binder_format' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "binder_format"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/ligand_or_binder_type",
+          "name": "ligand_or_binder_type",
+          "description": "Canonical OmniBio V4 field 'ligand_or_binder_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "ligand_or_binder_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/platform_or_assay",
+          "name": "platform_or_assay",
+          "description": "Canonical OmniBio V4 field 'platform_or_assay' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "platform_or_assay"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/experimental_method",
+          "name": "experimental_method",
+          "description": "Canonical OmniBio V4 field 'experimental_method' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "experimental_method"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/measurement_scope",
+          "name": "measurement_scope",
+          "description": "Canonical OmniBio V4 field 'measurement_scope' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "measurement_scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/affinity_metric_type",
+          "name": "affinity_metric_type",
+          "description": "Canonical OmniBio V4 field 'affinity_metric_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "affinity_metric_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/affinity_value_nM",
+          "name": "affinity_value_nM",
+          "description": "Canonical OmniBio V4 field 'affinity_value_nM' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "affinity_value_nM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/pAffinity",
+          "name": "pAffinity",
+          "description": "Canonical OmniBio V4 field 'pAffinity' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "pAffinity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/delta_g_kcal_mol",
+          "name": "delta_g_kcal_mol",
+          "description": "Canonical OmniBio V4 field 'delta_g_kcal_mol' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "delta_g_kcal_mol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/enrichment_score",
+          "name": "enrichment_score",
+          "description": "Canonical OmniBio V4 field 'enrichment_score' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "enrichment_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/assay_temperature_C",
+          "name": "assay_temperature_C",
+          "description": "Canonical OmniBio V4 field 'assay_temperature_C' (double).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "assay_temperature_C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/assay_conditions_or_replicate",
+          "name": "assay_conditions_or_replicate",
+          "description": "Canonical OmniBio V4 field 'assay_conditions_or_replicate' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "assay_conditions_or_replicate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/binder_seq_or_smiles",
+          "name": "binder_seq_or_smiles",
+          "description": "Canonical OmniBio V4 field 'binder_seq_or_smiles' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "binder_seq_or_smiles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/binder_chain2_seq",
+          "name": "binder_chain2_seq",
+          "description": "Canonical OmniBio V4 field 'binder_chain2_seq' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "binder_chain2_seq"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/ligand_ccd",
+          "name": "ligand_ccd",
+          "description": "Canonical OmniBio V4 field 'ligand_ccd' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "ligand_ccd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/binder_representation_format",
+          "name": "binder_representation_format",
+          "description": "Canonical OmniBio V4 field 'binder_representation_format' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "binder_representation_format"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/cdr_or_core_motif",
+          "name": "cdr_or_core_motif",
+          "description": "Canonical OmniBio V4 field 'cdr_or_core_motif' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "cdr_or_core_motif"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/target_id",
+          "name": "target_id",
+          "description": "Canonical OmniBio V4 field 'target_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "target_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/target_name",
+          "name": "target_name",
+          "description": "Canonical OmniBio V4 field 'target_name' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "target_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/target_sequence",
+          "name": "target_sequence",
+          "description": "Canonical OmniBio V4 field 'target_sequence' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "target_sequence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/target_pdb_id",
+          "name": "target_pdb_id",
+          "description": "Canonical OmniBio V4 field 'target_pdb_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "target_pdb_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/target_uniprot_id",
+          "name": "target_uniprot_id",
+          "description": "Canonical OmniBio V4 field 'target_uniprot_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "target_uniprot_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/original_source_type",
+          "name": "original_source_type",
+          "description": "Canonical OmniBio V4 field 'original_source_type' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "original_source_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/original_reference_id",
+          "name": "original_reference_id",
+          "description": "Canonical OmniBio V4 field 'original_reference_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "original_reference_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/normalized_ref_id",
+          "name": "normalized_ref_id",
+          "description": "Canonical OmniBio V4 field 'normalized_ref_id' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "normalized_ref_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/experiment_origin_lab_or_company",
+          "name": "experiment_origin_lab_or_company",
+          "description": "Canonical OmniBio V4 field 'experiment_origin_lab_or_company' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "experiment_origin_lab_or_company"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/original_title_or_patent_title",
+          "name": "original_title_or_patent_title",
+          "description": "Canonical OmniBio V4 field 'original_title_or_patent_title' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "original_title_or_patent_title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/open_access_source_url",
+          "name": "open_access_source_url",
+          "description": "Canonical OmniBio V4 field 'open_access_source_url' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "open_access_source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/source_citation",
+          "name": "source_citation",
+          "description": "Canonical OmniBio V4 field 'source_citation' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "source_citation"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/source_location",
+          "name": "source_location",
+          "description": "Canonical OmniBio V4 field 'source_location' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "source_location"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/aggregator_source",
+          "name": "aggregator_source",
+          "description": "Canonical OmniBio V4 field 'aggregator_source' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "aggregator_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/binding_label",
+          "name": "binding_label",
+          "description": "Canonical OmniBio V4 field 'binding_label' (int32).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "binding_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/is_nonspecific",
+          "name": "is_nonspecific",
+          "description": "Canonical OmniBio V4 field 'is_nonspecific' (bool).",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "is_nonspecific"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/split",
+          "name": "split",
+          "description": "Canonical OmniBio V4 field 'split' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/seq_or_smiles",
+          "name": "seq_or_smiles",
+          "description": "Canonical OmniBio V4 field 'seq_or_smiles' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "seq_or_smiles"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/doi_or_pmid",
+          "name": "doi_or_pmid",
+          "description": "Canonical OmniBio V4 field 'doi_or_pmid' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "doi_or_pmid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/target_code",
+          "name": "target_code",
+          "description": "Canonical OmniBio V4 field 'target_code' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "target_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/source_code",
+          "name": "source_code",
+          "description": "Canonical OmniBio V4 field 'source_code' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "source_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/origin_lab_code",
+          "name": "origin_lab_code",
+          "description": "Canonical OmniBio V4 field 'origin_lab_code' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "origin_lab_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/n_merged_measurements",
+          "name": "n_merged_measurements",
+          "description": "Canonical OmniBio V4 field 'n_merged_measurements' (int32).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "n_merged_measurements"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pair_unique_blinded_v4/merged_methods_summary",
+          "name": "merged_methods_summary",
+          "description": "Canonical OmniBio V4 field 'merged_methods_summary' (string).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omnibio_pair_unique_blinded_parquet"
+            },
+            "extract": {
+              "column": "merged_methods_summary"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "reference_provenance_master",
+      "name": "reference_provenance_master",
+      "description": "Primary provenance DAG index (174,742 normalized refs).",
+      "key": [
+        {
+          "@id": "reference_provenance_master/normalized_ref_id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/normalized_ref_id",
+          "name": "normalized_ref_id",
+          "description": "Canonical primary provenance identifier (DOI/PMID/PATENT/PDB/PREPRINT).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "normalized_ref_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/original_source_type",
+          "name": "original_source_type",
+          "description": "Controlled provenance source class (6 allowed values).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "original_source_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/original_reference_id",
+          "name": "original_reference_id",
+          "description": "Raw upstream reference identifier prior to normalization.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "original_reference_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/experiment_origin_lab_or_company",
+          "name": "experiment_origin_lab_or_company",
+          "description": "Sanitized primary laboratory, institution, or patent assignee.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "experiment_origin_lab_or_company"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/original_title_or_patent_title",
+          "name": "original_title_or_patent_title",
+          "description": "Primary article or patent title.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "original_title_or_patent_title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/open_access_source_url",
+          "name": "open_access_source_url",
+          "description": "Open-access full-text or Google Patents URL (when available).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "open_access_source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/pub_year",
+          "name": "pub_year",
+          "description": "Publication or patent priority/grant year (1941-2027).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "pub_year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/resolved_via",
+          "name": "resolved_via",
+          "description": "Provenance resolution stage / external index channel.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "resolved_via"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "reference_provenance_master/linked_pmid_or_doi",
+          "name": "linked_pmid_or_doi",
+          "description": "Cross-linked primary PubMed ID or DOI (when present).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "reference_provenance_master_parquet"
+            },
+            "extract": {
+              "column": "linked_pmid_or_doi"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "omnibio:verifiedAuditTelemetry": {
+    "unified_rows": 14137416,
+    "pair_unique_rows": 11647306,
+    "unique_patents": 16357,
+    "primary_attributed_pct": 99.9551,
+    "oa_url_coverage_pct": 87.8633,
+    "frozen_codes": {
+      "target_code": 52188,
+      "source_code": 81321,
+      "origin_lab_code": 45245,
+      "dataset_code": 114,
+      "drift_events_v2p3_to_v4": 0
+    },
+    "zero_leakage_audit": {
+      "cleared_cells_checked": 104825754,
+      "nonempty_leaks": 0,
+      "regex_violations": 0,
+      "substring_leaks": 0,
+      "target_cluster_ARI": 1.0
+    },
+    "non_circular_gpat_recall18": {
+      "gold_rows": 2747,
+      "stage2_precision": 0.998553,
+      "stage2_micro_recall": 0.251183,
+      "stage2_macro_recall": 0.404582,
+      "stage2_clean9_recall": 0.602532,
+      "residual_fp_count": 1
+    },
+    "frontier_llm_exp2c": {
+      "frontier_model_id": "Gemini 4 Neon",
+      "total_blind_zero_tool_calls": 36,
+      "strict_json_rate": 1.0,
+      "f1_table_precision": 0.991501,
+      "f1_table_der": 0.008499,
+      "f1_in_window_recall": 0.443599,
+      "f1_e2e_precision": 0.246459,
+      "f1_e2e_der": 0.753541,
+      "f2_in_window_recall": 0.414449,
+      "f3_table_der": 0.0,
+      "f3_e2e_precision": 0.54717,
+      "f3_e2e_der": 0.45283,
+      "f3_chem_seq_validity": 1.0
+    },
+    "hybrid_bucket_engine_14m": {
+      "wall_sec": 265.7215,
+      "peak_rss_gib": 3.96,
+      "sequential_bucket_scratch_gib": 2.39,
+      "duckdb_6gb_external_sort_spill_gib": 18.67
+    },
+    "progressive_blinding_l2b": {
+      "macro_spearman": 0.4936,
+      "macro_spearman_retention_pct": 99.39,
+      "full200k_origin_lab_acc": 0.801017,
+      "full200k_target_acc": 0.323241,
+      "within_mod_peptide_lab_nmi": 0.250938
+    }
+  }
+}

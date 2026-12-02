@@ -1,0 +1,760 @@
+{
+  "generated_at_epoch": 1795672835,
+  "elapsed_seconds": 241.81,
+  "part_a_corpus_evolution_and_frozen_codes": {
+    "V1": {
+      "parquet_path": "data/multimillion_benchmark/omnibio_multimillion_unified_v1_backup.parquet",
+      "file_size_bytes": 286977328,
+      "total_rows": 9794271,
+      "num_columns": 17,
+      "num_datasets": 57,
+      "non_null_affinity_nM_rows": 4542592,
+      "by_modality": {
+        "Small Molecule": 6191365,
+        "Antibody": 1858833,
+        "Peptide": 1593153,
+        "Nucleic Acid Aptamer": 150920
+      }
+    },
+    "V2_Init": {
+      "source_audit_json": "upgrade_v2/verifier/v2_candidate_audit_report.json",
+      "total_rows": 14092349,
+      "num_columns": 39,
+      "num_datasets": 107,
+      "by_modality": {
+        "Small Molecule": 7880601,
+        "Antibody": 2370929,
+        "Peptide": 2124505,
+        "Nucleic Acid Aptamer": 1022064,
+        "Protein_Folding_Stability": 676759,
+        "Protein_Binder": 17491
+      },
+      "by_provenance_type": {
+        "Primary_Literature": 6971790,
+        "Preprint_OA": 4896011,
+        "Patent": 2019008,
+        "Unresolved_Secondary": 201049,
+        "In_House_WetLab": 4128,
+        "PDB_Deposition": 363
+      },
+      "primary_attributed_rows": 13891300,
+      "primary_attributed_pct": 98.5733,
+      "unresolved_secondary_rows": 201049,
+      "note_v2_candidate_file_live_state": "data/multimillion_benchmark/omnibio_multimillion_unified_v2_candidate.parquet currently reflects promoted V4 (14,137,416 rows); pre-V3 V2-P3 and pre-R2 V3 exact snapshots are scanned directly from upgrade_v3/v4 backups."
+    },
+    "V2_P3": {
+      "parquet_path": "upgrade_v3_google_patents/integration/backups/omnibio_multimillion_unified_v2_pre_gpat_backup.parquet",
+      "file_size_bytes": 537006461,
+      "total_rows": 14089500,
+      "num_columns": 39,
+      "num_datasets": 107,
+      "non_null_affinity_nM_rows": 5823883,
+      "by_modality": {
+        "Antibody": 2370929,
+        "Protein_Folding_Stability": 676759,
+        "Peptide": 2124505,
+        "Small Molecule": 7877752,
+        "Protein_Binder": 17491,
+        "Nucleic Acid Aptamer": 1022064
+      },
+      "by_provenance_type": {
+        "Primary_Literature": 7140643,
+        "In_House_WetLab": 4128,
+        "PDB_Deposition": 696,
+        "Preprint_OA": 4896050,
+        "Patent": 2041635,
+        "Unresolved_Secondary": 6348
+      },
+      "primary_attributed_rows": 14083152,
+      "primary_attributed_pct": 99.9549,
+      "oa_url_present_rows": 12373680,
+      "oa_url_coverage_pct": 87.822,
+      "patent_rows_by_jurisdiction": {
+        "US": 2006052,
+        "WO": 30011,
+        "EP": 5570,
+        "OTHER": 2
+      },
+      "unique_patents_by_jurisdiction": {
+        "US": 15020,
+        "WO": 226,
+        "EP": 62,
+        "OTHER": 2
+      },
+      "total_unique_patents": 15310
+    },
+    "V3": {
+      "parquet_path": "upgrade_v4_google_patents_r2/integration/backups/omnibio_multimillion_unified_v3_pre_r2_backup.parquet",
+      "file_size_bytes": 537885644,
+      "total_rows": 14105261,
+      "num_columns": 39,
+      "num_datasets": 110,
+      "non_null_affinity_nM_rows": 5839644,
+      "by_modality": {
+        "Antibody": 2374117,
+        "Protein_Folding_Stability": 676759,
+        "Peptide": 2127838,
+        "Small Molecule": 7886992,
+        "Protein_Binder": 17491,
+        "Nucleic Acid Aptamer": 1022064
+      },
+      "by_provenance_type": {
+        "Primary_Literature": 7140643,
+        "In_House_WetLab": 4128,
+        "PDB_Deposition": 696,
+        "Preprint_OA": 4896050,
+        "Patent": 2057396,
+        "Unresolved_Secondary": 6348
+      },
+      "primary_attributed_rows": 14098913,
+      "primary_attributed_pct": 99.955,
+      "oa_url_present_rows": 12389441,
+      "oa_url_coverage_pct": 87.8356,
+      "patent_rows_by_jurisdiction": {
+        "US": 2020301,
+        "WO": 30011,
+        "EP": 7082,
+        "OTHER": 2
+      },
+      "unique_patents_by_jurisdiction": {
+        "US": 15269,
+        "WO": 226,
+        "EP": 69,
+        "OTHER": 2
+      },
+      "total_unique_patents": 15566
+    },
+    "V4_Live": {
+      "parquet_path": "data/multimillion_benchmark/omnibio_multimillion_unified.parquet",
+      "file_size_bytes": 539558409,
+      "total_rows": 14137416,
+      "num_columns": 39,
+      "num_datasets": 114,
+      "non_null_affinity_nM_rows": 5871799,
+      "by_modality": {
+        "Antibody": 2379846,
+        "Protein_Folding_Stability": 676759,
+        "Peptide": 2138055,
+        "Small Molecule": 7903201,
+        "Protein_Binder": 17491,
+        "Nucleic Acid Aptamer": 1022064
+      },
+      "by_provenance_type": {
+        "Primary_Literature": 7140643,
+        "In_House_WetLab": 4128,
+        "PDB_Deposition": 696,
+        "Preprint_OA": 4896050,
+        "Patent": 2089551,
+        "Unresolved_Secondary": 6348
+      },
+      "primary_attributed_rows": 14131068,
+      "primary_attributed_pct": 99.9551,
+      "oa_url_present_rows": 12421596,
+      "oa_url_coverage_pct": 87.8633,
+      "patent_rows_by_jurisdiction": {
+        "US": 2046430,
+        "WO": 30758,
+        "EP": 10529,
+        "CN": 1832,
+        "OTHER": 2
+      },
+      "unique_patents_by_jurisdiction": {
+        "US": 15746,
+        "WO": 281,
+        "EP": 129,
+        "CN": 199,
+        "OTHER": 2
+      },
+      "total_unique_patents": 16357
+    },
+    "frozen_code_drift_verification": {
+      "total_frozen_code_drift_events": 0,
+      "zero_drift_verified": true,
+      "v2p3_to_v3": {
+        "target_code": {
+          "before_count": 51950,
+          "after_count": 52064,
+          "net_new_codes": 114,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "source_code": {
+          "before_count": 80313,
+          "after_count": 80561,
+          "net_new_codes": 248,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "origin_lab_code": {
+          "before_count": 44802,
+          "after_count": 44941,
+          "net_new_codes": 139,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "dataset_code": {
+          "before_count": 107,
+          "after_count": 110,
+          "net_new_codes": 3,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        }
+      },
+      "v3_to_v4": {
+        "target_code": {
+          "before_count": 52064,
+          "after_count": 52188,
+          "net_new_codes": 124,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "source_code": {
+          "before_count": 80561,
+          "after_count": 81321,
+          "net_new_codes": 760,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "origin_lab_code": {
+          "before_count": 44941,
+          "after_count": 45245,
+          "net_new_codes": 304,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "dataset_code": {
+          "before_count": 110,
+          "after_count": 114,
+          "net_new_codes": 4,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        }
+      },
+      "v2p3_to_v4_cumulative": {
+        "target_code": {
+          "before_count": 51950,
+          "after_count": 52188,
+          "net_new_codes": 238,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "source_code": {
+          "before_count": 80313,
+          "after_count": 81321,
+          "net_new_codes": 1008,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "origin_lab_code": {
+          "before_count": 44802,
+          "after_count": 45245,
+          "net_new_codes": 443,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        },
+        "dataset_code": {
+          "before_count": 107,
+          "after_count": 114,
+          "net_new_codes": 7,
+          "missing_frozen_codes": 0,
+          "mutated_frozen_codes": 0
+        }
+      }
+    }
+  },
+  "part_b_provenance_and_oa_root_cause_audit": {
+    "unresolved_secondary_audit": {
+      "unified_total_rows": 14137416,
+      "unified_unresolved_rows": 6348,
+      "unified_unresolved_pct": 0.0449,
+      "pair_unique_total_rows": 11647306,
+      "pair_unique_unresolved_rows": 4545,
+      "pair_unique_unresolved_pct": 0.03902,
+      "by_dataset_unified": {
+        "SM_BDB_CHEMBL_KD_KI_JGLASER": 3658,
+        "SM_BDB_CHEMBL_IC50_EC50_JGLASER": 2672,
+        "SM_DRUGCENTRAL_PKI": 14,
+        "SM_BDB_KD_UNIPROT": 4
+      },
+      "by_dataset_pair_unique": {
+        "SM_BDB_CHEMBL_KD_KI_JGLASER": 3502,
+        "SM_BDB_CHEMBL_IC50_EC50_JGLASER": 1026,
+        "SM_DRUGCENTRAL_PKI": 14,
+        "SM_BDB_KD_UNIPROT": 3
+      },
+      "by_modality_unified": {
+        "Small Molecule": 6348
+      },
+      "by_aggregator_source_unified": {
+        "jglaser/binding_affinity": 6330,
+        "DrugCentral_2027 (via tim-shu/drug-affinity-multisource)": 14,
+        "amirhallaji/bindingdb_kd": 4
+      },
+      "by_ref_prefix_unified": {
+        "Unresolved_Secondary": 6334,
+        "DRUGCENTRAL": 14
+      },
+      "by_metric_unified": {
+        "Kd/Ki": 3658,
+        "IC50/EC50": 2672,
+        "Ki": 14,
+        "Kd": 4
+      },
+      "provenance_master_unresolved_refs": 10441,
+      "provenance_master_unresolved_by_via": {
+        "DrugCentral_Unresolved_Secondary": 5265,
+        "PMID_NCBI_EPMC_OA": 2684,
+        "BindingDB_RSID_Hint": 2429,
+        "DOI_OpenAlex_EPMC_CR": 49,
+        "Explicit_Unresolved_Secondary": 4,
+        "PMID+DOI": 4,
+        "ChEMBL301_Unresolved_Dataset": 2,
+        "chembl3638030_ref_remove_aggregator_text": 1,
+        "ChEMBL_Doc_src7": 1,
+        "ChEMBL301_Doc_Fallback": 1,
+        "Sanitized_Artifact": 1
+      },
+      "provenance_master_unresolved_by_ref_prefix": {
+        "DRUGCENTRAL": 5265,
+        "PMID": 2688,
+        "BDB_RSID": 2429,
+        "DOI": 53,
+        "ChEMBL": 3,
+        "CHEMBL_DOC": 2,
+        "PDB": 1
+      },
+      "stage3_cascade_rescue_note": "V2-Init started with 201,049 Unresolved_Secondary rows (1.427%); V2-P3 8-stage resolution cascade rescued 191,852 rows + purged 2,849 corrupt jglaser collisions -> 6,348 irreducible orphans (0.0449%), 99.72% from stripped-provenance jglaser/binding_affinity export."
+    },
+    "missing_oa_url_audit": {
+      "total_unified_rows": 14137416,
+      "oa_present_rows": 12421596,
+      "oa_present_pct": 87.8633,
+      "oa_missing_rows": 1715820,
+      "oa_missing_pct": 12.1367,
+      "by_original_source_type": {
+        "In_House_WetLab": {
+          "total_rows": 4128,
+          "oa_present_rows": 0,
+          "oa_missing_rows": 4128,
+          "oa_coverage_pct": 0.0
+        },
+        "PDB_Deposition": {
+          "total_rows": 696,
+          "oa_present_rows": 696,
+          "oa_missing_rows": 0,
+          "oa_coverage_pct": 100.0
+        },
+        "Patent": {
+          "total_rows": 2089551,
+          "oa_present_rows": 2089551,
+          "oa_missing_rows": 0,
+          "oa_coverage_pct": 100.0
+        },
+        "Preprint_OA": {
+          "total_rows": 4896050,
+          "oa_present_rows": 4896050,
+          "oa_missing_rows": 0,
+          "oa_coverage_pct": 100.0
+        },
+        "Primary_Literature": {
+          "total_rows": 7140643,
+          "oa_present_rows": 5435285,
+          "oa_missing_rows": 1705358,
+          "oa_coverage_pct": 76.1176
+        },
+        "Unresolved_Secondary": {
+          "total_rows": 6348,
+          "oa_present_rows": 14,
+          "oa_missing_rows": 6334,
+          "oa_coverage_pct": 0.2205
+        }
+      },
+      "by_modality_missing": {
+        "Antibody": 4128,
+        "Small Molecule": 1692789,
+        "Peptide": 18898,
+        "Nucleic Acid Aptamer": 5
+      },
+      "by_publication_era": {
+        "Pre-1990 (<1990)": {
+          "total_rows": 47546,
+          "oa_present_rows": 9197,
+          "oa_missing_rows": 38349,
+          "oa_coverage_pct": 19.343,
+          "missing_oa_share_pct": 2.235
+        },
+        "1990-1999": {
+          "total_rows": 261830,
+          "oa_present_rows": 35568,
+          "oa_missing_rows": 226262,
+          "oa_coverage_pct": 13.584,
+          "missing_oa_share_pct": 13.187
+        },
+        "2000-2009": {
+          "total_rows": 840045,
+          "oa_present_rows": 301435,
+          "oa_missing_rows": 538610,
+          "oa_coverage_pct": 35.883,
+          "missing_oa_share_pct": 31.391
+        },
+        "2010-2014": {
+          "total_rows": 686400,
+          "oa_present_rows": 321316,
+          "oa_missing_rows": 365084,
+          "oa_coverage_pct": 46.812,
+          "missing_oa_share_pct": 21.278
+        },
+        "2015-2019": {
+          "total_rows": 1949253,
+          "oa_present_rows": 1675628,
+          "oa_missing_rows": 273625,
+          "oa_coverage_pct": 85.963,
+          "missing_oa_share_pct": 15.947
+        },
+        "2020-2027": {
+          "total_rows": 8239516,
+          "oa_present_rows": 7972110,
+          "oa_missing_rows": 267406,
+          "oa_coverage_pct": 96.755,
+          "missing_oa_share_pct": 15.585
+        },
+        "Undated": {
+          "total_rows": 2112826,
+          "oa_present_rows": 2106342,
+          "oa_missing_rows": 6484,
+          "oa_coverage_pct": 99.693,
+          "missing_oa_share_pct": 0.378
+        }
+      },
+      "by_root_cause": {
+        "Paywalled_ClosedAccess_DOI": 1704294,
+        "Unresolved_Secondary_No_Primary_Ref": 6334,
+        "Proprietary_InHouse_WetLab": 4128,
+        "Paywalled_ClosedAccess_PMID_No_DOI_No_PMC": 925,
+        "Other_ClosedAccess_Citation": 139
+      },
+      "by_publisher_or_source_top15": {
+        "Elsevier (Bioorg. Med. Chem. / BMCL / Eur. J. Med. Chem.)": 885449,
+        "ACS (J. Med. Chem. / ACS Med. Chem. Lett.)": 728166,
+        "Springer Nature": 48568,
+        "Springer": 11094,
+        "RSC (MedChemComm / RSC Med. Chem.)": 9672,
+        "Unresolved Secondary": 6334,
+        "ASPET (Mol. Pharmacol. / JPET)": 6231,
+        "In-House Wet-Lab": 4128,
+        "Wiley-Blackwell (Br. J. Pharmacol.)": 3769,
+        "Oxford Univ. Press": 2561,
+        "Wiley (ChemMedChem / Angew. Chem.)": 2495,
+        "Other Closed-Access Publisher (10.3109)": 1987,
+        "ASBMB (JBC)": 1133,
+        "PubMed-Indexed Closed-Access (No DOI / No PMC OA)": 925,
+        "AACR (Cancer Res.)": 777
+      },
+      "by_dataset_top15": {
+        "CHEMBL37_PUB_IC50": 647440,
+        "SM_BDB202611_CHEMBL": 316447,
+        "SM_BDB202611_ASSAY_RBA": 232178,
+        "CHEMBL37_PUB_Ki": 209384,
+        "CHEMBL37_PUB_EC50": 98980,
+        "CHEMBL37_PUB_Kd": 52864,
+        "SM_BDB202611_LITERATURE": 42846,
+        "SM_BDB_CHEMBL_IC50_EC50_JGLASER": 30329,
+        "SM_BDB_CHEMBL_KD_KI_JGLASER": 26660,
+        "SM_BDB202611_PDSPKI": 14599,
+        "SM_BDB202611_ASSAY_FPA": 14130,
+        "CHEMBL37_BIOTHER_IC50": 9873,
+        "CHEMBL37_BIOTHER_Ki": 4255,
+        "INTERNAL_INHOUSE_REDACTED": 4128,
+        "CHEMBL37_BIOTHER_EC50": 3750
+      }
+    }
+  },
+  "part_c_full_table_leak_utility_and_adversarial_reid": {
+    "full_11_65M_zero_leak_and_utility_audit": {
+      "rows_scanned": 11647306,
+      "cleared_cells_checked": 104825754,
+      "cleared_cells_nonempty_leaks": 0,
+      "code_regex_violations": 0,
+      "substring_leak_hits_across_all_11_65M_rows": 0,
+      "substring_leak_samples": [],
+      "exact_row_alignment_pct": {
+        "split": 100.0,
+        "target_code": 100.0,
+        "source_code": 100.0,
+        "origin_lab_code": 100.0
+      },
+      "global_11_65M_bijection_checks": {
+        "target_code_unique_in_map": true,
+        "unique_target_codes": 52188,
+        "source_code_collisions": 0,
+        "origin_lab_code_collisions": 0,
+        "dataset_code_collisions": 0,
+        "dataset_id_reverse_collisions": 0
+      },
+      "cluster_split_utility_preservation": {
+        "target_cluster_ARI": 1.0,
+        "target_cluster_NMI": 1.0,
+        "source_group_ARI": 1.0,
+        "source_group_NMI": 1.0,
+        "origin_lab_group_ARI": 1.0,
+        "origin_lab_group_NMI": 1.0,
+        "dataset_campaign_ARI": 1.0,
+        "dataset_campaign_NMI": 1.0,
+        "split_partition_ARI": 1.0
+      }
+    },
+    "adversarial_reid_200k_stress_test": {
+      "sample_size": 200000,
+      "sample_modality_distribution": {
+        "Small Molecule": 107883,
+        "Peptide": 36573,
+        "Antibody": 26370,
+        "Nucleic Acid Aptamer": 17546,
+        "Protein_Folding_Stability": 11128,
+        "Protein_Binder": 500
+      },
+      "tasks": {
+        "top50_antigen_targets": {
+          "unblinded_full_metadata": {
+            "n_train": 92250,
+            "n_test": 30750,
+            "n_classes": 50,
+            "majority_class_baseline_acc": 0.13974,
+            "accuracy": {
+              "point": 0.95122,
+              "ci95_lo": 0.948748,
+              "ci95_hi": 0.953593
+            },
+            "macro_f1": {
+              "point": 0.825538,
+              "ci95_lo": 0.822358,
+              "ci95_hi": 0.82848
+            },
+            "nmi": {
+              "point": 0.973369,
+              "ci95_lo": 0.972224,
+              "ci95_hi": 0.975173
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 3.006882,
+              "mean_feature_mi": 2.24547
+            }
+          },
+          "blinded_wiped9_metadata_only": {
+            "n_train": 92250,
+            "n_test": 30750,
+            "n_classes": 50,
+            "majority_class_baseline_acc": 0.13974,
+            "accuracy": {
+              "point": 0.13974,
+              "ci95_lo": 0.135967,
+              "ci95_hi": 0.144033
+            },
+            "macro_f1": {
+              "point": 0.004904,
+              "ci95_lo": 0.004788,
+              "ci95_hi": 0.005036
+            },
+            "nmi": {
+              "point": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 0.0,
+              "mean_feature_mi": 0.0
+            }
+          },
+          "blinded_released_experimental_metadata": {
+            "n_train": 92250,
+            "n_test": 30750,
+            "n_classes": 50,
+            "majority_class_baseline_acc": 0.13974,
+            "accuracy": {
+              "point": 0.543187,
+              "ci95_lo": 0.537331,
+              "ci95_hi": 0.548978
+            },
+            "macro_f1": {
+              "point": 0.321351,
+              "ci95_lo": 0.316143,
+              "ci95_hi": 0.326112
+            },
+            "nmi": {
+              "point": 0.711924,
+              "ci95_lo": 0.710488,
+              "ci95_hi": 0.715882
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 1.819923,
+              "mean_feature_mi": 0.787975
+            }
+          },
+          "accuracy_drop_unblinded_to_blinded_exp": 0.408033,
+          "nmi_drop_unblinded_to_blinded_exp": 0.261445,
+          "nmi_drop_unblinded_to_blinded_wiped9": 0.973369
+        },
+        "top50_origin_labs": {
+          "unblinded_full_metadata": {
+            "n_train": 113918,
+            "n_test": 37973,
+            "n_classes": 50,
+            "majority_class_baseline_acc": 0.335449,
+            "accuracy": {
+              "point": 0.920259,
+              "ci95_lo": 0.917599,
+              "ci95_hi": 0.922945
+            },
+            "macro_f1": {
+              "point": 0.385057,
+              "ci95_lo": 0.377792,
+              "ci95_hi": 0.391556
+            },
+            "nmi": {
+              "point": 0.926936,
+              "ci95_lo": 0.925999,
+              "ci95_hi": 0.930903
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 2.177003,
+              "mean_feature_mi": 1.676273
+            }
+          },
+          "blinded_wiped9_metadata_only": {
+            "n_train": 113918,
+            "n_test": 37973,
+            "n_classes": 50,
+            "majority_class_baseline_acc": 0.335449,
+            "accuracy": {
+              "point": 0.335449,
+              "ci95_lo": 0.330786,
+              "ci95_hi": 0.340532
+            },
+            "macro_f1": {
+              "point": 0.010048,
+              "ci95_lo": 0.009943,
+              "ci95_hi": 0.010161
+            },
+            "nmi": {
+              "point": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 0.0,
+              "mean_feature_mi": 0.0
+            }
+          },
+          "blinded_released_experimental_metadata": {
+            "n_train": 113918,
+            "n_test": 37973,
+            "n_classes": 50,
+            "majority_class_baseline_acc": 0.335449,
+            "accuracy": {
+              "point": 0.876333,
+              "ci95_lo": 0.873015,
+              "ci95_hi": 0.879783
+            },
+            "macro_f1": {
+              "point": 0.269372,
+              "ci95_lo": 0.266703,
+              "ci95_hi": 0.272166
+            },
+            "nmi": {
+              "point": 0.885271,
+              "ci95_lo": 0.884055,
+              "ci95_hi": 0.889157
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 2.096483,
+              "mean_feature_mi": 1.013852
+            }
+          },
+          "accuracy_drop_unblinded_to_blinded_exp": 0.043926,
+          "nmi_drop_unblinded_to_blinded_exp": 0.041665,
+          "nmi_drop_unblinded_to_blinded_wiped9": 0.926936
+        },
+        "patent_vs_literature": {
+          "unblinded_full_metadata": {
+            "n_train": 87347,
+            "n_test": 29116,
+            "n_classes": 2,
+            "majority_class_baseline_acc": 0.822331,
+            "accuracy": {
+              "point": 0.999966,
+              "ci95_lo": 0.999897,
+              "ci95_hi": 1.0
+            },
+            "macro_f1": {
+              "point": 0.999941,
+              "ci95_lo": 0.999822,
+              "ci95_hi": 1.0
+            },
+            "nmi": {
+              "point": 0.999243,
+              "ci95_lo": 0.997959,
+              "ci95_hi": 1.0
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 0.458595,
+              "mean_feature_mi": 0.17714
+            }
+          },
+          "blinded_wiped9_metadata_only": {
+            "n_train": 87347,
+            "n_test": 29116,
+            "n_classes": 2,
+            "majority_class_baseline_acc": 0.822331,
+            "accuracy": {
+              "point": 0.822331,
+              "ci95_lo": 0.817933,
+              "ci95_hi": 0.826899
+            },
+            "macro_f1": {
+              "point": 0.451252,
+              "ci95_lo": 0.449925,
+              "ci95_hi": 0.452624
+            },
+            "nmi": {
+              "point": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 0.0,
+              "mean_feature_mi": 0.0
+            }
+          },
+          "blinded_released_experimental_metadata": {
+            "n_train": 87347,
+            "n_test": 29116,
+            "n_classes": 2,
+            "majority_class_baseline_acc": 0.822331,
+            "accuracy": {
+              "point": 0.916163,
+              "ci95_lo": 0.912831,
+              "ci95_hi": 0.919082
+            },
+            "macro_f1": {
+              "point": 0.850925,
+              "ci95_lo": 0.845466,
+              "ci95_hi": 0.856049
+            },
+            "nmi": {
+              "point": 0.429343,
+              "ci95_lo": 0.415657,
+              "ci95_hi": 0.442257
+            },
+            "feature_mutual_info_nats": {
+              "max_feature_mi": 0.202924,
+              "mean_feature_mi": 0.12277
+            }
+          },
+          "accuracy_drop_unblinded_to_blinded_exp": 0.083803,
+          "nmi_drop_unblinded_to_blinded_exp": 0.5699,
+          "nmi_drop_unblinded_to_blinded_wiped9": 0.999243
+        }
+      }
+    }
+  }
+}
