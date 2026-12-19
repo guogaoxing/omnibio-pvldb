@@ -1,0 +1,1616 @@
+{
+  "metadata": {
+    "experiment": "exp1_scalability_and_db_baselines",
+    "generated_at_utc": "2026-11-26T07:11:07Z",
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "cpu_count_logical": 16,
+      "ram_total_gb": 31.43
+    },
+    "versions": {
+      "python": "3.13.5",
+      "omnibio_sys": "1.0.0",
+      "duckdb": "2.0.1",
+      "polars": "2.2.0",
+      "pandas": "2.2.3",
+      "pyarrow": "19.0.0",
+      "rdkit": "2026.03.6"
+    },
+    "scratch_root": "E:\\omnibio_tmp_bench",
+    "rss_polling_interval_ms": 25,
+    "stratified_slices": {
+      "2000000": {
+        "path": "E:\\omnibio_tmp_bench\\slices\\stratified_2000000.parquet",
+        "rows": 2000000,
+        "is_live_full": false,
+        "size_mb": 182.95,
+        "modalities": {
+          "Small Molecule": 1116472,
+          "Antibody": 337773,
+          "Peptide": 302569,
+          "Nucleic Acid Aptamer": 144972,
+          "Protein_Folding_Stability": 95784,
+          "Protein_Binder": 2430
+        }
+      }
+    }
+  },
+  "exp1a_scale_up_and_db_baselines": {
+    "scales": [
+      100000,
+      500000,
+      1000000,
+      2000000,
+      5000000,
+      10000000,
+      14137416
+    ],
+    "engines": [
+      "omnibio_b16",
+      "duckdb_default",
+      "duckdb_mem2gb",
+      "polars_streaming",
+      "polars_eager",
+      "pandas_inmem",
+      "pyarrow_inmem"
+    ],
+    "oom_guard_config": {
+      "proc_rss_limit_mb": 14000.0,
+      "host_avail_floor_mb": 1024.0,
+      "host_proc_min_mb": 6000.0
+    },
+    "by_scale": {
+      "100000": {
+        "rows_in": 100000,
+        "engines": {
+          "omnibio_b16": {
+            "engine": "omnibio_b16",
+            "rows_in": 100000,
+            "unique_pairs_out": 82879,
+            "wall_sec": 5.1934,
+            "throughput_rows_per_sec": 19255.26,
+            "dedup_sec": 3.2555,
+            "pass1_partition_sec": 1.4222,
+            "pass2_dedup_sec": 1.8333,
+            "freeze_blind_sec": 1.9379,
+            "unique_targets": 5086,
+            "unique_sources": 13944,
+            "unique_origins": 9276,
+            "out_blinded_mb": 14.46,
+            "out_full_mb": 17.15,
+            "self_peak_rss_mb": 450.83,
+            "status": "OK",
+            "peak_rss_mb": 573.12,
+            "subprocess_wall_sec": 6.5262
+          },
+          "duckdb_default": {
+            "engine": "duckdb_default",
+            "memory_limit": "default",
+            "rows_in": 100000,
+            "unique_pairs_out": 82879,
+            "wall_sec": 1.0165,
+            "throughput_rows_per_sec": 98378.14,
+            "out_blinded_mb": 5.81,
+            "self_peak_rss_mb": 86.16,
+            "status": "OK",
+            "peak_rss_mb": 1138.82,
+            "subprocess_wall_sec": 1.35
+          },
+          "duckdb_mem2gb": {
+            "engine": "duckdb_mem2gb",
+            "memory_limit": "2GB",
+            "rows_in": 100000,
+            "unique_pairs_out": 82879,
+            "wall_sec": 0.9781,
+            "throughput_rows_per_sec": 102238.97,
+            "out_blinded_mb": 5.83,
+            "self_peak_rss_mb": 84.24,
+            "status": "OK",
+            "peak_rss_mb": 1092.42,
+            "subprocess_wall_sec": 1.2815
+          },
+          "polars_streaming": {
+            "engine": "polars_streaming",
+            "rows_in": 100000,
+            "unique_pairs_out": 82879,
+            "wall_sec": 0.8527,
+            "throughput_rows_per_sec": 117274.87,
+            "out_blinded_mb": 4.87,
+            "self_peak_rss_mb": 1337.0,
+            "status": "OK",
+            "peak_rss_mb": 1337.01,
+            "subprocess_wall_sec": 1.6095
+          },
+          "polars_eager": {
+            "engine": "polars_eager",
+            "rows_in": 100000,
+            "unique_pairs_out": 82879,
+            "wall_sec": 0.6008,
+            "throughput_rows_per_sec": 166431.78,
+            "out_blinded_mb": 6.98,
+            "self_peak_rss_mb": 747.28,
+            "status": "OK",
+            "peak_rss_mb": 747.28,
+            "subprocess_wall_sec": 1.1069
+          },
+          "pandas_inmem": {
+            "engine": "pandas_inmem",
+            "rows_in": 100000,
+            "unique_pairs_out": 82879,
+            "wall_sec": 6.3537,
+            "throughput_rows_per_sec": 15738.82,
+            "out_blinded_mb": 5.38,
+            "self_peak_rss_mb": 379.08,
+            "status": "OK",
+            "peak_rss_mb": 479.34,
+            "subprocess_wall_sec": 7.1136
+          },
+          "pyarrow_inmem": {
+            "engine": "pyarrow_inmem",
+            "rows_in": 100000,
+            "unique_pairs_out": 82879,
+            "wall_sec": 1.5556,
+            "throughput_rows_per_sec": 64282.7,
+            "out_blinded_mb": 5.32,
+            "self_peak_rss_mb": 683.13,
+            "status": "OK",
+            "peak_rss_mb": 1246.77,
+            "subprocess_wall_sec": 2.2799
+          }
+        },
+        "parity_check": {
+          "parity_verified": true,
+          "completing_engines": [
+            "omnibio_b16",
+            "duckdb_default",
+            "duckdb_mem2gb",
+            "polars_streaming",
+            "polars_eager",
+            "pandas_inmem",
+            "pyarrow_inmem"
+          ],
+          "unique_pairs_by_engine": {
+            "omnibio_b16": 82879,
+            "duckdb_default": 82879,
+            "duckdb_mem2gb": 82879,
+            "polars_streaming": 82879,
+            "polars_eager": 82879,
+            "pandas_inmem": 82879,
+            "pyarrow_inmem": 82879
+          },
+          "canonical_unique_pairs": 82879
+        }
+      },
+      "500000": {
+        "rows_in": 500000,
+        "engines": {
+          "omnibio_b16": {
+            "engine": "omnibio_b16",
+            "rows_in": 500000,
+            "unique_pairs_out": 412539,
+            "wall_sec": 22.2539,
+            "throughput_rows_per_sec": 22468.0,
+            "dedup_sec": 13.292,
+            "pass1_partition_sec": 6.6876,
+            "pass2_dedup_sec": 6.6044,
+            "freeze_blind_sec": 8.9619,
+            "unique_targets": 9934,
+            "unique_sources": 35479,
+            "unique_origins": 21109,
+            "out_blinded_mb": 71.14,
+            "out_full_mb": 84.94,
+            "self_peak_rss_mb": 1009.53,
+            "status": "OK",
+            "peak_rss_mb": 1373.52,
+            "subprocess_wall_sec": 22.9734
+          },
+          "duckdb_default": {
+            "engine": "duckdb_default",
+            "memory_limit": "default",
+            "rows_in": 500000,
+            "unique_pairs_out": 412539,
+            "wall_sec": 3.9608,
+            "throughput_rows_per_sec": 126238.54,
+            "out_blinded_mb": 25.63,
+            "self_peak_rss_mb": 96.21,
+            "status": "OK",
+            "peak_rss_mb": 5181.05,
+            "subprocess_wall_sec": 4.2658
+          },
+          "duckdb_mem2gb": {
+            "engine": "duckdb_mem2gb",
+            "memory_limit": "2GB",
+            "rows_in": 500000,
+            "unique_pairs_out": 412539,
+            "wall_sec": 6.1059,
+            "throughput_rows_per_sec": 81888.63,
+            "out_blinded_mb": 26.07,
+            "self_peak_rss_mb": 91.32,
+            "status": "OK",
+            "peak_rss_mb": 2214.62,
+            "subprocess_wall_sec": 6.4035
+          },
+          "polars_streaming": {
+            "engine": "polars_streaming",
+            "rows_in": 500000,
+            "unique_pairs_out": 412539,
+            "wall_sec": 1.7204,
+            "throughput_rows_per_sec": 290627.6,
+            "out_blinded_mb": 17.97,
+            "self_peak_rss_mb": 4120.45,
+            "status": "OK",
+            "peak_rss_mb": 4589.83,
+            "subprocess_wall_sec": 2.4933
+          },
+          "polars_eager": {
+            "engine": "polars_eager",
+            "rows_in": 500000,
+            "unique_pairs_out": 412539,
+            "wall_sec": 1.2991,
+            "throughput_rows_per_sec": 384883.62,
+            "out_blinded_mb": 32.9,
+            "self_peak_rss_mb": 3016.55,
+            "status": "OK",
+            "peak_rss_mb": 3016.55,
+            "subprocess_wall_sec": 1.9598
+          },
+          "pandas_inmem": {
+            "engine": "pandas_inmem",
+            "rows_in": 500000,
+            "unique_pairs_out": 412539,
+            "wall_sec": 32.8462,
+            "throughput_rows_per_sec": 15222.48,
+            "out_blinded_mb": 18.69,
+            "self_peak_rss_mb": 1346.43,
+            "status": "OK",
+            "peak_rss_mb": 1921.07,
+            "subprocess_wall_sec": 33.7509
+          },
+          "pyarrow_inmem": {
+            "engine": "pyarrow_inmem",
+            "rows_in": 500000,
+            "unique_pairs_out": 412539,
+            "wall_sec": 7.0655,
+            "throughput_rows_per_sec": 70766.02,
+            "out_blinded_mb": 18.44,
+            "self_peak_rss_mb": 2795.92,
+            "status": "OK",
+            "peak_rss_mb": 5928.33,
+            "subprocess_wall_sec": 7.8631
+          }
+        },
+        "parity_check": {
+          "parity_verified": true,
+          "completing_engines": [
+            "omnibio_b16",
+            "duckdb_default",
+            "duckdb_mem2gb",
+            "polars_streaming",
+            "polars_eager",
+            "pandas_inmem",
+            "pyarrow_inmem"
+          ],
+          "unique_pairs_by_engine": {
+            "omnibio_b16": 412539,
+            "duckdb_default": 412539,
+            "duckdb_mem2gb": 412539,
+            "polars_streaming": 412539,
+            "polars_eager": 412539,
+            "pandas_inmem": 412539,
+            "pyarrow_inmem": 412539
+          },
+          "canonical_unique_pairs": 412539
+        }
+      },
+      "1000000": {
+        "rows_in": 1000000,
+        "engines": {
+          "omnibio_b16": {
+            "engine": "omnibio_b16",
+            "rows_in": 1000000,
+            "unique_pairs_out": 823753,
+            "wall_sec": 43.5257,
+            "throughput_rows_per_sec": 22974.91,
+            "dedup_sec": 25.8731,
+            "pass1_partition_sec": 13.4625,
+            "pass2_dedup_sec": 12.4106,
+            "freeze_blind_sec": 17.6526,
+            "unique_targets": 13424,
+            "unique_sources": 46306,
+            "unique_origins": 26854,
+            "out_blinded_mb": 141.27,
+            "out_full_mb": 168.92,
+            "self_peak_rss_mb": 1132.59,
+            "status": "OK",
+            "peak_rss_mb": 1567.96,
+            "subprocess_wall_sec": 44.2667
+          },
+          "duckdb_default": {
+            "engine": "duckdb_default",
+            "memory_limit": "default",
+            "rows_in": 1000000,
+            "unique_pairs_out": 823753,
+            "wall_sec": 9.715,
+            "throughput_rows_per_sec": 102933.61,
+            "out_blinded_mb": 48.42,
+            "self_peak_rss_mb": 112.86,
+            "status": "OK",
+            "peak_rss_mb": 10180.33,
+            "subprocess_wall_sec": 10.0475
+          },
+          "duckdb_mem2gb": {
+            "engine": "duckdb_mem2gb",
+            "memory_limit": "2GB",
+            "rows_in": 1000000,
+            "unique_pairs_out": 823753,
+            "wall_sec": 33.6197,
+            "throughput_rows_per_sec": 29744.48,
+            "out_blinded_mb": 50.51,
+            "self_peak_rss_mb": 95.13,
+            "status": "OK",
+            "peak_rss_mb": 2279.62,
+            "subprocess_wall_sec": 33.9255
+          },
+          "polars_streaming": {
+            "engine": "polars_streaming",
+            "rows_in": 1000000,
+            "unique_pairs_out": 823753,
+            "wall_sec": 2.5803,
+            "throughput_rows_per_sec": 387559.15,
+            "out_blinded_mb": 32.39,
+            "self_peak_rss_mb": 6647.83,
+            "status": "OK",
+            "peak_rss_mb": 7939.88,
+            "subprocess_wall_sec": 3.4791
+          },
+          "polars_eager": {
+            "engine": "polars_eager",
+            "rows_in": 1000000,
+            "unique_pairs_out": 823753,
+            "wall_sec": 2.1671,
+            "throughput_rows_per_sec": 461445.43,
+            "out_blinded_mb": 67.16,
+            "self_peak_rss_mb": 4358.83,
+            "status": "OK",
+            "peak_rss_mb": 5402.45,
+            "subprocess_wall_sec": 2.9499
+          },
+          "pandas_inmem": {
+            "engine": "pandas_inmem",
+            "rows_in": 1000000,
+            "unique_pairs_out": 823753,
+            "wall_sec": 65.4125,
+            "throughput_rows_per_sec": 15287.61,
+            "out_blinded_mb": 33.27,
+            "self_peak_rss_mb": 2438.05,
+            "status": "OK",
+            "peak_rss_mb": 3589.3,
+            "subprocess_wall_sec": 66.654
+          },
+          "pyarrow_inmem": {
+            "engine": "pyarrow_inmem",
+            "rows_in": 1000000,
+            "unique_pairs_out": 823753,
+            "wall_sec": 15.5049,
+            "throughput_rows_per_sec": 64495.62,
+            "out_blinded_mb": 32.86,
+            "self_peak_rss_mb": 5417.1,
+            "status": "OK",
+            "peak_rss_mb": 11388.19,
+            "subprocess_wall_sec": 16.4229
+          }
+        },
+        "parity_check": {
+          "parity_verified": true,
+          "completing_engines": [
+            "omnibio_b16",
+            "duckdb_default",
+            "duckdb_mem2gb",
+            "polars_streaming",
+            "polars_eager",
+            "pandas_inmem",
+            "pyarrow_inmem"
+          ],
+          "unique_pairs_by_engine": {
+            "omnibio_b16": 823753,
+            "duckdb_default": 823753,
+            "duckdb_mem2gb": 823753,
+            "polars_streaming": 823753,
+            "polars_eager": 823753,
+            "pandas_inmem": 823753,
+            "pyarrow_inmem": 823753
+          },
+          "canonical_unique_pairs": 823753
+        }
+      },
+      "2000000": {
+        "rows_in": 2000000,
+        "engines": {
+          "omnibio_b16": {
+            "engine": "omnibio_b16",
+            "rows_in": 2000000,
+            "unique_pairs_out": 1648098,
+            "wall_sec": 90.9569,
+            "throughput_rows_per_sec": 21988.44,
+            "dedup_sec": 55.7575,
+            "pass1_partition_sec": 31.4852,
+            "pass2_dedup_sec": 24.2722,
+            "freeze_blind_sec": 35.1994,
+            "unique_targets": 18659,
+            "unique_sources": 56180,
+            "unique_origins": 32056,
+            "out_blinded_mb": 283.31,
+            "out_full_mb": 338.49,
+            "self_peak_rss_mb": 1289.55,
+            "status": "OK",
+            "peak_rss_mb": 1749.57,
+            "subprocess_wall_sec": 91.7396
+          },
+          "duckdb_default": {
+            "status": "OOM_GUARD",
+            "peak_rss_mb": 14033.84,
+            "elapsed_before_guard_sec": 10.374,
+            "host_avail_mb_at_trigger": 2796.1,
+            "oom_guard_reason": "proc_tree_rss_mb (14033.8 MB) > OOM_RSS_LIMIT_MB (14000.0 MB)",
+            "oom_guard_threshold_mb": 14000.0
+          },
+          "duckdb_mem2gb": {
+            "status": "OOM_ERROR",
+            "peak_rss_mb": 2191.92,
+            "elapsed_before_error_sec": 17.076,
+            "error": "per\\benchmarks\\exp1_scalability_and_db_baselines.py\", line 2104, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\guo\\Desktop\\Geminicoding\\OmniBio_PVLDB2027_Paper\\benchmarks\\exp1_scalability_and_db_baselines.py\", line 2023, in main\n    worker_main(args)\n    ~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\guo\\Desktop\\Geminicoding\\OmniBio_PVLDB2027_Paper\\benchmarks\\exp1_scalability_and_db_baselines.py\", line 1486, in worker_main\n    res = _worker_1a_duckdb(src, work_dir, mem_limit=\"2GB\")  # type: ignore\n  File \"C:\\Users\\guo\\Desktop\\Geminicoding\\OmniBio_PVLDB2027_Paper\\benchmarks\\exp1_scalability_and_db_baselines.py\", line 559, in _worker_1a_duckdb\n    con.execute(_duckdb_pipeline_sql(src_pq.as_posix(), dst_pq.as_posix()))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_duckdb.OutOfMemoryException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n"
+          },
+          "polars_streaming": {
+            "status": "OOM_GUARD",
+            "peak_rss_mb": 14023.88,
+            "elapsed_before_guard_sec": 3.047,
+            "host_avail_mb_at_trigger": 2565.3,
+            "oom_guard_reason": "proc_tree_rss_mb (14023.9 MB) > OOM_RSS_LIMIT_MB (14000.0 MB)",
+            "oom_guard_threshold_mb": 14000.0
+          },
+          "polars_eager": {
+            "engine": "polars_eager",
+            "rows_in": 2000000,
+            "unique_pairs_out": 1648098,
+            "wall_sec": 4.2293,
+            "throughput_rows_per_sec": 472894.92,
+            "out_blinded_mb": 133.1,
+            "self_peak_rss_mb": 7661.8,
+            "status": "OK",
+            "peak_rss_mb": 10296.69,
+            "subprocess_wall_sec": 5.224
+          },
+          "pandas_inmem": {
+            "engine": "pandas_inmem",
+            "rows_in": 2000000,
+            "unique_pairs_out": 1648098,
+            "wall_sec": 160.7884,
+            "throughput_rows_per_sec": 12438.71,
+            "out_blinded_mb": 60.33,
+            "self_peak_rss_mb": 4525.2,
+            "status": "OK",
+            "peak_rss_mb": 6667.16,
+            "subprocess_wall_sec": 162.7683
+          },
+          "pyarrow_inmem": {
+            "status": "OOM_GUARD",
+            "peak_rss_mb": 14099.68,
+            "elapsed_before_guard_sec": 18.723,
+            "host_avail_mb_at_trigger": 2545.3,
+            "oom_guard_reason": "proc_tree_rss_mb (14099.7 MB) > OOM_RSS_LIMIT_MB (14000.0 MB)",
+            "oom_guard_threshold_mb": 14000.0
+          }
+        },
+        "parity_check": {
+          "parity_verified": true,
+          "completing_engines": [
+            "omnibio_b16",
+            "polars_eager",
+            "pandas_inmem"
+          ],
+          "unique_pairs_by_engine": {
+            "omnibio_b16": 1648098,
+            "polars_eager": 1648098,
+            "pandas_inmem": 1648098
+          },
+          "canonical_unique_pairs": 1648098
+        }
+      },
+      "5000000": {
+        "rows_in": 5000000,
+        "engines": {
+          "omnibio_b16": {
+            "engine": "omnibio_b16",
+            "rows_in": 5000000,
+            "unique_pairs_out": 4119650,
+            "wall_sec": 224.1672,
+            "throughput_rows_per_sec": 22304.78,
+            "dedup_sec": 136.9152,
+            "pass1_partition_sec": 73.8593,
+            "pass2_dedup_sec": 63.056,
+            "freeze_blind_sec": 87.252,
+            "unique_targets": 30018,
+            "unique_sources": 68254,
+            "unique_origins": 38480,
+            "out_blinded_mb": 708.96,
+            "out_full_mb": 847.82,
+            "self_peak_rss_mb": 1495.04,
+            "status": "OK",
+            "peak_rss_mb": 1951.34,
+            "subprocess_wall_sec": 225.0942
+          },
+          "duckdb_default": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "duckdb_mem2gb": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "polars_streaming": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "polars_eager": {
+            "status": "OOM_GUARD",
+            "peak_rss_mb": 14086.63,
+            "elapsed_before_guard_sec": 2.727,
+            "host_avail_mb_at_trigger": 2038.3,
+            "oom_guard_reason": "proc_tree_rss_mb (14086.6 MB) > OOM_RSS_LIMIT_MB (14000.0 MB)",
+            "oom_guard_threshold_mb": 14000.0
+          },
+          "pandas_inmem": {
+            "status": "OOM_GUARD",
+            "peak_rss_mb": 13226.1,
+            "elapsed_before_guard_sec": 422.814,
+            "host_avail_mb_at_trigger": 1017.9,
+            "oom_guard_reason": "host_avail_mb (1017.9 MB) < 1024.0 MB while proc_tree_rss_mb=13195.8 MB",
+            "oom_guard_threshold_mb": 14000.0
+          },
+          "pyarrow_inmem": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          }
+        },
+        "parity_check": {
+          "parity_verified": true,
+          "completing_engines": [
+            "omnibio_b16"
+          ],
+          "unique_pairs_by_engine": {
+            "omnibio_b16": 4119650
+          },
+          "canonical_unique_pairs": 4119650
+        }
+      },
+      "10000000": {
+        "rows_in": 10000000,
+        "engines": {
+          "omnibio_b16": {
+            "engine": "omnibio_b16",
+            "rows_in": 10000000,
+            "unique_pairs_out": 8238488,
+            "wall_sec": 442.4306,
+            "throughput_rows_per_sec": 22602.41,
+            "dedup_sec": 262.5214,
+            "pass1_partition_sec": 138.8508,
+            "pass2_dedup_sec": 123.6706,
+            "freeze_blind_sec": 179.9092,
+            "unique_targets": 43571,
+            "unique_sources": 77107,
+            "unique_origins": 43075,
+            "out_blinded_mb": 1413.94,
+            "out_full_mb": 1685.13,
+            "self_peak_rss_mb": 1774.91,
+            "status": "OK",
+            "peak_rss_mb": 2672.41,
+            "subprocess_wall_sec": 443.6886
+          },
+          "duckdb_default": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "duckdb_mem2gb": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "polars_streaming": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "polars_eager": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 5000000
+          },
+          "pandas_inmem": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 5000000
+          },
+          "pyarrow_inmem": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          }
+        },
+        "parity_check": {
+          "parity_verified": true,
+          "completing_engines": [
+            "omnibio_b16"
+          ],
+          "unique_pairs_by_engine": {
+            "omnibio_b16": 8238488
+          },
+          "canonical_unique_pairs": 8238488
+        }
+      },
+      "14137416": {
+        "rows_in": 14137416,
+        "engines": {
+          "omnibio_b16": {
+            "engine": "omnibio_b16",
+            "rows_in": 14137416,
+            "unique_pairs_out": 11647306,
+            "wall_sec": 505.2739,
+            "throughput_rows_per_sec": 27979.71,
+            "dedup_sec": 302.2595,
+            "pass1_partition_sec": 152.8402,
+            "pass2_dedup_sec": 149.4193,
+            "freeze_blind_sec": 203.0144,
+            "unique_targets": 52188,
+            "unique_sources": 81317,
+            "unique_origins": 45239,
+            "out_blinded_mb": 969.27,
+            "out_full_mb": 1147.54,
+            "self_peak_rss_mb": 1797.49,
+            "status": "OK",
+            "peak_rss_mb": 3118.51,
+            "subprocess_wall_sec": 506.3473
+          },
+          "duckdb_default": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "duckdb_mem2gb": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "polars_streaming": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          },
+          "polars_eager": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 5000000
+          },
+          "pandas_inmem": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 5000000
+          },
+          "pyarrow_inmem": {
+            "status": "SKIPPED_AFTER_OOM_GUARD",
+            "prior_oom_scale": 2000000
+          }
+        },
+        "parity_check": {
+          "parity_verified": true,
+          "completing_engines": [
+            "omnibio_b16"
+          ],
+          "unique_pairs_by_engine": {
+            "omnibio_b16": 11647306
+          },
+          "canonical_unique_pairs": 11647306
+        }
+      }
+    }
+  },
+  "total_benchmark_elapsed_sec": 2182.83,
+  "exp1b_bucket_sensitivity": {
+    "input_rows": 2000000,
+    "buckets_tested": [
+      1,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "all_buckets_pair_parity": true,
+    "canonical_unique_pairs": 1648098,
+    "results": [
+      {
+        "num_buckets": 1,
+        "rows_in": 2000000,
+        "unique_pairs_out": 1648098,
+        "wall_sec": 48.7577,
+        "pass1_partition_sec": 24.0989,
+        "pass2_dedup_sec": 24.5852,
+        "throughput_rows_per_sec": 41019.18,
+        "bucket_min_rows": 2000000,
+        "bucket_max_rows": 2000000,
+        "bucket_skew_max_over_min": 1.0,
+        "self_peak_rss_mb": 2718.71,
+        "status": "OK",
+        "peak_rss_mb": 6481.48,
+        "subprocess_wall_sec": 49.4879
+      },
+      {
+        "num_buckets": 4,
+        "rows_in": 2000000,
+        "unique_pairs_out": 1648098,
+        "wall_sec": 50.4945,
+        "pass1_partition_sec": 26.049,
+        "pass2_dedup_sec": 24.3613,
+        "throughput_rows_per_sec": 39608.3,
+        "bucket_min_rows": 499112,
+        "bucket_max_rows": 502067,
+        "bucket_skew_max_over_min": 1.00592,
+        "self_peak_rss_mb": 1324.82,
+        "status": "OK",
+        "peak_rss_mb": 2241.22,
+        "subprocess_wall_sec": 51.2773
+      },
+      {
+        "num_buckets": 8,
+        "rows_in": 2000000,
+        "unique_pairs_out": 1648098,
+        "wall_sec": 52.8424,
+        "pass1_partition_sec": 27.8888,
+        "pass2_dedup_sec": 24.8831,
+        "throughput_rows_per_sec": 37848.38,
+        "bucket_min_rows": 249111,
+        "bucket_max_rows": 251312,
+        "bucket_skew_max_over_min": 1.00884,
+        "self_peak_rss_mb": 1154.02,
+        "status": "OK",
+        "peak_rss_mb": 1512.0,
+        "subprocess_wall_sec": 53.686
+      },
+      {
+        "num_buckets": 16,
+        "rows_in": 2000000,
+        "unique_pairs_out": 1648098,
+        "wall_sec": 52.265,
+        "pass1_partition_sec": 27.6301,
+        "pass2_dedup_sec": 24.5607,
+        "throughput_rows_per_sec": 38266.52,
+        "bucket_min_rows": 124094,
+        "bucket_max_rows": 126246,
+        "bucket_skew_max_over_min": 1.01734,
+        "self_peak_rss_mb": 1030.13,
+        "status": "OK",
+        "peak_rss_mb": 1493.91,
+        "subprocess_wall_sec": 53.0409
+      },
+      {
+        "num_buckets": 32,
+        "rows_in": 2000000,
+        "unique_pairs_out": 1648098,
+        "wall_sec": 54.7302,
+        "pass1_partition_sec": 28.4853,
+        "pass2_dedup_sec": 26.1738,
+        "throughput_rows_per_sec": 36542.86,
+        "bucket_min_rows": 61658,
+        "bucket_max_rows": 63268,
+        "bucket_skew_max_over_min": 1.02611,
+        "self_peak_rss_mb": 997.26,
+        "status": "OK",
+        "peak_rss_mb": 1492.47,
+        "subprocess_wall_sec": 55.6371
+      },
+      {
+        "num_buckets": 64,
+        "rows_in": 2000000,
+        "unique_pairs_out": 1648098,
+        "wall_sec": 60.9623,
+        "pass1_partition_sec": 29.6763,
+        "pass2_dedup_sec": 31.2077,
+        "throughput_rows_per_sec": 32807.18,
+        "bucket_min_rows": 30678,
+        "bucket_max_rows": 31762,
+        "bucket_skew_max_over_min": 1.03533,
+        "self_peak_rss_mb": 1019.84,
+        "status": "OK",
+        "peak_rss_mb": 1497.27,
+        "subprocess_wall_sec": 61.746
+      }
+    ]
+  },
+  "exp1c_storage_codec_tradeoffs": {
+    "input_rows": 2000000,
+    "codecs": [
+      "zstd_3",
+      "zstd_9",
+      "snappy",
+      "uncompressed"
+    ],
+    "results": {
+      "zstd_3": {
+        "write": {
+          "codec": "zstd_3",
+          "rows": 2000000,
+          "arrow_nbytes_mb": 3113.0,
+          "file_size_bytes": 338879744,
+          "file_size_mb": 338.88,
+          "write_sec": 10.742,
+          "write_rows_per_sec": 186185.39,
+          "write_raw_mb_per_sec": 289.8,
+          "self_peak_rss_mb": 3091.12,
+          "status": "OK",
+          "peak_rss_mb": 3545.48,
+          "subprocess_wall_sec": 12.7221
+        },
+        "scan": {
+          "codec": "zstd_3",
+          "rows": 2000000,
+          "full_scan_runs_sec": [
+            1.146,
+            0.8899,
+            0.7975
+          ],
+          "full_scan_median_sec": 0.8899,
+          "full_scan_rows_per_sec": 2247337.72,
+          "full_scan_disk_mb_per_sec": 380.79,
+          "proj4_scan_runs_sec": [
+            0.0357,
+            0.0274,
+            0.032
+          ],
+          "proj4_scan_median_sec": 0.032,
+          "proj4_scan_rows_per_sec": 62402690.79,
+          "self_peak_rss_mb": 105.06,
+          "status": "OK",
+          "peak_rss_mb": 3694.03,
+          "subprocess_wall_sec": 3.9285
+        },
+        "compression_ratio_vs_uncompressed": 5.614,
+        "space_savings_pct": 82.19
+      },
+      "zstd_9": {
+        "write": {
+          "codec": "zstd_9",
+          "rows": 2000000,
+          "arrow_nbytes_mb": 3113.0,
+          "file_size_bytes": 321262397,
+          "file_size_mb": 321.26,
+          "write_sec": 24.4863,
+          "write_rows_per_sec": 81678.3,
+          "write_raw_mb_per_sec": 127.13,
+          "self_peak_rss_mb": 3093.05,
+          "status": "OK",
+          "peak_rss_mb": 3512.03,
+          "subprocess_wall_sec": 26.0736
+        },
+        "scan": {
+          "codec": "zstd_9",
+          "rows": 2000000,
+          "full_scan_runs_sec": [
+            1.091,
+            0.7633,
+            0.7952
+          ],
+          "full_scan_median_sec": 0.7952,
+          "full_scan_rows_per_sec": 2514979.85,
+          "full_scan_disk_mb_per_sec": 403.98,
+          "proj4_scan_runs_sec": [
+            0.0226,
+            0.024,
+            0.0223
+          ],
+          "proj4_scan_median_sec": 0.0226,
+          "proj4_scan_rows_per_sec": 88387632.79,
+          "self_peak_rss_mb": 105.96,
+          "status": "OK",
+          "peak_rss_mb": 3591.84,
+          "subprocess_wall_sec": 3.7513
+        },
+        "compression_ratio_vs_uncompressed": 5.922,
+        "space_savings_pct": 83.11
+      },
+      "snappy": {
+        "write": {
+          "codec": "snappy",
+          "rows": 2000000,
+          "arrow_nbytes_mb": 3113.0,
+          "file_size_bytes": 1090553193,
+          "file_size_mb": 1090.55,
+          "write_sec": 6.584,
+          "write_rows_per_sec": 303768.58,
+          "write_raw_mb_per_sec": 472.82,
+          "self_peak_rss_mb": 3093.54,
+          "status": "OK",
+          "peak_rss_mb": 3467.9,
+          "subprocess_wall_sec": 8.1619
+        },
+        "scan": {
+          "codec": "snappy",
+          "rows": 2000000,
+          "full_scan_runs_sec": [
+            1.2186,
+            0.8975,
+            0.9955
+          ],
+          "full_scan_median_sec": 0.9955,
+          "full_scan_rows_per_sec": 2009009.4,
+          "full_scan_disk_mb_per_sec": 1095.47,
+          "proj4_scan_runs_sec": [
+            0.0255,
+            0.0236,
+            0.0252
+          ],
+          "proj4_scan_median_sec": 0.0252,
+          "proj4_scan_rows_per_sec": 79341465.87,
+          "self_peak_rss_mb": 104.16,
+          "status": "OK",
+          "peak_rss_mb": 4369.0,
+          "subprocess_wall_sec": 4.2013
+        },
+        "compression_ratio_vs_uncompressed": 1.745,
+        "space_savings_pct": 42.68
+      },
+      "uncompressed": {
+        "write": {
+          "codec": "uncompressed",
+          "rows": 2000000,
+          "arrow_nbytes_mb": 3113.0,
+          "file_size_bytes": 1902602308,
+          "file_size_mb": 1902.6,
+          "write_sec": 5.3829,
+          "write_rows_per_sec": 371547.16,
+          "write_raw_mb_per_sec": 578.31,
+          "self_peak_rss_mb": 3092.07,
+          "status": "OK",
+          "peak_rss_mb": 3423.96,
+          "subprocess_wall_sec": 6.8414
+        },
+        "scan": {
+          "codec": "uncompressed",
+          "rows": 2000000,
+          "full_scan_runs_sec": [
+            1.2515,
+            0.9616,
+            0.9831
+          ],
+          "full_scan_median_sec": 0.9831,
+          "full_scan_rows_per_sec": 2034455.54,
+          "full_scan_disk_mb_per_sec": 1935.38,
+          "proj4_scan_runs_sec": [
+            0.0268,
+            0.0297,
+            0.025
+          ],
+          "proj4_scan_median_sec": 0.0268,
+          "proj4_scan_rows_per_sec": 74584563.96,
+          "self_peak_rss_mb": 103.25,
+          "status": "OK",
+          "peak_rss_mb": 5027.45,
+          "subprocess_wall_sec": 4.1726
+        },
+        "compression_ratio_vs_uncompressed": 1.0,
+        "space_savings_pct": 0.0
+      }
+    }
+  },
+  "exp1e_smiles_and_gzip_microbenchmarks": {
+    "smiles_canonicalizer_scaling": {
+      "input_rows": 200000,
+      "workers_tested": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "results": [
+        {
+          "n_workers": 1,
+          "rows_in": 200000,
+          "wall_sec": 41.474,
+          "rows_per_sec": 4822.29,
+          "unique_smiles_parsed": 185682,
+          "unique_smiles_per_sec": 4477.07,
+          "cache_hits": 11145,
+          "cache_hit_rate_pct": 5.57,
+          "invalid_smiles": 0,
+          "remapped_smiles": 2,
+          "self_peak_rss_mb": 171.8,
+          "status": "OK",
+          "peak_rss_mb": 173.3,
+          "subprocess_wall_sec": 42.625,
+          "speedup_vs_1w": 1.0,
+          "parallel_efficiency_pct": 100.0
+        },
+        {
+          "n_workers": 2,
+          "rows_in": 200000,
+          "wall_sec": 19.3285,
+          "rows_per_sec": 10347.41,
+          "unique_smiles_parsed": 185682,
+          "unique_smiles_per_sec": 9606.64,
+          "cache_hits": 11145,
+          "cache_hit_rate_pct": 5.57,
+          "invalid_smiles": 0,
+          "remapped_smiles": 2,
+          "self_peak_rss_mb": 170.48,
+          "status": "OK",
+          "peak_rss_mb": 417.56,
+          "subprocess_wall_sec": 20.1913,
+          "speedup_vs_1w": 2.146,
+          "parallel_efficiency_pct": 107.3
+        },
+        {
+          "n_workers": 4,
+          "rows_in": 200000,
+          "wall_sec": 10.6027,
+          "rows_per_sec": 18863.2,
+          "unique_smiles_parsed": 185682,
+          "unique_smiles_per_sec": 17512.78,
+          "cache_hits": 11145,
+          "cache_hit_rate_pct": 5.57,
+          "invalid_smiles": 0,
+          "remapped_smiles": 2,
+          "self_peak_rss_mb": 169.79,
+          "status": "OK",
+          "peak_rss_mb": 648.1,
+          "subprocess_wall_sec": 11.4613,
+          "speedup_vs_1w": 3.912,
+          "parallel_efficiency_pct": 97.8
+        },
+        {
+          "n_workers": 8,
+          "rows_in": 200000,
+          "wall_sec": 6.5198,
+          "rows_per_sec": 30675.79,
+          "unique_smiles_parsed": 185682,
+          "unique_smiles_per_sec": 28479.71,
+          "cache_hits": 11145,
+          "cache_hit_rate_pct": 5.57,
+          "invalid_smiles": 0,
+          "remapped_smiles": 2,
+          "self_peak_rss_mb": 171.31,
+          "status": "OK",
+          "peak_rss_mb": 1110.22,
+          "subprocess_wall_sec": 7.3955,
+          "speedup_vs_1w": 6.361,
+          "parallel_efficiency_pct": 79.5
+        },
+        {
+          "n_workers": 16,
+          "rows_in": 200000,
+          "wall_sec": 6.1067,
+          "rows_per_sec": 32750.97,
+          "unique_smiles_parsed": 185682,
+          "unique_smiles_per_sec": 30406.33,
+          "cache_hits": 11145,
+          "cache_hit_rate_pct": 5.57,
+          "invalid_smiles": 0,
+          "remapped_smiles": 2,
+          "self_peak_rss_mb": 170.42,
+          "status": "OK",
+          "peak_rss_mb": 2038.8,
+          "subprocess_wall_sec": 6.992,
+          "speedup_vs_1w": 6.792,
+          "parallel_efficiency_pct": 42.4
+        }
+      ]
+    },
+    "zero_unpack_gzip_streaming": {
+      "live_csv_gz_1600mb": {
+        "source_file": "Antibody_and_Peptide_Antigen_Complete_Dataset.csv.gz",
+        "zero_unpack_stream": {
+          "mode": "stream_csv",
+          "compressed_mb": 43.31,
+          "temp_disk_written_mb": 0.0,
+          "rows_parsed": 1276207,
+          "batches": 26,
+          "wall_sec": 8.0406,
+          "rows_per_sec": 158720.84,
+          "self_peak_rss_mb": 287.54,
+          "status": "OK",
+          "peak_rss_mb": 445.02,
+          "subprocess_wall_sec": 8.8034,
+          "raw_unpacked_mb": 1601.76,
+          "raw_mb_per_sec": 199.21
+        },
+        "naive_decompress_to_disk": {
+          "mode": "unpack_csv",
+          "compressed_mb": 43.31,
+          "raw_unpacked_mb": 1601.76,
+          "temp_disk_written_mb": 1601.76,
+          "compression_ratio": 36.98,
+          "unpack_to_disk_sec": 1.7376,
+          "parse_from_disk_sec": 7.4151,
+          "wall_sec": 9.1527,
+          "rows_parsed": 1276207,
+          "batches": 26,
+          "rows_per_sec": 139435.46,
+          "raw_mb_per_sec": 175.0,
+          "self_peak_rss_mb": 287.58,
+          "status": "OK",
+          "peak_rss_mb": 441.76,
+          "subprocess_wall_sec": 10.0535
+        },
+        "wall_speedup_factor": 1.138,
+        "temp_disk_saved_mb": 1601.76,
+        "row_count_parity": true
+      },
+      "mysql_dmp_tar_gz_250k": {
+        "wanted_table_rows": 250000,
+        "ignored_table_rows": 50000,
+        "zero_unpack_stream": {
+          "mode": "stream_mysql",
+          "compressed_mb": 4.29,
+          "temp_disk_written_mb": 0.0,
+          "rows_parsed": 250000,
+          "wall_sec": 3.3798,
+          "rows_per_sec": 73968.05,
+          "self_peak_rss_mb": 120.43,
+          "status": "OK",
+          "peak_rss_mb": 120.43,
+          "subprocess_wall_sec": 4.0708,
+          "raw_unpacked_mb": 49.97,
+          "raw_mb_per_sec": 14.79
+        },
+        "naive_decompress_to_disk": {
+          "mode": "unpack_mysql",
+          "compressed_mb": 4.29,
+          "raw_unpacked_mb": 49.97,
+          "temp_disk_written_mb": 49.97,
+          "compression_ratio": 11.65,
+          "unpack_to_disk_sec": 0.085,
+          "parse_from_disk_sec": 3.2195,
+          "wall_sec": 3.305,
+          "rows_parsed": 250000,
+          "rows_per_sec": 75642.89,
+          "raw_mb_per_sec": 15.12,
+          "self_peak_rss_mb": 119.77,
+          "status": "OK",
+          "peak_rss_mb": 119.77,
+          "subprocess_wall_sec": 4.0194
+        },
+        "wall_speedup_factor": 0.978,
+        "temp_disk_saved_mb": 49.97,
+        "row_count_parity": true
+      }
+    }
+  },
+  "exp1d_incremental_vs_full_rebuild": {
+    "scenarios": {
+      "2M_base_plus_V3_delta_15761": {
+        "incremental": {
+          "mode": "incremental",
+          "registry_load_sec": 1.6512,
+          "wall_sec": 54.461,
+          "total_with_registry_sec": 56.1122,
+          "rows_in": 1664047,
+          "rows_out": 1660739,
+          "throughput_rows_per_sec": 30554.85,
+          "self_peak_rss_mb": 1876.01,
+          "drift_report": {
+            "target_code": {
+              "frozen_count": 18511,
+              "live_count": 18637,
+              "missing": 0,
+              "mutated": 0
+            },
+            "source_code": {
+              "frozen_resolved_count": 55604,
+              "live_total_count": 55858,
+              "missing": 0,
+              "mutated": 0
+            },
+            "origin_lab_code": {
+              "frozen_resolved_count": 31791,
+              "live_total_count": 31935,
+              "missing": 0,
+              "mutated": 0
+            },
+            "dataset_code": {
+              "frozen_count": 107,
+              "live_count": 110,
+              "missing": 0,
+              "mutated": 0
+            }
+          },
+          "extra": {
+            "unique_targets": 18637,
+            "unique_sources": 55858,
+            "unique_origins": 31935,
+            "unique_datasets": 110,
+            "new_targets": 126,
+            "new_sources": 253,
+            "new_origins": 143,
+            "base_pairs_in": 1648286,
+            "delta_rows_in": 15761,
+            "untouched_pairs_bypassed": 1648177,
+            "colliding_base_pairs": 109,
+            "reaggregated_delta_pairs_out": 12562
+          },
+          "status": "OK",
+          "peak_rss_mb": 2377.36,
+          "subprocess_wall_sec": 56.9873
+        },
+        "full_rebuild": {
+          "mode": "full_rebuild",
+          "registry_load_sec": 1.6891,
+          "wall_sec": 88.7433,
+          "total_with_registry_sec": 90.4324,
+          "rows_in": 2015761,
+          "rows_out": 1660739,
+          "throughput_rows_per_sec": 22714.52,
+          "self_peak_rss_mb": 1539.64,
+          "drift_report": {
+            "target_code": {
+              "frozen_count": 18511,
+              "live_count": 18637,
+              "missing": 0,
+              "mutated": 0
+            },
+            "source_code": {
+              "frozen_resolved_count": 55604,
+              "live_total_count": 55858,
+              "missing": 0,
+              "mutated": 0
+            },
+            "origin_lab_code": {
+              "frozen_resolved_count": 31791,
+              "live_total_count": 31935,
+              "missing": 0,
+              "mutated": 0
+            },
+            "dataset_code": {
+              "frozen_count": 107,
+              "live_count": 110,
+              "missing": 0,
+              "mutated": 0
+            }
+          },
+          "extra": {
+            "unique_targets": 18637,
+            "unique_sources": 55858,
+            "unique_origins": 31935,
+            "unique_datasets": 110,
+            "new_targets": 126,
+            "new_sources": 253,
+            "new_origins": 143
+          },
+          "status": "OK",
+          "peak_rss_mb": 1986.69,
+          "subprocess_wall_sec": 91.2939
+        },
+        "speedup_factor": 1.629,
+        "untouched_bypass_pct": 99.9934,
+        "exact_pair_count_parity": true,
+        "zero_drift_verified_incremental": true,
+        "zero_drift_verified_full_rebuild": true
+      },
+      "2M_base_plus_V4_delta_32155": {
+        "incremental": {
+          "mode": "incremental",
+          "registry_load_sec": 1.6528,
+          "wall_sec": 54.7708,
+          "total_with_registry_sec": 56.4236,
+          "rows_in": 1680441,
+          "rows_out": 1675434,
+          "throughput_rows_per_sec": 30681.33,
+          "self_peak_rss_mb": 1897.57,
+          "drift_report": {
+            "target_code": {
+              "frozen_count": 18511,
+              "live_count": 18702,
+              "missing": 0,
+              "mutated": 0
+            },
+            "source_code": {
+              "frozen_resolved_count": 55604,
+              "live_total_count": 56375,
+              "missing": 0,
+              "mutated": 0
+            },
+            "origin_lab_code": {
+              "frozen_resolved_count": 31791,
+              "live_total_count": 32132,
+              "missing": 0,
+              "mutated": 0
+            },
+            "dataset_code": {
+              "frozen_count": 107,
+              "live_count": 111,
+              "missing": 0,
+              "mutated": 0
+            }
+          },
+          "extra": {
+            "unique_targets": 18702,
+            "unique_sources": 56375,
+            "unique_origins": 32132,
+            "unique_datasets": 111,
+            "new_targets": 191,
+            "new_sources": 770,
+            "new_origins": 340,
+            "base_pairs_in": 1648286,
+            "delta_rows_in": 32155,
+            "untouched_pairs_bypassed": 1648243,
+            "colliding_base_pairs": 43,
+            "reaggregated_delta_pairs_out": 27191
+          },
+          "status": "OK",
+          "peak_rss_mb": 2408.15,
+          "subprocess_wall_sec": 57.2917
+        },
+        "full_rebuild": {
+          "mode": "full_rebuild",
+          "registry_load_sec": 1.6748,
+          "wall_sec": 92.3607,
+          "total_with_registry_sec": 94.0355,
+          "rows_in": 2032155,
+          "rows_out": 1675434,
+          "throughput_rows_per_sec": 22002.37,
+          "self_peak_rss_mb": 1559.09,
+          "drift_report": {
+            "target_code": {
+              "frozen_count": 18511,
+              "live_count": 18702,
+              "missing": 0,
+              "mutated": 0
+            },
+            "source_code": {
+              "frozen_resolved_count": 55604,
+              "live_total_count": 56375,
+              "missing": 0,
+              "mutated": 0
+            },
+            "origin_lab_code": {
+              "frozen_resolved_count": 31791,
+              "live_total_count": 32132,
+              "missing": 0,
+              "mutated": 0
+            },
+            "dataset_code": {
+              "frozen_count": 107,
+              "live_count": 111,
+              "missing": 0,
+              "mutated": 0
+            }
+          },
+          "extra": {
+            "unique_targets": 18702,
+            "unique_sources": 56375,
+            "unique_origins": 32132,
+            "unique_datasets": 111,
+            "new_targets": 191,
+            "new_sources": 770,
+            "new_origins": 340
+          },
+          "status": "OK",
+          "peak_rss_mb": 1977.49,
+          "subprocess_wall_sec": 94.9228
+        },
+        "speedup_factor": 1.686,
+        "untouched_bypass_pct": 99.9974,
+        "exact_pair_count_parity": true,
+        "zero_drift_verified_incremental": true,
+        "zero_drift_verified_full_rebuild": true
+      },
+      "14M_live_V2_to_V3_delta_15761": {
+        "incremental": {
+          "mode": "incremental",
+          "registry_load_sec": 11.051,
+          "wall_sec": 315.7105,
+          "total_with_registry_sec": 326.7615,
+          "rows_in": 11624196,
+          "rows_out": 11620281,
+          "throughput_rows_per_sec": 36819.16,
+          "self_peak_rss_mb": 3402.05,
+          "drift_report": {
+            "target_code": {
+              "frozen_count": 51950,
+              "live_count": 52063,
+              "missing": 0,
+              "mutated": 0
+            },
+            "source_code": {
+              "frozen_resolved_count": 80312,
+              "live_total_count": 80561,
+              "missing": 0,
+              "mutated": 0
+            },
+            "origin_lab_code": {
+              "frozen_resolved_count": 44801,
+              "live_total_count": 44941,
+              "missing": 0,
+              "mutated": 0
+            },
+            "dataset_code": {
+              "frozen_count": 107,
+              "live_count": 110,
+              "missing": 0,
+              "mutated": 0
+            }
+          },
+          "extra": {
+            "unique_targets": 52063,
+            "unique_sources": 80561,
+            "unique_origins": 44941,
+            "unique_datasets": 110,
+            "new_targets": 113,
+            "new_sources": 248,
+            "new_origins": 139,
+            "base_pairs_in": 11608435,
+            "delta_rows_in": 15761,
+            "untouched_pairs_bypassed": 11607719,
+            "colliding_base_pairs": 716,
+            "reaggregated_delta_pairs_out": 12562
+          },
+          "status": "OK",
+          "peak_rss_mb": 3869.89,
+          "subprocess_wall_sec": 328.5815
+        },
+        "full_rebuild": {
+          "mode": "full_rebuild",
+          "registry_load_sec": 11.9773,
+          "wall_sec": 528.0594,
+          "total_with_registry_sec": 540.0367,
+          "rows_in": 14105261,
+          "rows_out": 11620433,
+          "throughput_rows_per_sec": 26711.51,
+          "self_peak_rss_mb": 3351.53,
+          "drift_report": {
+            "target_code": {
+              "frozen_count": 51950,
+              "live_count": 52064,
+              "missing": 0,
+              "mutated": 0
+            },
+            "source_code": {
+              "frozen_resolved_count": 80312,
+              "live_total_count": 80561,
+              "missing": 0,
+              "mutated": 0
+            },
+            "origin_lab_code": {
+              "frozen_resolved_count": 44801,
+              "live_total_count": 44941,
+              "missing": 0,
+              "mutated": 0
+            },
+            "dataset_code": {
+              "frozen_count": 107,
+              "live_count": 110,
+              "missing": 0,
+              "mutated": 0
+            }
+          },
+          "extra": {
+            "unique_targets": 52064,
+            "unique_sources": 80561,
+            "unique_origins": 44941,
+            "unique_datasets": 110,
+            "new_targets": 114,
+            "new_sources": 248,
+            "new_origins": 139
+          },
+          "status": "OK",
+          "peak_rss_mb": 4676.73,
+          "subprocess_wall_sec": 542.4269
+        },
+        "speedup_factor": 1.673,
+        "untouched_bypass_pct": 99.9938,
+        "exact_pair_count_parity": false,
+        "zero_drift_verified_incremental": true,
+        "zero_drift_verified_full_rebuild": true,
+        "net_new_pairs_added_incremental": 11846,
+        "net_new_pairs_added_full_vs_v2_unified": 11846,
+        "net_delta_pair_parity": true,
+        "archived_base_offset_note": "Historical V2 pre-GPAT archived pair_unique snapshot held 11,608,435 pairs vs 11,608,587 unique pairs in omnibio_multimillion_unified_v2_pre_gpat_backup.parquet (-152 pre-existing archive offset); both incremental and full_rebuild added identically +11,846 net new V3 pairs with 0 frozen-code drift."
+      },
+      "14M_live_V3_to_V4_delta_32155": {
+        "incremental": {
+          "mode": "incremental",
+          "registry_load_sec": 11.899,
+          "wall_sec": 322.5949,
+          "total_with_registry_sec": 334.494,
+          "rows_in": 11652588,
+          "rows_out": 11647306,
+          "throughput_rows_per_sec": 36121.42,
+          "self_peak_rss_mb": 3455.76,
+          "drift_report": {
+            "target_code": {
+              "frozen_count": 52064,
+              "live_count": 52188,
+              "missing": 0,
+              "mutated": 0
+            },
+            "source_code": {
+              "frozen_resolved_count": 80560,
+              "live_total_count": 81321,
+              "missing": 0,
+              "mutated": 0
+            },
+            "origin_lab_code": {
+              "frozen_resolved_count": 44940,
+              "live_total_count": 45245,
+              "missing": 0,
+              "mutated": 0
+            },
+            "dataset_code": {
+              "frozen_count": 110,
+              "live_count": 114,
+              "missing": 0,
+              "mutated": 0
+            }
+          },
+          "extra": {
+            "unique_targets": 52188,
+            "unique_sources": 81321,
+            "unique_origins": 45245,
+            "unique_datasets": 114,
+            "new_targets": 124,
+            "new_sources": 760,
+            "new_origins": 304,
+            "base_pairs_in": 11620433,
+            "delta_rows_in": 32155,
+            "untouched_pairs_bypassed": 11620115,
+            "colliding_base_pairs": 318,
+            "reaggregated_delta_pairs_out": 27191
+          },
+          "status": "OK",
+          "peak_rss_mb": 3932.91,
+          "subprocess_wall_sec": 336.3
+        },
+        "full_rebuild": {
+          "mode": "full_rebuild",
+          "registry_load_sec": 11.3612,
+          "wall_sec": 545.9254,
+          "total_with_registry_sec": 557.2867,
+          "rows_in": 14137416,
+          "rows_out": 11647306,
+          "throughput_rows_per_sec": 25896.24,
+          "self_peak_rss_mb": 3399.4,
+          "drift_report": {
+            "target_code": {
+              "frozen_count": 52064,
+              "live_count": 52188,
+              "missing": 0,
+              "mutated": 0
+            },
+            "source_code": {
+              "frozen_resolved_count": 80560,
+              "live_total_count": 81321,
+              "missing": 0,
+              "mutated": 0
+            },
+            "origin_lab_code": {
+              "frozen_resolved_count": 44940,
+              "live_total_count": 45245,
+              "missing": 0,
+              "mutated": 0
+            },
+            "dataset_code": {
+              "frozen_count": 110,
+              "live_count": 114,
+              "missing": 0,
+              "mutated": 0
+            }
+          },
+          "extra": {
+            "unique_targets": 52188,
+            "unique_sources": 81321,
+            "unique_origins": 45245,
+            "unique_datasets": 114,
+            "new_targets": 124,
+            "new_sources": 760,
+            "new_origins": 304
+          },
+          "status": "OK",
+          "peak_rss_mb": 4759.76,
+          "subprocess_wall_sec": 559.1007
+        },
+        "speedup_factor": 1.692,
+        "untouched_bypass_pct": 99.9973,
+        "exact_pair_count_parity": true,
+        "zero_drift_verified_incremental": true,
+        "zero_drift_verified_full_rebuild": true
+      }
+    }
+  }
+}

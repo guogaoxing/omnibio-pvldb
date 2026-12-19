@@ -1,0 +1,1560 @@
+{
+  "metadata": {
+    "experiment": "exp5_lakehouse_query_workloads",
+    "generated_at_utc": "2026-11-26T06:09:40Z",
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "cpu_count_logical": 16,
+      "ram_total_gb": 31.43
+    },
+    "engine_versions": {
+      "python": "3.13.5",
+      "duckdb": "2.0.1",
+      "polars": "2.2.0",
+      "pyarrow": "19.0.0"
+    },
+    "datasets": {
+      "unified_rows": 14137416,
+      "unified_size_mb": 539.56,
+      "pair_unique_full_rows": 11647306,
+      "pair_unique_full_size_mb": 1147.68,
+      "pair_unique_blinded_rows": 11647306,
+      "pair_unique_blinded_size_mb": 968.58,
+      "provenance_master_rows": 174742,
+      "provenance_master_size_mb": 11.73
+    },
+    "protocol": {
+      "cold_isolated_subprocess_runs": 3,
+      "warm_consecutive_runs_after_1_warmup": 3,
+      "rss_polling_interval_ms": 25
+    }
+  },
+  "all_queries_parity_verified": true,
+  "total_benchmark_elapsed_sec": 87.38,
+  "queries": {
+    "Q1": {
+      "description": "Cross-modality quantitative cohort filter (affinity_value_nM <= 100 & primary provenance) grouped by (modality, affinity_metric_type) on 14.14M unified rows",
+      "engines": {
+        "duckdb": {
+          "cold": {
+            "runs_sec": [
+              0.1395,
+              0.1403,
+              0.1652
+            ],
+            "median_sec": 0.1403,
+            "iqr_sec": 0.0128,
+            "min_sec": 0.1395,
+            "max_sec": 0.1652
+          },
+          "cold_peak_rss_mb_max": 176.95,
+          "cold_peak_rss_mb_median": 116.61,
+          "warm": {
+            "runs_sec": [
+              0.0694,
+              0.0677,
+              0.0803
+            ],
+            "median_sec": 0.0694,
+            "iqr_sec": 0.0063,
+            "min_sec": 0.0677,
+            "max_sec": 0.0803
+          },
+          "warm_peak_rss_mb": 157.18,
+          "returned_groups": 23
+        },
+        "polars": {
+          "cold": {
+            "runs_sec": [
+              0.3251,
+              0.2352,
+              0.2387
+            ],
+            "median_sec": 0.2387,
+            "iqr_sec": 0.045,
+            "min_sec": 0.2352,
+            "max_sec": 0.3251
+          },
+          "cold_peak_rss_mb_max": 245.66,
+          "cold_peak_rss_mb_median": 236.22,
+          "warm": {
+            "runs_sec": [
+              0.0281,
+              0.0262,
+              0.0278
+            ],
+            "median_sec": 0.0278,
+            "iqr_sec": 0.0009,
+            "min_sec": 0.0262,
+            "max_sec": 0.0281
+          },
+          "warm_peak_rss_mb": 393.1,
+          "returned_groups": 23
+        },
+        "pyarrow": {
+          "cold": {
+            "runs_sec": [
+              0.6729,
+              0.5787,
+              0.5358
+            ],
+            "median_sec": 0.5787,
+            "iqr_sec": 0.0685,
+            "min_sec": 0.5358,
+            "max_sec": 0.6729
+          },
+          "cold_peak_rss_mb_max": 418.08,
+          "cold_peak_rss_mb_median": 396.54,
+          "warm": {
+            "runs_sec": [
+              0.2256,
+              0.2388,
+              0.239
+            ],
+            "median_sec": 0.2388,
+            "iqr_sec": 0.0067,
+            "min_sec": 0.2256,
+            "max_sec": 0.239
+          },
+          "warm_peak_rss_mb": 423.86,
+          "returned_groups": 23
+        }
+      },
+      "cross_engine_parity": {
+        "parity_verified": true,
+        "mismatches": []
+      },
+      "verified_query_result": {
+        "returned_groups": 23,
+        "total_filtered_rows": 2683179,
+        "groups": [
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "IC50",
+            "row_count": 1322340,
+            "mean_pAffinity": 7.926803,
+            "min_nM": 1e-06,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Antibody",
+            "affinity_metric_type": "Kd",
+            "row_count": 590739,
+            "mean_pAffinity": 8.732043,
+            "min_nM": 3.399e-05,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "Ki",
+            "row_count": 454111,
+            "mean_pAffinity": 8.181984,
+            "min_nM": 3.55e-06,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "EC50",
+            "row_count": 146065,
+            "mean_pAffinity": 8.084688,
+            "min_nM": 1.54e-06,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "Kd",
+            "row_count": 65366,
+            "mean_pAffinity": 8.302421,
+            "min_nM": 1.1e-07,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "IC50/EC50",
+            "row_count": 30386,
+            "mean_pAffinity": 8.149846,
+            "min_nM": 1e-06,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "Kd/Ki",
+            "row_count": 27541,
+            "mean_pAffinity": 8.182376,
+            "min_nM": 1e-06,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Peptide",
+            "affinity_metric_type": "Kd",
+            "row_count": 13492,
+            "mean_pAffinity": 7.731653,
+            "min_nM": 0.00029,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Protein_Binder",
+            "affinity_metric_type": "Kd",
+            "row_count": 9845,
+            "mean_pAffinity": 9.021194,
+            "min_nM": 2e-07,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Peptide",
+            "affinity_metric_type": "IC50",
+            "row_count": 8178,
+            "mean_pAffinity": 8.072978,
+            "min_nM": 0.005,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Peptide",
+            "affinity_metric_type": "EC50",
+            "row_count": 4758,
+            "mean_pAffinity": 9.004214,
+            "min_nM": 3.2e-06,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Peptide",
+            "affinity_metric_type": "Ki",
+            "row_count": 4534,
+            "mean_pAffinity": 8.436871,
+            "min_nM": 1.7e-05,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Antibody",
+            "affinity_metric_type": "EC50",
+            "row_count": 2115,
+            "mean_pAffinity": 9.003582,
+            "min_nM": 0.0008,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Nucleic Acid Aptamer",
+            "affinity_metric_type": "Kd",
+            "row_count": 1964,
+            "mean_pAffinity": 8.217564,
+            "min_nM": 1.32e-06,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Antibody",
+            "affinity_metric_type": "IC50",
+            "row_count": 1663,
+            "mean_pAffinity": 8.9152,
+            "min_nM": 0.002,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "Kd_or_Ki_or_IC50",
+            "row_count": 47,
+            "mean_pAffinity": 8.866522,
+            "min_nM": 0.00069,
+            "max_nM": 65.0
+          },
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "pChEMBL",
+            "row_count": 16,
+            "mean_pAffinity": 7.641875,
+            "min_nM": 3.98107171,
+            "max_nM": 79.432823
+          },
+          {
+            "modality": "Small Molecule",
+            "affinity_metric_type": "deltaG",
+            "row_count": 8,
+            "mean_pAffinity": 8.100864,
+            "min_nM": 0.00095195,
+            "max_nM": 72.522173
+          },
+          {
+            "modality": "Antibody",
+            "affinity_metric_type": "Ki",
+            "row_count": 3,
+            "mean_pAffinity": 7.836667,
+            "min_nM": 0.69183097,
+            "max_nM": 100.0
+          },
+          {
+            "modality": "Nucleic Acid Aptamer",
+            "affinity_metric_type": "IC50",
+            "row_count": 3,
+            "mean_pAffinity": 7.522879,
+            "min_nM": 30.0,
+            "max_nM": 30.0
+          },
+          {
+            "modality": "Peptide",
+            "affinity_metric_type": "Kd_or_Ki_or_IC50",
+            "row_count": 3,
+            "mean_pAffinity": 7.738961,
+            "min_nM": 17.0,
+            "max_nM": 21.0
+          },
+          {
+            "modality": "Nucleic Acid Aptamer",
+            "affinity_metric_type": "deltaG",
+            "row_count": 1,
+            "mean_pAffinity": 8.209726,
+            "min_nM": 6.16984771,
+            "max_nM": 6.169848
+          },
+          {
+            "modality": "Protein_Binder",
+            "affinity_metric_type": "Ki",
+            "row_count": 1,
+            "mean_pAffinity": 7.823974,
+            "min_nM": 14.99774262,
+            "max_nM": 14.997743
+          }
+        ]
+      }
+    },
+    "Q2": {
+      "description": "Provenance-constrained zero-leakage target-disjoint 80/10/10 train/val/test split & cross-split overlap audit on 11.65M blinded pairs",
+      "engines": {
+        "duckdb": {
+          "cold": {
+            "runs_sec": [
+              0.7716,
+              0.7552,
+              0.7261
+            ],
+            "median_sec": 0.7552,
+            "iqr_sec": 0.0228,
+            "min_sec": 0.7261,
+            "max_sec": 0.7716
+          },
+          "cold_peak_rss_mb_max": 301.61,
+          "cold_peak_rss_mb_median": 299.29,
+          "warm": {
+            "runs_sec": [
+              0.6508,
+              0.6046,
+              0.5905
+            ],
+            "median_sec": 0.6046,
+            "iqr_sec": 0.0302,
+            "min_sec": 0.5905,
+            "max_sec": 0.6508
+          },
+          "warm_peak_rss_mb": 414.44,
+          "returned_groups": 18
+        },
+        "polars": {
+          "cold": {
+            "runs_sec": [
+              2.4136,
+              2.5923,
+              2.5608
+            ],
+            "median_sec": 2.5608,
+            "iqr_sec": 0.0893,
+            "min_sec": 2.4136,
+            "max_sec": 2.5923
+          },
+          "cold_peak_rss_mb_max": 3632.68,
+          "cold_peak_rss_mb_median": 3629.33,
+          "warm": {
+            "runs_sec": [
+              2.4214,
+              2.5048,
+              2.3049
+            ],
+            "median_sec": 2.4214,
+            "iqr_sec": 0.1,
+            "min_sec": 2.3049,
+            "max_sec": 2.5048
+          },
+          "warm_peak_rss_mb": 4802.93,
+          "returned_groups": 18
+        },
+        "pyarrow": {
+          "cold": {
+            "runs_sec": [
+              2.9106,
+              2.7302,
+              2.5671
+            ],
+            "median_sec": 2.7302,
+            "iqr_sec": 0.1718,
+            "min_sec": 2.5671,
+            "max_sec": 2.9106
+          },
+          "cold_peak_rss_mb_max": 1983.14,
+          "cold_peak_rss_mb_median": 1979.02,
+          "warm": {
+            "runs_sec": [
+              2.2993,
+              2.2322,
+              2.2455
+            ],
+            "median_sec": 2.2455,
+            "iqr_sec": 0.0335,
+            "min_sec": 2.2322,
+            "max_sec": 2.2993
+          },
+          "warm_peak_rss_mb": 1984.28,
+          "returned_groups": 18
+        }
+      },
+      "cross_engine_parity": {
+        "parity_verified": true,
+        "mismatches": []
+      },
+      "verified_query_result": {
+        "returned_groups": 18,
+        "total_rows_audited": 11647306,
+        "raw_split_target_overlap_count": 15472,
+        "zero_leak_split_target_overlap_count": 0,
+        "zero_leak_split_resolved_source_cross_split_count": 24174,
+        "raw_split_summary": [
+          {
+            "split": "test",
+            "rows": 1156069,
+            "n_targets": 16929,
+            "n_sources": 51655
+          },
+          {
+            "split": "train",
+            "rows": 9282267,
+            "n_targets": 43579,
+            "n_sources": 76562
+          },
+          {
+            "split": "val",
+            "rows": 1208970,
+            "n_targets": 15594,
+            "n_sources": 50573
+          }
+        ],
+        "zero_leak_split_summary": [
+          {
+            "split": "test",
+            "rows": 1013252,
+            "n_targets": 5219,
+            "n_sources": 18787
+          },
+          {
+            "split": "train",
+            "rows": 9426143,
+            "n_targets": 41748,
+            "n_sources": 73260
+          },
+          {
+            "split": "val",
+            "rows": 1207911,
+            "n_targets": 5221,
+            "n_sources": 19947
+          }
+        ],
+        "zero_leak_by_modality": [
+          {
+            "split": "test",
+            "modality": "Peptide",
+            "rows": 366892,
+            "n_targets": 500,
+            "n_sources": 614
+          },
+          {
+            "split": "test",
+            "modality": "Small Molecule",
+            "rows": 325336,
+            "n_targets": 3704,
+            "n_sources": 17371
+          },
+          {
+            "split": "test",
+            "modality": "Antibody",
+            "rows": 196304,
+            "n_targets": 255,
+            "n_sources": 279
+          },
+          {
+            "split": "test",
+            "modality": "Protein_Folding_Stability",
+            "rows": 82708,
+            "n_targets": 55,
+            "n_sources": 2
+          },
+          {
+            "split": "test",
+            "modality": "Nucleic Acid Aptamer",
+            "rows": 40605,
+            "n_targets": 186,
+            "n_sources": 202
+          },
+          {
+            "split": "test",
+            "modality": "Protein_Binder",
+            "rows": 1407,
+            "n_targets": 781,
+            "n_sources": 551
+          },
+          {
+            "split": "train",
+            "modality": "Small Molecule",
+            "rows": 5620803,
+            "n_targets": 29434,
+            "n_sources": 65015
+          },
+          {
+            "split": "train",
+            "modality": "Antibody",
+            "rows": 1208922,
+            "n_targets": 2075,
+            "n_sources": 1910
+          },
+          {
+            "split": "train",
+            "modality": "Peptide",
+            "rows": 1185940,
+            "n_targets": 3923,
+            "n_sources": 3979
+          },
+          {
+            "split": "train",
+            "modality": "Nucleic Acid Aptamer",
+            "rows": 900108,
+            "n_targets": 1587,
+            "n_sources": 1342
+          },
+          {
+            "split": "train",
+            "modality": "Protein_Folding_Stability",
+            "rows": 498262,
+            "n_targets": 384,
+            "n_sources": 9
+          },
+          {
+            "split": "train",
+            "modality": "Protein_Binder",
+            "rows": 12108,
+            "n_targets": 6455,
+            "n_sources": 3163
+          },
+          {
+            "split": "val",
+            "modality": "Peptide",
+            "rows": 577074,
+            "n_targets": 502,
+            "n_sources": 690
+          },
+          {
+            "split": "val",
+            "modality": "Small Molecule",
+            "rows": 350660,
+            "n_targets": 3684,
+            "n_sources": 18371
+          },
+          {
+            "split": "val",
+            "modality": "Antibody",
+            "rows": 130463,
+            "n_targets": 250,
+            "n_sources": 354
+          },
+          {
+            "split": "val",
+            "modality": "Nucleic Acid Aptamer",
+            "rows": 81122,
+            "n_targets": 188,
+            "n_sources": 200
+          },
+          {
+            "split": "val",
+            "modality": "Protein_Folding_Stability",
+            "rows": 67108,
+            "n_targets": 50,
+            "n_sources": 2
+          },
+          {
+            "split": "val",
+            "modality": "Protein_Binder",
+            "rows": 1484,
+            "n_targets": 802,
+            "n_sources": 615
+          }
+        ]
+      }
+    },
+    "Q3": {
+      "description": "Multi-jurisdiction patent (US/EP/CN/WO) temporal & assignee aggregation INNER JOIN (14.14M unified x 174.7K reference_provenance_master)",
+      "engines": {
+        "duckdb": {
+          "cold": {
+            "runs_sec": [
+              0.277,
+              0.2907,
+              0.2771
+            ],
+            "median_sec": 0.2771,
+            "iqr_sec": 0.0068,
+            "min_sec": 0.277,
+            "max_sec": 0.2907
+          },
+          "cold_peak_rss_mb_max": 130.24,
+          "cold_peak_rss_mb_median": 129.27,
+          "warm": {
+            "runs_sec": [
+              0.2019,
+              0.1879,
+              0.1698
+            ],
+            "median_sec": 0.1879,
+            "iqr_sec": 0.0161,
+            "min_sec": 0.1698,
+            "max_sec": 0.2019
+          },
+          "warm_peak_rss_mb": 172.73,
+          "returned_groups": 80
+        },
+        "polars": {
+          "cold": {
+            "runs_sec": [
+              0.3939,
+              0.3831,
+              0.4178
+            ],
+            "median_sec": 0.3939,
+            "iqr_sec": 0.0174,
+            "min_sec": 0.3831,
+            "max_sec": 0.4178
+          },
+          "cold_peak_rss_mb_max": 929.38,
+          "cold_peak_rss_mb_median": 821.44,
+          "warm": {
+            "runs_sec": [
+              0.1938,
+              0.2011,
+              0.1747
+            ],
+            "median_sec": 0.1938,
+            "iqr_sec": 0.0132,
+            "min_sec": 0.1747,
+            "max_sec": 0.2011
+          },
+          "warm_peak_rss_mb": 1454.57,
+          "returned_groups": 80
+        },
+        "pyarrow": {
+          "cold": {
+            "runs_sec": [
+              0.5605,
+              0.6069,
+              0.5744
+            ],
+            "median_sec": 0.5744,
+            "iqr_sec": 0.0232,
+            "min_sec": 0.5605,
+            "max_sec": 0.6069
+          },
+          "cold_peak_rss_mb_max": 598.39,
+          "cold_peak_rss_mb_median": 596.47,
+          "warm": {
+            "runs_sec": [
+              0.2534,
+              0.2514,
+              0.2704
+            ],
+            "median_sec": 0.2534,
+            "iqr_sec": 0.0095,
+            "min_sec": 0.2514,
+            "max_sec": 0.2704
+          },
+          "warm_peak_rss_mb": 602.23,
+          "returned_groups": 80
+        }
+      },
+      "cross_engine_parity": {
+        "parity_verified": true,
+        "mismatches": []
+      },
+      "verified_query_result": {
+        "returned_groups": 80,
+        "total_joined_patent_rows": 2089551,
+        "total_unique_patents": 16357,
+        "by_jurisdiction": [
+          {
+            "jurisdiction": "US",
+            "record_count": 2046430,
+            "unique_patents": 15746,
+            "unique_assignees": 3701
+          },
+          {
+            "jurisdiction": "WO",
+            "record_count": 30758,
+            "unique_patents": 281,
+            "unique_assignees": 196
+          },
+          {
+            "jurisdiction": "EP",
+            "record_count": 10529,
+            "unique_patents": 129,
+            "unique_assignees": 95
+          },
+          {
+            "jurisdiction": "CN",
+            "record_count": 1832,
+            "unique_patents": 199,
+            "unique_assignees": 84
+          },
+          {
+            "jurisdiction": "OTHER",
+            "record_count": 2,
+            "unique_patents": 2,
+            "unique_assignees": 2
+          }
+        ],
+        "top_10_assignees": [
+          {
+            "assignee": "Merck Sharp & Dohme (Patent Assignee)",
+            "record_count": 89197,
+            "unique_patents": 599
+          },
+          {
+            "assignee": "Bristol Myers Squibb (Patent Assignee)",
+            "record_count": 45411,
+            "unique_patents": 154
+          },
+          {
+            "assignee": "Janssen Pharmaceutica (Patent Assignee)",
+            "record_count": 42886,
+            "unique_patents": 195
+          },
+          {
+            "assignee": "Pfizer (Patent Assignee)",
+            "record_count": 41609,
+            "unique_patents": 219
+          },
+          {
+            "assignee": "Novartis (Patent Assignee)",
+            "record_count": 36639,
+            "unique_patents": 207
+          },
+          {
+            "assignee": "Bristol-Myers Squibb (Patent Assignee)",
+            "record_count": 35525,
+            "unique_patents": 188
+          },
+          {
+            "assignee": "Incyte (Patent Assignee)",
+            "record_count": 33969,
+            "unique_patents": 266
+          },
+          {
+            "assignee": "Amgen (Patent Assignee)",
+            "record_count": 33390,
+            "unique_patents": 92
+          },
+          {
+            "assignee": "Genentech (Patent Assignee)",
+            "record_count": 29748,
+            "unique_patents": 143
+          },
+          {
+            "assignee": "Gilead Sciences (Patent Assignee)",
+            "record_count": 28630,
+            "unique_patents": 109
+          }
+        ]
+      }
+    },
+    "Q4": {
+      "description": "Multi-measurement pair conflict inspection (n_merged_measurements >= 3, method heterogeneity breakdown) on 11.65M pair_unique_full",
+      "engines": {
+        "duckdb": {
+          "cold": {
+            "runs_sec": [
+              0.1731,
+              0.1317,
+              0.1537
+            ],
+            "median_sec": 0.1537,
+            "iqr_sec": 0.0207,
+            "min_sec": 0.1317,
+            "max_sec": 0.1731
+          },
+          "cold_peak_rss_mb_max": 106.42,
+          "cold_peak_rss_mb_median": 94.37,
+          "warm": {
+            "runs_sec": [
+              0.0473,
+              0.0482,
+              0.0508
+            ],
+            "median_sec": 0.0482,
+            "iqr_sec": 0.0018,
+            "min_sec": 0.0473,
+            "max_sec": 0.0508
+          },
+          "warm_peak_rss_mb": 122.72,
+          "returned_groups": 11
+        },
+        "polars": {
+          "cold": {
+            "runs_sec": [
+              0.2671,
+              0.2339,
+              0.2381
+            ],
+            "median_sec": 0.2381,
+            "iqr_sec": 0.0166,
+            "min_sec": 0.2339,
+            "max_sec": 0.2671
+          },
+          "cold_peak_rss_mb_max": 136.84,
+          "cold_peak_rss_mb_median": 136.59,
+          "warm": {
+            "runs_sec": [
+              0.0132,
+              0.0104,
+              0.0119
+            ],
+            "median_sec": 0.0119,
+            "iqr_sec": 0.0014,
+            "min_sec": 0.0104,
+            "max_sec": 0.0132
+          },
+          "warm_peak_rss_mb": 222.81,
+          "returned_groups": 11
+        },
+        "pyarrow": {
+          "cold": {
+            "runs_sec": [
+              0.4596,
+              0.549,
+              0.4971
+            ],
+            "median_sec": 0.4971,
+            "iqr_sec": 0.0447,
+            "min_sec": 0.4596,
+            "max_sec": 0.549
+          },
+          "cold_peak_rss_mb_max": 213.54,
+          "cold_peak_rss_mb_median": 133.88,
+          "warm": {
+            "runs_sec": [
+              0.1088,
+              0.1306,
+              0.1059
+            ],
+            "median_sec": 0.1088,
+            "iqr_sec": 0.0123,
+            "min_sec": 0.1059,
+            "max_sec": 0.1306
+          },
+          "warm_peak_rss_mb": 207.71,
+          "returned_groups": 11
+        }
+      },
+      "cross_engine_parity": {
+        "parity_verified": true,
+        "mismatches": []
+      },
+      "verified_query_result": {
+        "returned_groups": 11,
+        "total_ge3_pairs": 412594,
+        "multi_method_pairs": 120253,
+        "groups": [
+          {
+            "modality": "Antibody",
+            "is_multi_method": false,
+            "pair_count": 158450,
+            "sum_merged_measurements": 991106,
+            "mean_merged_measurements": 6.255,
+            "max_merged_measurements": 160,
+            "mean_pAffinity": 8.47026
+          },
+          {
+            "modality": "Small Molecule",
+            "is_multi_method": false,
+            "pair_count": 129802,
+            "sum_merged_measurements": 478642,
+            "mean_merged_measurements": 3.6875,
+            "max_merged_measurements": 135,
+            "mean_pAffinity": 7.025465
+          },
+          {
+            "modality": "Small Molecule",
+            "is_multi_method": true,
+            "pair_count": 116454,
+            "sum_merged_measurements": 535422,
+            "mean_merged_measurements": 4.5977,
+            "max_merged_measurements": 544,
+            "mean_pAffinity": 6.872547
+          },
+          {
+            "modality": "Protein_Folding_Stability",
+            "is_multi_method": false,
+            "pair_count": 3344,
+            "sum_merged_measurements": 12531,
+            "mean_merged_measurements": 3.7473,
+            "max_merged_measurements": 25,
+            "mean_pAffinity": null
+          },
+          {
+            "modality": "Peptide",
+            "is_multi_method": true,
+            "pair_count": 2039,
+            "sum_merged_measurements": 9068,
+            "mean_merged_measurements": 4.4473,
+            "max_merged_measurements": 71,
+            "mean_pAffinity": 7.101061
+          },
+          {
+            "modality": "Antibody",
+            "is_multi_method": true,
+            "pair_count": 1487,
+            "sum_merged_measurements": 8888,
+            "mean_merged_measurements": 5.9771,
+            "max_merged_measurements": 37,
+            "mean_pAffinity": 8.364036
+          },
+          {
+            "modality": "Peptide",
+            "is_multi_method": false,
+            "pair_count": 603,
+            "sum_merged_measurements": 2389,
+            "mean_merged_measurements": 3.9619,
+            "max_merged_measurements": 24,
+            "mean_pAffinity": 7.379832
+          },
+          {
+            "modality": "Protein_Binder",
+            "is_multi_method": true,
+            "pair_count": 266,
+            "sum_merged_measurements": 990,
+            "mean_merged_measurements": 3.7218,
+            "max_merged_measurements": 32,
+            "mean_pAffinity": 7.61698
+          },
+          {
+            "modality": "Protein_Binder",
+            "is_multi_method": false,
+            "pair_count": 117,
+            "sum_merged_measurements": 584,
+            "mean_merged_measurements": 4.9915,
+            "max_merged_measurements": 29,
+            "mean_pAffinity": 6.547698
+          },
+          {
+            "modality": "Nucleic Acid Aptamer",
+            "is_multi_method": false,
+            "pair_count": 25,
+            "sum_merged_measurements": 88,
+            "mean_merged_measurements": 3.52,
+            "max_merged_measurements": 5,
+            "mean_pAffinity": 5.882874
+          },
+          {
+            "modality": "Nucleic Acid Aptamer",
+            "is_multi_method": true,
+            "pair_count": 7,
+            "sum_merged_measurements": 21,
+            "mean_merged_measurements": 3.0,
+            "max_merged_measurements": 3,
+            "mean_pAffinity": 6.979731
+          }
+        ]
+      }
+    },
+    "Q5": {
+      "description": "Full-corpus thermodynamic physical consistency audit scan (|pAffinity - (9 - log10(nM))| > 0.05) across all 5.87M quantitative rows",
+      "engines": {
+        "duckdb": {
+          "cold": {
+            "runs_sec": [
+              0.1683,
+              0.1812,
+              0.1746
+            ],
+            "median_sec": 0.1746,
+            "iqr_sec": 0.0064,
+            "min_sec": 0.1683,
+            "max_sec": 0.1812
+          },
+          "cold_peak_rss_mb_max": 143.17,
+          "cold_peak_rss_mb_median": 92.85,
+          "warm": {
+            "runs_sec": [
+              0.0765,
+              0.0819,
+              0.0722
+            ],
+            "median_sec": 0.0765,
+            "iqr_sec": 0.0048,
+            "min_sec": 0.0722,
+            "max_sec": 0.0819
+          },
+          "warm_peak_rss_mb": 125.11,
+          "returned_groups": 5
+        },
+        "polars": {
+          "cold": {
+            "runs_sec": [
+              0.2467,
+              0.2367,
+              0.2267
+            ],
+            "median_sec": 0.2367,
+            "iqr_sec": 0.01,
+            "min_sec": 0.2267,
+            "max_sec": 0.2467
+          },
+          "cold_peak_rss_mb_max": 282.63,
+          "cold_peak_rss_mb_median": 264.58,
+          "warm": {
+            "runs_sec": [
+              0.0248,
+              0.0275,
+              0.0276
+            ],
+            "median_sec": 0.0275,
+            "iqr_sec": 0.0014,
+            "min_sec": 0.0248,
+            "max_sec": 0.0276
+          },
+          "warm_peak_rss_mb": 433.33,
+          "returned_groups": 5
+        },
+        "pyarrow": {
+          "cold": {
+            "runs_sec": [
+              0.641,
+              0.6155,
+              0.6158
+            ],
+            "median_sec": 0.6158,
+            "iqr_sec": 0.0127,
+            "min_sec": 0.6155,
+            "max_sec": 0.641
+          },
+          "cold_peak_rss_mb_max": 614.82,
+          "cold_peak_rss_mb_median": 579.04,
+          "warm": {
+            "runs_sec": [
+              0.2822,
+              0.2716,
+              0.2729
+            ],
+            "median_sec": 0.2729,
+            "iqr_sec": 0.0053,
+            "min_sec": 0.2716,
+            "max_sec": 0.2822
+          },
+          "warm_peak_rss_mb": 611.47,
+          "returned_groups": 5
+        }
+      },
+      "cross_engine_parity": {
+        "parity_verified": true,
+        "mismatches": []
+      },
+      "verified_query_result": {
+        "returned_groups": 5,
+        "total_quant_rows": 5871799,
+        "total_violations": 0,
+        "groups": [
+          {
+            "modality": "Small Molecule",
+            "quant_rows": 4903125,
+            "violations": 0,
+            "max_abs_err": 0.0,
+            "mean_abs_err": 0.0
+          },
+          {
+            "modality": "Antibody",
+            "quant_rows": 890561,
+            "violations": 0,
+            "max_abs_err": 0.0,
+            "mean_abs_err": 0.0
+          },
+          {
+            "modality": "Peptide",
+            "quant_rows": 57149,
+            "violations": 0,
+            "max_abs_err": 0.0,
+            "mean_abs_err": 0.0
+          },
+          {
+            "modality": "Protein_Binder",
+            "quant_rows": 17491,
+            "violations": 0,
+            "max_abs_err": 0.0,
+            "mean_abs_err": 0.0
+          },
+          {
+            "modality": "Nucleic Acid Aptamer",
+            "quant_rows": 3473,
+            "violations": 0,
+            "max_abs_err": 0.0,
+            "mean_abs_err": 0.0
+          }
+        ]
+      }
+    },
+    "Q6": {
+      "description": "Blinded target-cluster stratification (52,188 TGT_ group sizes, modality diversity, Top-50 cluster distribution) on 11.65M blinded pairs",
+      "engines": {
+        "duckdb": {
+          "cold": {
+            "runs_sec": [
+              0.293,
+              0.2931,
+              0.2682
+            ],
+            "median_sec": 0.293,
+            "iqr_sec": 0.0124,
+            "min_sec": 0.2682,
+            "max_sec": 0.2931
+          },
+          "cold_peak_rss_mb_max": 285.96,
+          "cold_peak_rss_mb_median": 269.05,
+          "warm": {
+            "runs_sec": [
+              0.1899,
+              0.207,
+              0.1933
+            ],
+            "median_sec": 0.1933,
+            "iqr_sec": 0.0086,
+            "min_sec": 0.1899,
+            "max_sec": 0.207
+          },
+          "warm_peak_rss_mb": 305.93,
+          "returned_groups": 52188
+        },
+        "polars": {
+          "cold": {
+            "runs_sec": [
+              0.3319,
+              0.2799,
+              0.3078
+            ],
+            "median_sec": 0.3078,
+            "iqr_sec": 0.026,
+            "min_sec": 0.2799,
+            "max_sec": 0.3319
+          },
+          "cold_peak_rss_mb_max": 669.3,
+          "cold_peak_rss_mb_median": 655.57,
+          "warm": {
+            "runs_sec": [
+              0.1009,
+              0.1096,
+              0.1074
+            ],
+            "median_sec": 0.1074,
+            "iqr_sec": 0.0044,
+            "min_sec": 0.1009,
+            "max_sec": 0.1096
+          },
+          "warm_peak_rss_mb": 1242.76,
+          "returned_groups": 52188
+        },
+        "pyarrow": {
+          "cold": {
+            "runs_sec": [
+              0.7401,
+              0.7213,
+              0.7209
+            ],
+            "median_sec": 0.7213,
+            "iqr_sec": 0.0096,
+            "min_sec": 0.7209,
+            "max_sec": 0.7401
+          },
+          "cold_peak_rss_mb_max": 895.98,
+          "cold_peak_rss_mb_median": 885.28,
+          "warm": {
+            "runs_sec": [
+              0.3939,
+              0.5534,
+              0.4087
+            ],
+            "median_sec": 0.4087,
+            "iqr_sec": 0.0797,
+            "min_sec": 0.3939,
+            "max_sec": 0.5534
+          },
+          "warm_peak_rss_mb": 893.73,
+          "returned_groups": 52188
+        }
+      },
+      "cross_engine_parity": {
+        "parity_verified": true,
+        "mismatches": []
+      },
+      "verified_query_result": {
+        "returned_groups": 52188,
+        "multi_modality_clusters": 2484,
+        "size_strata": {
+          "1": 26922,
+          "2_to_9": 15969,
+          "10_to_99": 5306,
+          "100_to_999": 2819,
+          "1000_to_9999": 1071,
+          "ge_10000": 101
+        },
+        "top_50_clusters": [
+          {
+            "target_code": "TGT_000001",
+            "pair_count": 1000445,
+            "n_modalities": 2,
+            "n_sources": 476,
+            "mean_pAffinity": 6.610739
+          },
+          {
+            "target_code": "TGT_000002",
+            "pair_count": 992262,
+            "n_modalities": 1,
+            "n_sources": 109,
+            "mean_pAffinity": 6.824089
+          },
+          {
+            "target_code": "TGT_000003",
+            "pair_count": 979643,
+            "n_modalities": 1,
+            "n_sources": 15,
+            "mean_pAffinity": 5.933634
+          },
+          {
+            "target_code": "TGT_000004",
+            "pair_count": 584393,
+            "n_modalities": 3,
+            "n_sources": 648,
+            "mean_pAffinity": 6.050863
+          },
+          {
+            "target_code": "TGT_000006",
+            "pair_count": 574084,
+            "n_modalities": 2,
+            "n_sources": 4,
+            "mean_pAffinity": 4.654947
+          },
+          {
+            "target_code": "TGT_000008",
+            "pair_count": 362274,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000009",
+            "pair_count": 359265,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000005",
+            "pair_count": 183080,
+            "n_modalities": 1,
+            "n_sources": 2,
+            "mean_pAffinity": 6.92499
+          },
+          {
+            "target_code": "TGT_000010",
+            "pair_count": 131793,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000011",
+            "pair_count": 96826,
+            "n_modalities": 2,
+            "n_sources": 3,
+            "mean_pAffinity": 6.333723
+          },
+          {
+            "target_code": "TGT_000012",
+            "pair_count": 85265,
+            "n_modalities": 2,
+            "n_sources": 6,
+            "mean_pAffinity": 7.831
+          },
+          {
+            "target_code": "TGT_000013",
+            "pair_count": 80853,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000014",
+            "pair_count": 80853,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000007",
+            "pair_count": 78872,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": 6.028307
+          },
+          {
+            "target_code": "TGT_000015",
+            "pair_count": 73686,
+            "n_modalities": 2,
+            "n_sources": 3,
+            "mean_pAffinity": 9.761922
+          },
+          {
+            "target_code": "TGT_000016",
+            "pair_count": 67453,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": 9.034973
+          },
+          {
+            "target_code": "TGT_000017",
+            "pair_count": 66740,
+            "n_modalities": 2,
+            "n_sources": 2,
+            "mean_pAffinity": 3.812726
+          },
+          {
+            "target_code": "TGT_000018",
+            "pair_count": 66273,
+            "n_modalities": 3,
+            "n_sources": 33,
+            "mean_pAffinity": 5.597131
+          },
+          {
+            "target_code": "TGT_000022",
+            "pair_count": 65536,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": 6.003074
+          },
+          {
+            "target_code": "TGT_000023",
+            "pair_count": 65536,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": 6.106049
+          },
+          {
+            "target_code": "TGT_000019",
+            "pair_count": 65535,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": 9.390157
+          },
+          {
+            "target_code": "TGT_000020",
+            "pair_count": 65535,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": 8.422892
+          },
+          {
+            "target_code": "TGT_000021",
+            "pair_count": 65535,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": 6.885484
+          },
+          {
+            "target_code": "TGT_000024",
+            "pair_count": 46594,
+            "n_modalities": 3,
+            "n_sources": 424,
+            "mean_pAffinity": 6.842538
+          },
+          {
+            "target_code": "TGT_000025",
+            "pair_count": 41783,
+            "n_modalities": 2,
+            "n_sources": 4,
+            "mean_pAffinity": 5.306723
+          },
+          {
+            "target_code": "TGT_000026",
+            "pair_count": 40649,
+            "n_modalities": 2,
+            "n_sources": 63,
+            "mean_pAffinity": 5.010296
+          },
+          {
+            "target_code": "TGT_000027",
+            "pair_count": 40526,
+            "n_modalities": 2,
+            "n_sources": 3,
+            "mean_pAffinity": 5.0
+          },
+          {
+            "target_code": "TGT_000028",
+            "pair_count": 40524,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000029",
+            "pair_count": 40524,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000030",
+            "pair_count": 40524,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000031",
+            "pair_count": 40524,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000032",
+            "pair_count": 40524,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000033",
+            "pair_count": 40524,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000034",
+            "pair_count": 40329,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000035",
+            "pair_count": 40329,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000036",
+            "pair_count": 40329,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000037",
+            "pair_count": 40329,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000038",
+            "pair_count": 40329,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000039",
+            "pair_count": 40329,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000040",
+            "pair_count": 40329,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000044",
+            "pair_count": 29244,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000046",
+            "pair_count": 28503,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000047",
+            "pair_count": 28383,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000048",
+            "pair_count": 27683,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000049",
+            "pair_count": 27562,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000050",
+            "pair_count": 26241,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000052",
+            "pair_count": 25518,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000053",
+            "pair_count": 25344,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000056",
+            "pair_count": 24040,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          },
+          {
+            "target_code": "TGT_000061",
+            "pair_count": 23018,
+            "n_modalities": 1,
+            "n_sources": 1,
+            "mean_pAffinity": null
+          }
+        ]
+      }
+    }
+  }
+}

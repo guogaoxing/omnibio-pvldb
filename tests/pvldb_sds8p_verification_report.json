@@ -1,0 +1,123 @@
+{
+  "report_schema_version": "3.0-pvldb-vol20-sds-8p-codex-hardened",
+  "verifier_agent": "independent-adversarial-qa",
+  "verified_at_utc": "2026-12-19T13:08:00Z",
+  "target_venue": "PVLDB Vol. 20 (VLDB 2027) [Scalable Data Science] Track",
+  "page_budget_rule": "strict_le_8_pages_main_body_excluding_references",
+  "verdict": "PASS",
+  "pytest_summary": {
+    "test_file": "OmniBio_PVLDB2027_Paper/tests/test_pvldb_artifact_integrity.py",
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_sec": 5.09
+  },
+  "gates": {
+    "gate_1_omnibio_sys_and_hybrid_duckdb": {
+      "status": "PASS",
+      "tests_passed": 9,
+      "tests_total": 9,
+      "core_loc_verified": {
+        "data_model.py": 989,
+        "operators.py": 5451,
+        "adversarial_gate.py": 674,
+        "core_3file_sum": 7114,
+        "selftest.py": 923
+      },
+      "duckdb_vs_pandas_parity_verified": true,
+      "nonalgebraic_merge_error_fail_closed_verified": true,
+      "codex_3row_counterexample_exact_10_0_verified": true
+    },
+    "gate_2_all_12_result_files_and_disk_parity": {
+      "status": "PASS",
+      "tests_passed": 6,
+      "tests_total": 6,
+      "nan_inf_placeholder_count": 0,
+      "live_parquet_counts": {
+        "omnibio_multimillion_unified": 14137416,
+        "omnibio_v2_pair_unique_full": 11647306,
+        "omnibio_v2_pair_unique_antigen_blinded": 11647306,
+        "target_code_mapping": 52188,
+        "source_code_mapping": 81321,
+        "origin_lab_code_mapping": 45245,
+        "reference_provenance_master": 174742
+      },
+      "exp1_v3_to_v4_exact_lineage_hydration": {
+        "incremental_compute_sec": 50.63,
+        "incremental_total_with_registry_sec": 62.29,
+        "full_rebuild_compute_sec": 313.27,
+        "full_rebuild_total_with_registry_sec": 325.03,
+        "same_system_total_wall_speedup": 5.22,
+        "same_system_compute_speedup": 6.19,
+        "full_11_65m_affinity_nm_mismatches": 0,
+        "full_11_65m_max_rel_diff": 8.77e-16,
+        "all_4_waves_and_ooo_exact": true,
+        "crossover_1m_5_regimes_exact": true
+      },
+      "exp2_zero_exemption_zero_blocklist_audit": {
+        "gpat_recall18_gold_rows": 2747,
+        "gpat_recall18_same_window_gold_rows": 789,
+        "zero_stage2_exemption": true,
+        "zero_stage2_entity_matching": true,
+        "zero_hardcoded_patent_blocklist": true,
+        "b5_cold_raw_html_op2_and_gate_sec_per_pat": 0.3758,
+        "b5_full_patent_precision": 0.998553,
+        "b5_same_window_e2e_recall": 0.2674,
+        "f1_same_window_table_recall": 0.4436,
+        "f1_same_window_e2e_der": 0.6147,
+        "f3_automated_gate_e2e_der": 0.0,
+        "f3_rows_requiring_external_lcms_US20260184687A1": 3
+      },
+      "exp4a_strictly_matched_n_antibody": {
+        "matched_n_train": 3470,
+        "v2_spearman": 0.1499,
+        "v4_spearman": 0.2542,
+        "delta_v4_minus_v2": 0.1043,
+        "wilcoxon_p": 8.04e-09
+      }
+    },
+    "gate_3_zero_hand_copy_tables_and_manuscript_parity": {
+      "status": "PASS",
+      "tests_passed": 6,
+      "tests_total": 6,
+      "stale_inflated_claims_count": 0
+    },
+    "gate_4_pvldb_sds_format_and_strict_8p_limit": {
+      "status": "PASS",
+      "tests_passed": 5,
+      "tests_total": 5,
+      "total_pages": 10,
+      "main_body_pages_le_8": true,
+      "references_start_page": 8,
+      "title_uses_progressive_blinding": true,
+      "overfull_hboxes_total": 0,
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "page1_col1_doi_clean_fit": true
+    },
+    "gate_5_offline_dashboard_and_croissant_1_0": {
+      "status": "PASS",
+      "tests_passed": 2,
+      "tests_total": 2,
+      "dashboard_external_cdn_links": 0,
+      "croissant_distributions_verified": 11,
+      "croissant_oa_release_v4_0_parquets": 4,
+      "croissant_stale_404_urls": 0
+    },
+    "gate_6_zero_overlap_and_sibling_integrity": {
+      "status": "PASS",
+      "tests_passed": 2,
+      "tests_total": 2,
+      "sibling_write_code_hits": 0,
+      "pyflakes_undefined_names": 0,
+      "hardcoded_local_paths": 0
+    },
+    "gate_7_reviewer_bar_and_public_reproducibility": {
+      "status": "PASS",
+      "tests_passed": 1,
+      "tests_total": 1,
+      "standalone_public_reproducer_present": true,
+      "temp_pdf_preview_cleaned": true
+    }
+  }
+}

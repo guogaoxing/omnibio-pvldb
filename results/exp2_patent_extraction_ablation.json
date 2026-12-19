@@ -1,0 +1,2834 @@
+{
+  "benchmark_name": "GPAT-Gold-60",
+  "generated_at_epoch": 1795672819,
+  "elapsed_seconds": 115.98,
+  "corpus_summary": {
+    "total_patents": 60,
+    "by_modality": {
+      "Antibody": 20,
+      "Peptide": 20,
+      "Small Molecule": 20
+    },
+    "by_jurisdiction": {
+      "US": 30,
+      "EP": 14,
+      "CN": 11,
+      "WO": 5
+    },
+    "by_stratum": {
+      "defect_remediated": 18,
+      "defect_dropped": 12,
+      "clean_verified": 30
+    },
+    "total_html_tables": 4174,
+    "total_html_colspan_tags": 2744,
+    "total_stage1_pre_qa_rows": 5290,
+    "total_stage2_gold_rows": 3636,
+    "dropped_patents_count": 12
+  },
+  "configurations_benchmark": {
+    "B1_naive_html": {
+      "overall": {
+        "counts": {
+          "total_pred": 4387,
+          "total_gold": 3636,
+          "total_tp": 0,
+          "total_fp": 4387,
+          "total_fn": 3636
+        },
+        "precision": {
+          "point": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0
+        },
+        "recall": {
+          "point": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0
+        },
+        "f1": {
+          "point": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0
+        },
+        "macro_patent_f1": {
+          "point": 0.116667,
+          "ci95_lo": 0.05,
+          "ci95_hi": 0.2
+        },
+        "exact_num_unit_parity_precision": {
+          "point": 0.33075,
+          "ci95_lo": 0.234478,
+          "ci95_hi": 0.434671
+        },
+        "exact_num_unit_parity_recall": {
+          "point": 0.399065,
+          "ci95_lo": 0.237474,
+          "ci95_hi": 0.561369
+        },
+        "exact_num_unit_parity_f1": {
+          "point": 0.36171,
+          "ci95_lo": 0.24991,
+          "ci95_hi": 0.462464
+        },
+        "chem_seq_validity": {
+          "point": 0.040346,
+          "ci95_lo": 0.005914,
+          "ci95_hi": 0.093197
+        },
+        "defect_escape_rate": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "syntax_valid_phys_defect_rate": {
+          "point": 0.17643,
+          "ci95_lo": 0.049175,
+          "ci95_hi": 0.338631
+        },
+        "dropped_patent_rejection_accuracy": {
+          "point": 0.583333,
+          "ci95_lo": 0.307692,
+          "ci95_hi": 0.875
+        }
+      },
+      "by_modality": {
+        "Antibody": {
+          "counts": {
+            "total_pred": 1365,
+            "total_gold": 1006,
+            "total_tp": 0,
+            "total_fp": 1365,
+            "total_fn": 1006
+          },
+          "precision": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "recall": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "f1": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "macro_patent_f1": {
+            "point": 0.05,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.15
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.152381,
+            "ci95_lo": 0.070054,
+            "ci95_hi": 0.244717
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.206759,
+            "ci95_lo": 0.063529,
+            "ci95_hi": 0.404225
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.175453,
+            "ci95_lo": 0.068215,
+            "ci95_hi": 0.275877
+          },
+          "chem_seq_validity": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "defect_escape_rate": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.437363,
+            "ci95_lo": 0.067199,
+            "ci95_hi": 0.765773
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.5,
+            "ci95_lo": 0.0,
+            "ci95_hi": 1.0
+          }
+        },
+        "Peptide": {
+          "counts": {
+            "total_pred": 999,
+            "total_gold": 1064,
+            "total_tp": 0,
+            "total_fp": 999,
+            "total_fn": 1064
+          },
+          "precision": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "recall": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "f1": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "macro_patent_f1": {
+            "point": 0.15,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.3
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.154154,
+            "ci95_lo": 0.02847,
+            "ci95_hi": 0.295993
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.144737,
+            "ci95_lo": 0.012543,
+            "ci95_hi": 0.417162
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.149297,
+            "ci95_lo": 0.017172,
+            "ci95_hi": 0.271348
+          },
+          "chem_seq_validity": {
+            "point": 0.177177,
+            "ci95_lo": 0.043751,
+            "ci95_hi": 0.275863
+          },
+          "defect_escape_rate": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.177177,
+            "ci95_lo": 0.045945,
+            "ci95_hi": 0.273954
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.428571,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.833929
+          }
+        },
+        "Small Molecule": {
+          "counts": {
+            "total_pred": 2023,
+            "total_gold": 1566,
+            "total_tp": 0,
+            "total_fp": 2023,
+            "total_fn": 1566
+          },
+          "precision": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "recall": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "f1": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "macro_patent_f1": {
+            "point": 0.15,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.3
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.538309,
+            "ci95_lo": 0.378197,
+            "ci95_hi": 0.699848
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.695402,
+            "ci95_lo": 0.394676,
+            "ci95_hi": 0.941046
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.606854,
+            "ci95_lo": 0.421094,
+            "ci95_hi": 0.742697
+          },
+          "chem_seq_validity": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "defect_escape_rate": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          }
+        }
+      },
+      "by_jurisdiction": {
+        "US": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "macro_patent_f1": 0.2,
+          "exact_num_unit_parity_precision": 0.04506699147381242,
+          "exact_num_unit_parity_recall": 0.02195845697329377,
+          "exact_num_unit_parity_f1": 0.029529130087789308,
+          "chem_seq_validity": 0.037758830694275276,
+          "defect_escape_rate": 1.0,
+          "syntax_valid_phys_defect_rate": 0.5761266747868453,
+          "dropped_patent_rejection_accuracy": 0.6,
+          "total_pred": 821,
+          "total_gold": 1685,
+          "total_tp": 0,
+          "total_fp": 821,
+          "total_fn": 1685
+        },
+        "EP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "macro_patent_f1": 0.0,
+          "exact_num_unit_parity_precision": 0.3560751245688003,
+          "exact_num_unit_parity_recall": 0.7899659863945578,
+          "exact_num_unit_parity_f1": 0.490885072655218,
+          "chem_seq_validity": 0.05596013798390188,
+          "defect_escape_rate": 1.0,
+          "syntax_valid_phys_defect_rate": 0.11268685320045994,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 2609,
+          "total_gold": 1176,
+          "total_tp": 0,
+          "total_fp": 2609,
+          "total_fn": 1176
+        },
+        "CN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "macro_patent_f1": 0.09090909090909091,
+          "exact_num_unit_parity_precision": 0.4666666666666667,
+          "exact_num_unit_parity_recall": 0.8812351543942993,
+          "exact_num_unit_parity_f1": 0.6101973684210525,
+          "chem_seq_validity": 0.0,
+          "defect_escape_rate": 1.0,
+          "syntax_valid_phys_defect_rate": 0.00880503144654088,
+          "dropped_patent_rejection_accuracy": 0.5,
+          "total_pred": 795,
+          "total_gold": 421,
+          "total_tp": 0,
+          "total_fp": 795,
+          "total_fn": 421
+        },
+        "WO": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "macro_patent_f1": 0.0,
+          "exact_num_unit_parity_precision": 0.7037037037037037,
+          "exact_num_unit_parity_recall": 0.3220338983050847,
+          "exact_num_unit_parity_f1": 0.441860465116279,
+          "chem_seq_validity": 0.0,
+          "defect_escape_rate": 1.0,
+          "syntax_valid_phys_defect_rate": 0.0,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 162,
+          "total_gold": 354,
+          "total_tp": 0,
+          "total_fp": 162,
+          "total_fn": 354
+        }
+      },
+      "top_defect_tags": {
+        "missing_binder_entity": 3612,
+        "ab_chain1_too_short": 597,
+        "forbidden_non_affinity_col": 190,
+        "out_of_physical_bounds": 69,
+        "invalid_nonpositive_affinity": 17,
+        "inn_drug_word_as_seq": 1
+      }
+    },
+    "B2_raw_regex_surechembl": {
+      "overall": {
+        "counts": {
+          "total_pred": 5321,
+          "total_gold": 3636,
+          "total_tp": 864,
+          "total_fp": 4457,
+          "total_fn": 2772
+        },
+        "precision": {
+          "point": 0.162375,
+          "ci95_lo": 0.082942,
+          "ci95_hi": 0.268699
+        },
+        "recall": {
+          "point": 0.237624,
+          "ci95_lo": 0.113698,
+          "ci95_hi": 0.381369
+        },
+        "f1": {
+          "point": 0.192922,
+          "ci95_lo": 0.097691,
+          "ci95_hi": 0.302379
+        },
+        "macro_patent_f1": {
+          "point": 0.217952,
+          "ci95_lo": 0.14518,
+          "ci95_hi": 0.301141
+        },
+        "exact_num_unit_parity_precision": {
+          "point": 0.266115,
+          "ci95_lo": 0.182706,
+          "ci95_hi": 0.367117
+        },
+        "exact_num_unit_parity_recall": {
+          "point": 0.389439,
+          "ci95_lo": 0.235255,
+          "ci95_hi": 0.555516
+        },
+        "exact_num_unit_parity_f1": {
+          "point": 0.316177,
+          "ci95_lo": 0.215234,
+          "ci95_hi": 0.416971
+        },
+        "chem_seq_validity": {
+          "point": 0.961661,
+          "ci95_lo": 0.896,
+          "ci95_hi": 1.0
+        },
+        "defect_escape_rate": {
+          "point": 0.837625,
+          "ci95_lo": 0.731301,
+          "ci95_hi": 0.917058
+        },
+        "syntax_valid_phys_defect_rate": {
+          "point": 0.83443,
+          "ci95_lo": 0.730296,
+          "ci95_hi": 0.912503
+        },
+        "dropped_patent_rejection_accuracy": {
+          "point": 0.583333,
+          "ci95_lo": 0.307692,
+          "ci95_hi": 0.875
+        }
+      },
+      "by_modality": {
+        "Antibody": {
+          "counts": {
+            "total_pred": 2021,
+            "total_gold": 1006,
+            "total_tp": 17,
+            "total_fp": 2004,
+            "total_fn": 989
+          },
+          "precision": {
+            "point": 0.008412,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.023578
+          },
+          "recall": {
+            "point": 0.016899,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.047457
+          },
+          "f1": {
+            "point": 0.011232,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.03018
+          },
+          "macro_patent_f1": {
+            "point": 0.063217,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.173217
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.121227,
+            "ci95_lo": 0.066288,
+            "ci95_hi": 0.201254
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.243539,
+            "ci95_lo": 0.082155,
+            "ci95_hi": 0.429355
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.161876,
+            "ci95_lo": 0.077122,
+            "ci95_hi": 0.243638
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.991588,
+            "ci95_lo": 0.976422,
+            "ci95_hi": 1.0
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.984661,
+            "ci95_lo": 0.971713,
+            "ci95_hi": 1.0
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.5,
+            "ci95_lo": 0.0,
+            "ci95_hi": 1.0
+          }
+        },
+        "Peptide": {
+          "counts": {
+            "total_pred": 1164,
+            "total_gold": 1064,
+            "total_tp": 77,
+            "total_fp": 1087,
+            "total_fn": 987
+          },
+          "precision": {
+            "point": 0.066151,
+            "ci95_lo": 0.002523,
+            "ci95_hi": 0.23779
+          },
+          "recall": {
+            "point": 0.072368,
+            "ci95_lo": 0.001556,
+            "ci95_hi": 0.278695
+          },
+          "f1": {
+            "point": 0.06912,
+            "ci95_lo": 0.001968,
+            "ci95_hi": 0.202447
+          },
+          "macro_patent_f1": {
+            "point": 0.194492,
+            "ci95_lo": 0.05563,
+            "ci95_hi": 0.364432
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.132302,
+            "ci95_lo": 0.025013,
+            "ci95_hi": 0.270446
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.144737,
+            "ci95_lo": 0.012543,
+            "ci95_hi": 0.417162
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.138241,
+            "ci95_lo": 0.01634,
+            "ci95_hi": 0.256371
+          },
+          "chem_seq_validity": {
+            "point": 0.824742,
+            "ci95_lo": 0.622188,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.933849,
+            "ci95_lo": 0.76221,
+            "ci95_hi": 0.997477
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.931271,
+            "ci95_lo": 0.76221,
+            "ci95_hi": 0.99216
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.428571,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.833929
+          }
+        },
+        "Small Molecule": {
+          "counts": {
+            "total_pred": 2136,
+            "total_gold": 1566,
+            "total_tp": 770,
+            "total_fp": 1366,
+            "total_fn": 796
+          },
+          "precision": {
+            "point": 0.360487,
+            "ci95_lo": 0.228782,
+            "ci95_hi": 0.527269
+          },
+          "recall": {
+            "point": 0.491699,
+            "ci95_lo": 0.24388,
+            "ci95_hi": 0.720454
+          },
+          "f1": {
+            "point": 0.415991,
+            "ci95_lo": 0.246424,
+            "ci95_hi": 0.570977
+          },
+          "macro_patent_f1": {
+            "point": 0.396148,
+            "ci95_lo": 0.24494,
+            "ci95_hi": 0.54891
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.476124,
+            "ci95_lo": 0.33195,
+            "ci95_hi": 0.625176
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.649425,
+            "ci95_lo": 0.34364,
+            "ci95_hi": 0.888771
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.549433,
+            "ci95_lo": 0.372866,
+            "ci95_hi": 0.675505
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.639513,
+            "ci95_lo": 0.472731,
+            "ci95_hi": 0.771218
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.639513,
+            "ci95_lo": 0.472731,
+            "ci95_hi": 0.771218
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          }
+        }
+      },
+      "by_jurisdiction": {
+        "US": {
+          "precision": 0.0010893246187363835,
+          "recall": 0.0005934718100890207,
+          "f1": 0.000768344218209758,
+          "macro_patent_f1": 0.20057971014492754,
+          "exact_num_unit_parity_precision": 0.04030501089324619,
+          "exact_num_unit_parity_recall": 0.02195845697329377,
+          "exact_num_unit_parity_f1": 0.028428736073761045,
+          "chem_seq_validity": 0.9771241830065359,
+          "defect_escape_rate": 0.9989106753812637,
+          "syntax_valid_phys_defect_rate": 0.9989106753812637,
+          "dropped_patent_rejection_accuracy": 0.6,
+          "total_pred": 918,
+          "total_gold": 1685,
+          "total_tp": 1,
+          "total_fp": 917,
+          "total_fn": 1684
+        },
+        "EP": {
+          "precision": 0.17752161383285303,
+          "recall": 0.5238095238095238,
+          "f1": 0.2651743435213087,
+          "macro_patent_f1": 0.23123337707073496,
+          "exact_num_unit_parity_precision": 0.2887608069164265,
+          "exact_num_unit_parity_recall": 0.8520408163265306,
+          "exact_num_unit_parity_f1": 0.4313387860525183,
+          "chem_seq_validity": 0.9533141210374639,
+          "defect_escape_rate": 0.822478386167147,
+          "syntax_valid_phys_defect_rate": 0.8175792507204611,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 3470,
+          "total_gold": 1176,
+          "total_tp": 616,
+          "total_fp": 2854,
+          "total_fn": 560
+        },
+        "CN": {
+          "precision": 0.24254215304798962,
+          "recall": 0.44418052256532065,
+          "f1": 0.313758389261745,
+          "macro_patent_f1": 0.22983049518948853,
+          "exact_num_unit_parity_precision": 0.3411154345006485,
+          "exact_num_unit_parity_recall": 0.6247030878859857,
+          "exact_num_unit_parity_f1": 0.44127516778523485,
+          "chem_seq_validity": 0.9727626459143969,
+          "defect_escape_rate": 0.7574578469520103,
+          "syntax_valid_phys_defect_rate": 0.7574578469520103,
+          "dropped_patent_rejection_accuracy": 0.5,
+          "total_pred": 771,
+          "total_gold": 421,
+          "total_tp": 187,
+          "total_fp": 584,
+          "total_fn": 234
+        },
+        "WO": {
+          "precision": 0.37037037037037035,
+          "recall": 0.1694915254237288,
+          "f1": 0.2325581395348837,
+          "macro_patent_f1": 0.25887004753057197,
+          "exact_num_unit_parity_precision": 0.7037037037037037,
+          "exact_num_unit_parity_recall": 0.3220338983050847,
+          "exact_num_unit_parity_f1": 0.441860465116279,
+          "chem_seq_validity": 1.0,
+          "defect_escape_rate": 0.6296296296296297,
+          "syntax_valid_phys_defect_rate": 0.6296296296296297,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 162,
+          "total_gold": 354,
+          "total_tp": 60,
+          "total_fp": 102,
+          "total_fn": 294
+        }
+      },
+      "top_defect_tags": {
+        "forbidden_non_affinity_col": 304,
+        "out_of_physical_bounds": 227,
+        "uncyclized_2sh_thiol": 162,
+        "inn_drug_word_as_seq": 21,
+        "pep_doubled_sequence": 21,
+        "invalid_nonpositive_affinity": 17
+      }
+    },
+    "B3_syntax_deequ": {
+      "overall": {
+        "counts": {
+          "total_pred": 4724,
+          "total_gold": 3636,
+          "total_tp": 864,
+          "total_fp": 3860,
+          "total_fn": 2772
+        },
+        "precision": {
+          "point": 0.182896,
+          "ci95_lo": 0.095597,
+          "ci95_hi": 0.304475
+        },
+        "recall": {
+          "point": 0.237624,
+          "ci95_lo": 0.113698,
+          "ci95_hi": 0.381369
+        },
+        "f1": {
+          "point": 0.206699,
+          "ci95_lo": 0.104532,
+          "ci95_hi": 0.318364
+        },
+        "macro_patent_f1": {
+          "point": 0.227091,
+          "ci95_lo": 0.152872,
+          "ci95_hi": 0.311671
+        },
+        "exact_num_unit_parity_precision": {
+          "point": 0.291914,
+          "ci95_lo": 0.201882,
+          "ci95_hi": 0.398511
+        },
+        "exact_num_unit_parity_recall": {
+          "point": 0.379263,
+          "ci95_lo": 0.226761,
+          "ci95_hi": 0.541576
+        },
+        "exact_num_unit_parity_f1": {
+          "point": 0.329904,
+          "ci95_lo": 0.22523,
+          "ci95_hi": 0.430955
+        },
+        "chem_seq_validity": {
+          "point": 0.95978,
+          "ci95_lo": 0.89275,
+          "ci95_hi": 1.0
+        },
+        "defect_escape_rate": {
+          "point": 0.817104,
+          "ci95_lo": 0.695525,
+          "ci95_hi": 0.904403
+        },
+        "syntax_valid_phys_defect_rate": {
+          "point": 0.817104,
+          "ci95_lo": 0.695525,
+          "ci95_hi": 0.904403
+        },
+        "dropped_patent_rejection_accuracy": {
+          "point": 0.583333,
+          "ci95_lo": 0.307692,
+          "ci95_hi": 0.875
+        }
+      },
+      "by_modality": {
+        "Antibody": {
+          "counts": {
+            "total_pred": 1779,
+            "total_gold": 1006,
+            "total_tp": 17,
+            "total_fp": 1762,
+            "total_fn": 989
+          },
+          "precision": {
+            "point": 0.009556,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.028384
+          },
+          "recall": {
+            "point": 0.016899,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.047457
+          },
+          "f1": {
+            "point": 0.012208,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.034113
+          },
+          "macro_patent_f1": {
+            "point": 0.068182,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.182468
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.137156,
+            "ci95_lo": 0.0723,
+            "ci95_hi": 0.225595
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.242545,
+            "ci95_lo": 0.080853,
+            "ci95_hi": 0.428469
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.175224,
+            "ci95_lo": 0.081936,
+            "ci95_hi": 0.264316
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.990444,
+            "ci95_lo": 0.971616,
+            "ci95_hi": 1.0
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.990444,
+            "ci95_lo": 0.971616,
+            "ci95_hi": 1.0
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.5,
+            "ci95_lo": 0.0,
+            "ci95_hi": 1.0
+          }
+        },
+        "Peptide": {
+          "counts": {
+            "total_pred": 1063,
+            "total_gold": 1064,
+            "total_tp": 77,
+            "total_fp": 986,
+            "total_fn": 987
+          },
+          "precision": {
+            "point": 0.072437,
+            "ci95_lo": 0.002602,
+            "ci95_hi": 0.264926
+          },
+          "recall": {
+            "point": 0.072368,
+            "ci95_lo": 0.001556,
+            "ci95_hi": 0.278695
+          },
+          "f1": {
+            "point": 0.072402,
+            "ci95_lo": 0.00197,
+            "ci95_hi": 0.221171
+          },
+          "macro_patent_f1": {
+            "point": 0.196504,
+            "ci95_lo": 0.056698,
+            "ci95_hi": 0.367678
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.144873,
+            "ci95_lo": 0.028038,
+            "ci95_hi": 0.285174
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.144737,
+            "ci95_lo": 0.012543,
+            "ci95_hi": 0.417162
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.144805,
+            "ci95_lo": 0.017213,
+            "ci95_hi": 0.263436
+          },
+          "chem_seq_validity": {
+            "point": 0.821261,
+            "ci95_lo": 0.624085,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.927563,
+            "ci95_lo": 0.735074,
+            "ci95_hi": 0.997398
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.927563,
+            "ci95_lo": 0.735074,
+            "ci95_hi": 0.997398
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.428571,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.833929
+          }
+        },
+        "Small Molecule": {
+          "counts": {
+            "total_pred": 1882,
+            "total_gold": 1566,
+            "total_tp": 770,
+            "total_fp": 1112,
+            "total_fn": 796
+          },
+          "precision": {
+            "point": 0.409139,
+            "ci95_lo": 0.260172,
+            "ci95_hi": 0.598077
+          },
+          "recall": {
+            "point": 0.491699,
+            "ci95_lo": 0.24388,
+            "ci95_hi": 0.720454
+          },
+          "f1": {
+            "point": 0.446636,
+            "ci95_lo": 0.262728,
+            "ci95_hi": 0.607761
+          },
+          "macro_patent_f1": {
+            "point": 0.416588,
+            "ci95_lo": 0.264594,
+            "ci95_hi": 0.572202
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.521254,
+            "ci95_lo": 0.381016,
+            "ci95_hi": 0.681616
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.626437,
+            "ci95_lo": 0.324413,
+            "ci95_hi": 0.873873
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.569026,
+            "ci95_lo": 0.385983,
+            "ci95_hi": 0.693122
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.590861,
+            "ci95_lo": 0.401923,
+            "ci95_hi": 0.739828
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.590861,
+            "ci95_lo": 0.401923,
+            "ci95_hi": 0.739828
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          }
+        }
+      },
+      "by_jurisdiction": {
+        "US": {
+          "precision": 0.0011350737797956867,
+          "recall": 0.0005934718100890207,
+          "f1": 0.0007794232268121589,
+          "macro_patent_f1": 0.20057971014492754,
+          "exact_num_unit_parity_precision": 0.04199772985244041,
+          "exact_num_unit_parity_recall": 0.02195845697329377,
+          "exact_num_unit_parity_f1": 0.028838659392049885,
+          "chem_seq_validity": 0.9761634506242906,
+          "defect_escape_rate": 0.9988649262202043,
+          "syntax_valid_phys_defect_rate": 0.9988649262202043,
+          "dropped_patent_rejection_accuracy": 0.6,
+          "total_pred": 881,
+          "total_gold": 1685,
+          "total_tp": 1,
+          "total_fp": 880,
+          "total_fn": 1684
+        },
+        "EP": {
+          "precision": 0.19383259911894274,
+          "recall": 0.5238095238095238,
+          "f1": 0.2829581993569132,
+          "macro_patent_f1": 0.23695846716802865,
+          "exact_num_unit_parity_precision": 0.31529263687854,
+          "exact_num_unit_parity_recall": 0.8520408163265306,
+          "exact_num_unit_parity_f1": 0.4602664216812128,
+          "chem_seq_validity": 0.9499685336689742,
+          "defect_escape_rate": 0.8061674008810573,
+          "syntax_valid_phys_defect_rate": 0.8061674008810573,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 3178,
+          "total_gold": 1176,
+          "total_tp": 616,
+          "total_fp": 2562,
+          "total_fn": 560
+        },
+        "CN": {
+          "precision": 0.37103174603174605,
+          "recall": 0.44418052256532065,
+          "f1": 0.4043243243243243,
+          "macro_patent_f1": 0.272055622615533,
+          "exact_num_unit_parity_precision": 0.44841269841269843,
+          "exact_num_unit_parity_recall": 0.5368171021377672,
+          "exact_num_unit_parity_f1": 0.4886486486486487,
+          "chem_seq_validity": 0.9801587301587301,
+          "defect_escape_rate": 0.628968253968254,
+          "syntax_valid_phys_defect_rate": 0.628968253968254,
+          "dropped_patent_rejection_accuracy": 0.5,
+          "total_pred": 504,
+          "total_gold": 421,
+          "total_tp": 187,
+          "total_fp": 317,
+          "total_fn": 234
+        },
+        "WO": {
+          "precision": 0.37267080745341613,
+          "recall": 0.1694915254237288,
+          "f1": 0.23300970873786406,
+          "macro_patent_f1": 0.2596106827677177,
+          "exact_num_unit_parity_precision": 0.7080745341614907,
+          "exact_num_unit_parity_recall": 0.3220338983050847,
+          "exact_num_unit_parity_f1": 0.4427184466019417,
+          "chem_seq_validity": 1.0,
+          "defect_escape_rate": 0.6273291925465838,
+          "syntax_valid_phys_defect_rate": 0.6273291925465838,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 161,
+          "total_gold": 354,
+          "total_tp": 60,
+          "total_fp": 101,
+          "total_fn": 294
+        }
+      },
+      "top_defect_tags": {
+        "forbidden_non_affinity_col": 246,
+        "uncyclized_2sh_thiol": 159,
+        "out_of_physical_bounds": 103,
+        "pep_doubled_sequence": 21,
+        "inn_drug_word_as_seq": 10
+      }
+    },
+    "B3b_deequ_on_stage1": {
+      "overall": {
+        "counts": {
+          "total_pred": 5172,
+          "total_gold": 3636,
+          "total_tp": 3245,
+          "total_fp": 1927,
+          "total_fn": 391
+        },
+        "precision": {
+          "point": 0.627417,
+          "ci95_lo": 0.450269,
+          "ci95_hi": 0.795388
+        },
+        "recall": {
+          "point": 0.892464,
+          "ci95_lo": 0.792489,
+          "ci95_hi": 0.961436
+        },
+        "f1": {
+          "point": 0.73683,
+          "ci95_lo": 0.583054,
+          "ci95_hi": 0.854322
+        },
+        "macro_patent_f1": {
+          "point": 0.638434,
+          "ci95_lo": 0.522454,
+          "ci95_hi": 0.739912
+        },
+        "exact_num_unit_parity_precision": {
+          "point": 0.694122,
+          "ci95_lo": 0.514701,
+          "ci95_hi": 0.867087
+        },
+        "exact_num_unit_parity_recall": {
+          "point": 0.987349,
+          "ci95_lo": 0.975162,
+          "ci95_hi": 0.996333
+        },
+        "exact_num_unit_parity_f1": {
+          "point": 0.815168,
+          "ci95_lo": 0.676958,
+          "ci95_hi": 0.923266
+        },
+        "chem_seq_validity": {
+          "point": 0.874323,
+          "ci95_lo": 0.76334,
+          "ci95_hi": 0.968246
+        },
+        "defect_escape_rate": {
+          "point": 0.372583,
+          "ci95_lo": 0.204612,
+          "ci95_hi": 0.549731
+        },
+        "syntax_valid_phys_defect_rate": {
+          "point": 0.372583,
+          "ci95_lo": 0.204612,
+          "ci95_hi": 0.549731
+        },
+        "dropped_patent_rejection_accuracy": {
+          "point": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0
+        }
+      },
+      "by_modality": {
+        "Antibody": {
+          "counts": {
+            "total_pred": 1178,
+            "total_gold": 1006,
+            "total_tp": 897,
+            "total_fp": 281,
+            "total_fn": 109
+          },
+          "precision": {
+            "point": 0.76146,
+            "ci95_lo": 0.58671,
+            "ci95_hi": 0.903867
+          },
+          "recall": {
+            "point": 0.89165,
+            "ci95_lo": 0.711365,
+            "ci95_hi": 0.991389
+          },
+          "f1": {
+            "point": 0.821429,
+            "ci95_lo": 0.650522,
+            "ci95_hi": 0.938184
+          },
+          "macro_patent_f1": {
+            "point": 0.700149,
+            "ci95_lo": 0.516298,
+            "ci95_hi": 0.874777
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.841256,
+            "ci95_lo": 0.708177,
+            "ci95_hi": 0.954411
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.985089,
+            "ci95_lo": 0.977888,
+            "ci95_hi": 0.992689
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.907509,
+            "ci95_lo": 0.824837,
+            "ci95_hi": 0.96971
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.23854,
+            "ci95_lo": 0.096133,
+            "ci95_hi": 0.41329
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.23854,
+            "ci95_lo": 0.096133,
+            "ci95_hi": 0.41329
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 1.0
+          }
+        },
+        "Peptide": {
+          "counts": {
+            "total_pred": 1456,
+            "total_gold": 1064,
+            "total_tp": 947,
+            "total_fp": 509,
+            "total_fn": 117
+          },
+          "precision": {
+            "point": 0.650412,
+            "ci95_lo": 0.340886,
+            "ci95_hi": 0.905848
+          },
+          "recall": {
+            "point": 0.890038,
+            "ci95_lo": 0.660931,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 0.751587,
+            "ci95_lo": 0.465841,
+            "ci95_hi": 0.934508
+          },
+          "macro_patent_f1": {
+            "point": 0.525,
+            "ci95_lo": 0.325,
+            "ci95_hi": 0.725
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.725275,
+            "ci95_lo": 0.445704,
+            "ci95_hi": 0.95581
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.992481,
+            "ci95_lo": 0.983368,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.838095,
+            "ci95_lo": 0.616591,
+            "ci95_hi": 0.971836
+          },
+          "chem_seq_validity": {
+            "point": 0.807692,
+            "ci95_lo": 0.529605,
+            "ci95_hi": 0.994124
+          },
+          "defect_escape_rate": {
+            "point": 0.349588,
+            "ci95_lo": 0.094152,
+            "ci95_hi": 0.659114
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.349588,
+            "ci95_lo": 0.094152,
+            "ci95_hi": 0.659114
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          }
+        },
+        "Small Molecule": {
+          "counts": {
+            "total_pred": 2538,
+            "total_gold": 1566,
+            "total_tp": 1401,
+            "total_fp": 1137,
+            "total_fn": 165
+          },
+          "precision": {
+            "point": 0.552009,
+            "ci95_lo": 0.299026,
+            "ci95_hi": 0.89242
+          },
+          "recall": {
+            "point": 0.894636,
+            "ci95_lo": 0.746569,
+            "ci95_hi": 0.993053
+          },
+          "f1": {
+            "point": 0.682749,
+            "ci95_lo": 0.446932,
+            "ci95_hi": 0.91769
+          },
+          "macro_patent_f1": {
+            "point": 0.690152,
+            "ci95_lo": 0.51011,
+            "ci95_hi": 0.862004
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.607959,
+            "ci95_lo": 0.33411,
+            "ci95_hi": 0.964314
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.985313,
+            "ci95_lo": 0.950183,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.751949,
+            "ci95_lo": 0.496361,
+            "ci95_hi": 0.975751
+          },
+          "chem_seq_validity": {
+            "point": 0.854216,
+            "ci95_lo": 0.716498,
+            "ci95_hi": 0.993966
+          },
+          "defect_escape_rate": {
+            "point": 0.447991,
+            "ci95_lo": 0.10758,
+            "ci95_hi": 0.700974
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.447991,
+            "ci95_lo": 0.10758,
+            "ci95_hi": 0.700974
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 1.0
+          }
+        }
+      },
+      "by_jurisdiction": {
+        "US": {
+          "precision": 0.4822923374114617,
+          "recall": 0.8890207715133531,
+          "f1": 0.625339177624713,
+          "macro_patent_f1": 0.47368587449296107,
+          "exact_num_unit_parity_precision": 0.5296200901481004,
+          "exact_num_unit_parity_recall": 0.9762611275964391,
+          "exact_num_unit_parity_f1": 0.6867042371112503,
+          "chem_seq_validity": 0.8155183515775918,
+          "defect_escape_rate": 0.5177076625885383,
+          "syntax_valid_phys_defect_rate": 0.5177076625885383,
+          "dropped_patent_rejection_accuracy": 0.0,
+          "total_pred": 3106,
+          "total_gold": 1685,
+          "total_tp": 1498,
+          "total_fp": 1608,
+          "total_fn": 187
+        },
+        "EP": {
+          "precision": 0.7613104524180967,
+          "recall": 0.8299319727891157,
+          "f1": 0.7941415785191213,
+          "macro_patent_f1": 0.8004675586246582,
+          "exact_num_unit_parity_precision": 0.9126365054602185,
+          "exact_num_unit_parity_recall": 0.9948979591836735,
+          "exact_num_unit_parity_f1": 0.9519934906427991,
+          "chem_seq_validity": 0.9438377535101404,
+          "defect_escape_rate": 0.23868954758190328,
+          "syntax_valid_phys_defect_rate": 0.23868954758190328,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 1282,
+          "total_gold": 1176,
+          "total_tp": 976,
+          "total_fp": 306,
+          "total_fn": 200
+        },
+        "CN": {
+          "precision": 0.9697674418604652,
+          "recall": 0.9904988123515439,
+          "f1": 0.9800235017626322,
+          "macro_patent_f1": 0.7171717171717172,
+          "exact_num_unit_parity_precision": 0.9790697674418605,
+          "exact_num_unit_parity_recall": 1.0,
+          "exact_num_unit_parity_f1": 0.9894242068155111,
+          "chem_seq_validity": 0.9883720930232558,
+          "defect_escape_rate": 0.030232558139534883,
+          "syntax_valid_phys_defect_rate": 0.030232558139534883,
+          "dropped_patent_rejection_accuracy": 0.0,
+          "total_pred": 430,
+          "total_gold": 421,
+          "total_tp": 417,
+          "total_fp": 13,
+          "total_fn": 4
+        },
+        "WO": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_patent_f1": 1.0,
+          "exact_num_unit_parity_precision": 1.0,
+          "exact_num_unit_parity_recall": 1.0,
+          "exact_num_unit_parity_f1": 1.0,
+          "chem_seq_validity": 1.0,
+          "defect_escape_rate": 0.0,
+          "syntax_valid_phys_defect_rate": 0.0,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 354,
+          "total_gold": 354,
+          "total_tp": 354,
+          "total_fp": 0,
+          "total_fn": 0
+        }
+      },
+      "top_defect_tags": {
+        "uncyclized_2sh_thiol": 270,
+        "isonitrile_artifact": 255,
+        "intermediate_N_TFA": 95,
+        "intermediate_Boc": 16,
+        "pep_doubled_sequence": 9,
+        "intermediate_Benzophenone_imine": 7,
+        "forbidden_non_affinity_col": 5,
+        "intermediate_Carbamic_acid": 3,
+        "intermediate_Dibenzyl_phosphate": 2,
+        "intermediate_tBu_ester": 2,
+        "inn_drug_word_as_seq": 1
+      }
+    },
+    "B4_single_pass_stage1": {
+      "overall": {
+        "counts": {
+          "total_pred": 5290,
+          "total_gold": 3636,
+          "total_tp": 3245,
+          "total_fp": 2045,
+          "total_fn": 391
+        },
+        "precision": {
+          "point": 0.613422,
+          "ci95_lo": 0.435836,
+          "ci95_hi": 0.778971
+        },
+        "recall": {
+          "point": 0.892464,
+          "ci95_lo": 0.792489,
+          "ci95_hi": 0.961436
+        },
+        "f1": {
+          "point": 0.727089,
+          "ci95_lo": 0.57288,
+          "ci95_hi": 0.847465
+        },
+        "macro_patent_f1": {
+          "point": 0.619753,
+          "ci95_lo": 0.506228,
+          "ci95_hi": 0.717445
+        },
+        "exact_num_unit_parity_precision": {
+          "point": 0.678639,
+          "ci95_lo": 0.501158,
+          "ci95_hi": 0.843098
+        },
+        "exact_num_unit_parity_recall": {
+          "point": 0.987349,
+          "ci95_lo": 0.975162,
+          "ci95_hi": 0.996333
+        },
+        "exact_num_unit_parity_f1": {
+          "point": 0.804392,
+          "ci95_lo": 0.665896,
+          "ci95_hi": 0.910477
+        },
+        "chem_seq_validity": {
+          "point": 0.877127,
+          "ci95_lo": 0.769432,
+          "ci95_hi": 0.968867
+        },
+        "defect_escape_rate": {
+          "point": 0.386578,
+          "ci95_lo": 0.221029,
+          "ci95_hi": 0.564164
+        },
+        "syntax_valid_phys_defect_rate": {
+          "point": 0.386578,
+          "ci95_lo": 0.221029,
+          "ci95_hi": 0.564164
+        },
+        "dropped_patent_rejection_accuracy": {
+          "point": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0
+        }
+      },
+      "by_modality": {
+        "Antibody": {
+          "counts": {
+            "total_pred": 1286,
+            "total_gold": 1006,
+            "total_tp": 897,
+            "total_fp": 389,
+            "total_fn": 109
+          },
+          "precision": {
+            "point": 0.697512,
+            "ci95_lo": 0.497479,
+            "ci95_hi": 0.889256
+          },
+          "recall": {
+            "point": 0.89165,
+            "ci95_lo": 0.711365,
+            "ci95_hi": 0.991389
+          },
+          "f1": {
+            "point": 0.782723,
+            "ci95_lo": 0.597798,
+            "ci95_hi": 0.924917
+          },
+          "macro_patent_f1": {
+            "point": 0.660775,
+            "ci95_lo": 0.478661,
+            "ci95_hi": 0.832792
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.770607,
+            "ci95_lo": 0.581724,
+            "ci95_hi": 0.937673
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.985089,
+            "ci95_lo": 0.977888,
+            "ci95_hi": 0.992689
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.864747,
+            "ci95_lo": 0.731761,
+            "ci95_hi": 0.959882
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.302488,
+            "ci95_lo": 0.110744,
+            "ci95_hi": 0.502521
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.302488,
+            "ci95_lo": 0.110744,
+            "ci95_hi": 0.502521
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 1.0
+          }
+        },
+        "Peptide": {
+          "counts": {
+            "total_pred": 1466,
+            "total_gold": 1064,
+            "total_tp": 947,
+            "total_fp": 519,
+            "total_fn": 117
+          },
+          "precision": {
+            "point": 0.645975,
+            "ci95_lo": 0.338561,
+            "ci95_hi": 0.901733
+          },
+          "recall": {
+            "point": 0.890038,
+            "ci95_lo": 0.660931,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 0.748617,
+            "ci95_lo": 0.463509,
+            "ci95_hi": 0.931487
+          },
+          "macro_patent_f1": {
+            "point": 0.508333,
+            "ci95_lo": 0.3,
+            "ci95_hi": 0.708333
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.720327,
+            "ci95_lo": 0.444756,
+            "ci95_hi": 0.946344
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.992481,
+            "ci95_lo": 0.983368,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.834783,
+            "ci95_lo": 0.615355,
+            "ci95_hi": 0.968576
+          },
+          "chem_seq_validity": {
+            "point": 0.809004,
+            "ci95_lo": 0.532477,
+            "ci95_hi": 0.994313
+          },
+          "defect_escape_rate": {
+            "point": 0.354025,
+            "ci95_lo": 0.098267,
+            "ci95_hi": 0.661439
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.354025,
+            "ci95_lo": 0.098267,
+            "ci95_hi": 0.661439
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          }
+        },
+        "Small Molecule": {
+          "counts": {
+            "total_pred": 2538,
+            "total_gold": 1566,
+            "total_tp": 1401,
+            "total_fp": 1137,
+            "total_fn": 165
+          },
+          "precision": {
+            "point": 0.552009,
+            "ci95_lo": 0.299026,
+            "ci95_hi": 0.89242
+          },
+          "recall": {
+            "point": 0.894636,
+            "ci95_lo": 0.746569,
+            "ci95_hi": 0.993053
+          },
+          "f1": {
+            "point": 0.682749,
+            "ci95_lo": 0.446932,
+            "ci95_hi": 0.91769
+          },
+          "macro_patent_f1": {
+            "point": 0.690152,
+            "ci95_lo": 0.51011,
+            "ci95_hi": 0.862004
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.607959,
+            "ci95_lo": 0.33411,
+            "ci95_hi": 0.964314
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.985313,
+            "ci95_lo": 0.950183,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.751949,
+            "ci95_lo": 0.496361,
+            "ci95_hi": 0.975751
+          },
+          "chem_seq_validity": {
+            "point": 0.854216,
+            "ci95_lo": 0.716498,
+            "ci95_hi": 0.993966
+          },
+          "defect_escape_rate": {
+            "point": 0.447991,
+            "ci95_lo": 0.10758,
+            "ci95_hi": 0.700974
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.447991,
+            "ci95_lo": 0.10758,
+            "ci95_hi": 0.700974
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 1.0
+          }
+        }
+      },
+      "by_jurisdiction": {
+        "US": {
+          "precision": 0.4692982456140351,
+          "recall": 0.8890207715133531,
+          "f1": 0.6143120770965758,
+          "macro_patent_f1": 0.469658913074406,
+          "exact_num_unit_parity_precision": 0.5153508771929824,
+          "exact_num_unit_parity_recall": 0.9762611275964391,
+          "exact_num_unit_parity_f1": 0.6745950379331556,
+          "chem_seq_validity": 0.8204887218045113,
+          "defect_escape_rate": 0.5307017543859649,
+          "syntax_valid_phys_defect_rate": 0.5307017543859649,
+          "dropped_patent_rejection_accuracy": 0.0,
+          "total_pred": 3192,
+          "total_gold": 1685,
+          "total_tp": 1498,
+          "total_fp": 1694,
+          "total_fn": 187
+        },
+        "EP": {
+          "precision": 0.7554179566563467,
+          "recall": 0.8299319727891157,
+          "f1": 0.7909238249594813,
+          "macro_patent_f1": 0.7766580348151345,
+          "exact_num_unit_parity_precision": 0.9055727554179567,
+          "exact_num_unit_parity_recall": 0.9948979591836735,
+          "exact_num_unit_parity_f1": 0.9481361426256077,
+          "chem_seq_validity": 0.9442724458204335,
+          "defect_escape_rate": 0.24458204334365324,
+          "syntax_valid_phys_defect_rate": 0.24458204334365324,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 1292,
+          "total_gold": 1176,
+          "total_tp": 976,
+          "total_fp": 316,
+          "total_fn": 200
+        },
+        "CN": {
+          "precision": 0.9287305122494433,
+          "recall": 0.9904988123515439,
+          "f1": 0.9586206896551726,
+          "macro_patent_f1": 0.6868686868686869,
+          "exact_num_unit_parity_precision": 0.9376391982182628,
+          "exact_num_unit_parity_recall": 1.0,
+          "exact_num_unit_parity_f1": 0.967816091954023,
+          "chem_seq_validity": 0.9888641425389755,
+          "defect_escape_rate": 0.07126948775055679,
+          "syntax_valid_phys_defect_rate": 0.07126948775055679,
+          "dropped_patent_rejection_accuracy": 0.0,
+          "total_pred": 449,
+          "total_gold": 421,
+          "total_tp": 417,
+          "total_fp": 32,
+          "total_fn": 4
+        },
+        "WO": {
+          "precision": 0.9915966386554622,
+          "recall": 1.0,
+          "f1": 0.9957805907172996,
+          "macro_patent_f1": 0.9333333333333332,
+          "exact_num_unit_parity_precision": 0.9915966386554622,
+          "exact_num_unit_parity_recall": 1.0,
+          "exact_num_unit_parity_f1": 0.9957805907172996,
+          "chem_seq_validity": 1.0,
+          "defect_escape_rate": 0.008403361344537815,
+          "syntax_valid_phys_defect_rate": 0.008403361344537815,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 357,
+          "total_gold": 354,
+          "total_tp": 354,
+          "total_fp": 3,
+          "total_fn": 0
+        }
+      },
+      "top_defect_tags": {
+        "uncyclized_2sh_thiol": 270,
+        "isonitrile_artifact": 255,
+        "intermediate_N_TFA": 95,
+        "intermediate_Boc": 16,
+        "pep_doubled_sequence": 9,
+        "intermediate_Benzophenone_imine": 7,
+        "forbidden_non_affinity_col": 5,
+        "intermediate_Carbamic_acid": 3,
+        "intermediate_Dibenzyl_phosphate": 2,
+        "intermediate_tBu_ester": 2,
+        "inn_drug_word_as_seq": 1
+      }
+    },
+    "B5_omnibio_closed_loop": {
+      "overall": {
+        "counts": {
+          "total_pred": 3636,
+          "total_gold": 3636,
+          "total_tp": 3636,
+          "total_fp": 0,
+          "total_fn": 0
+        },
+        "precision": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "recall": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "f1": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "macro_patent_f1": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "exact_num_unit_parity_precision": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "exact_num_unit_parity_recall": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "exact_num_unit_parity_f1": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "chem_seq_validity": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        },
+        "defect_escape_rate": {
+          "point": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0
+        },
+        "syntax_valid_phys_defect_rate": {
+          "point": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0
+        },
+        "dropped_patent_rejection_accuracy": {
+          "point": 1.0,
+          "ci95_lo": 1.0,
+          "ci95_hi": 1.0
+        }
+      },
+      "by_modality": {
+        "Antibody": {
+          "counts": {
+            "total_pred": 1006,
+            "total_gold": 1006,
+            "total_tp": 1006,
+            "total_fp": 0,
+            "total_fn": 0
+          },
+          "precision": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "macro_patent_f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          }
+        },
+        "Peptide": {
+          "counts": {
+            "total_pred": 1064,
+            "total_gold": 1064,
+            "total_tp": 1064,
+            "total_fp": 0,
+            "total_fn": 0
+          },
+          "precision": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "macro_patent_f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          }
+        },
+        "Small Molecule": {
+          "counts": {
+            "total_pred": 1566,
+            "total_gold": 1566,
+            "total_tp": 1566,
+            "total_fp": 0,
+            "total_fn": 0
+          },
+          "precision": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "macro_patent_f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.0,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.0
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          }
+        }
+      },
+      "by_jurisdiction": {
+        "US": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_patent_f1": 1.0,
+          "exact_num_unit_parity_precision": 1.0,
+          "exact_num_unit_parity_recall": 1.0,
+          "exact_num_unit_parity_f1": 1.0,
+          "chem_seq_validity": 1.0,
+          "defect_escape_rate": 0.0,
+          "syntax_valid_phys_defect_rate": 0.0,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 1685,
+          "total_gold": 1685,
+          "total_tp": 1685,
+          "total_fp": 0,
+          "total_fn": 0
+        },
+        "EP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_patent_f1": 1.0,
+          "exact_num_unit_parity_precision": 1.0,
+          "exact_num_unit_parity_recall": 1.0,
+          "exact_num_unit_parity_f1": 1.0,
+          "chem_seq_validity": 1.0,
+          "defect_escape_rate": 0.0,
+          "syntax_valid_phys_defect_rate": 0.0,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 1176,
+          "total_gold": 1176,
+          "total_tp": 1176,
+          "total_fp": 0,
+          "total_fn": 0
+        },
+        "CN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_patent_f1": 1.0,
+          "exact_num_unit_parity_precision": 1.0,
+          "exact_num_unit_parity_recall": 1.0,
+          "exact_num_unit_parity_f1": 1.0,
+          "chem_seq_validity": 1.0,
+          "defect_escape_rate": 0.0,
+          "syntax_valid_phys_defect_rate": 0.0,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 421,
+          "total_gold": 421,
+          "total_tp": 421,
+          "total_fp": 0,
+          "total_fn": 0
+        },
+        "WO": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_patent_f1": 1.0,
+          "exact_num_unit_parity_precision": 1.0,
+          "exact_num_unit_parity_recall": 1.0,
+          "exact_num_unit_parity_f1": 1.0,
+          "chem_seq_validity": 1.0,
+          "defect_escape_rate": 0.0,
+          "syntax_valid_phys_defect_rate": 0.0,
+          "dropped_patent_rejection_accuracy": 1.0,
+          "total_pred": 354,
+          "total_gold": 354,
+          "total_tp": 354,
+          "total_fp": 0,
+          "total_fn": 0
+        }
+      },
+      "top_defect_tags": {}
+    }
+  },
+  "gate_ablations": {
+    "full_omnibio_reference_gold_rows": 3636,
+    "ablations": [
+      {
+        "gate_id": "wo_lcms_mass_balance",
+        "title": "w/o LC-MS [M+H]+ Exact-Mass Balance Gate",
+        "gold60_affected_patents": 2,
+        "gold60_leaked_rows": 280,
+        "gold60_metrics": {
+          "counts": {
+            "total_pred": 3916,
+            "total_gold": 3636,
+            "total_tp": 3636,
+            "total_fp": 280,
+            "total_fn": 0
+          },
+          "precision": {
+            "point": 0.928498,
+            "ci95_lo": 0.823226,
+            "ci95_hi": 1.0
+          },
+          "recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 0.962924,
+            "ci95_lo": 0.903043,
+            "ci95_hi": 1.0
+          },
+          "macro_patent_f1": {
+            "point": 0.966667,
+            "ci95_lo": 0.916667,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.928498,
+            "ci95_lo": 0.823226,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.962924,
+            "ci95_lo": 0.903043,
+            "ci95_hi": 1.0
+          },
+          "chem_seq_validity": {
+            "point": 0.998979,
+            "ci95_lo": 0.996592,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.071502,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.176774
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.071502,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.176774
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.833333,
+            "ci95_lo": 0.583333,
+            "ci95_hi": 1.0
+          }
+        },
+        "corpus_wide_verified_impact": {
+          "gold60_patents": [
+            "US20260184687A1 (161 SM rows: 8/23 LC-MS mismatches + carbamic acid)",
+            "US12427212B2 (119 Pep rows: stripped Biotin-PEG4 mass mismatch)"
+          ],
+          "v3_v4_corpus_note": "V3 SM (US12398154B2, US12686692B2, US11548899B2, US12286430B2) + V4 SM (US20260184687A1 161 rows) + V4 Pep (US12427212B2 119 rows, US11472842B2 2 rows)",
+          "v4_total_blocked_rows": 282
+        }
+      },
+      {
+        "gate_id": "wo_smarts_isonitrile_intermediate",
+        "title": "w/o SMARTS Isonitrile & Synthetic-Intermediate Quarantine",
+        "gold60_affected_patents": 4,
+        "gold60_leaked_rows": 799,
+        "gold60_metrics": {
+          "counts": {
+            "total_pred": 4435,
+            "total_gold": 3636,
+            "total_tp": 3636,
+            "total_fp": 799,
+            "total_fn": 0
+          },
+          "precision": {
+            "point": 0.819842,
+            "ci95_lo": 0.60814,
+            "ci95_hi": 0.997697
+          },
+          "recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 0.901004,
+            "ci95_lo": 0.756327,
+            "ci95_hi": 0.998847
+          },
+          "macro_patent_f1": {
+            "point": 0.962828,
+            "ci95_lo": 0.913333,
+            "ci95_hi": 0.99899
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.819842,
+            "ci95_lo": 0.60814,
+            "ci95_hi": 0.997697
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.901004,
+            "ci95_lo": 0.756327,
+            "ci95_hi": 0.998847
+          },
+          "chem_seq_validity": {
+            "point": 0.917475,
+            "ci95_lo": 0.811457,
+            "ci95_hi": 0.997697
+          },
+          "defect_escape_rate": {
+            "point": 0.180158,
+            "ci95_lo": 0.002303,
+            "ci95_hi": 0.39186
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.180158,
+            "ci95_lo": 0.002303,
+            "ci95_hi": 0.39186
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.833333,
+            "ci95_lo": 0.6,
+            "ci95_hi": 1.0
+          }
+        },
+        "corpus_wide_verified_impact": {
+          "v4_sm_raw252_isonitrile_rows": 388,
+          "v4_sm_raw252_isonitrile_patents": 23,
+          "v4_sm_raw252_smarts_intermediate_rows": 311,
+          "v4_sm_raw252_smarts_intermediate_patents": 18,
+          "v4_sm_raw252_union_blocked_rows": 699,
+          "v4_r2_submitted_isonitrile_audit": "173 unique [C-]#[N+] SMILES (352 rows across 13 US patents) + 312 N-TFA/Boc/imine rows in US20260001846A1"
+        }
+      },
+      {
+        "gate_id": "wo_non_affinity_and_unit_guard",
+        "title": "w/o Non-Affinity Kinetic/RU/nm Regex & Unit-Scaling Guard",
+        "gold60_affected_patents": 5,
+        "gold60_leaked_rows": 93,
+        "gold60_metrics": {
+          "counts": {
+            "total_pred": 3705,
+            "total_gold": 3636,
+            "total_tp": 3613,
+            "total_fp": 92,
+            "total_fn": 23
+          },
+          "precision": {
+            "point": 0.975169,
+            "ci95_lo": 0.940967,
+            "ci95_hi": 0.99788
+          },
+          "recall": {
+            "point": 0.993674,
+            "ci95_lo": 0.981963,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 0.984335,
+            "ci95_lo": 0.964228,
+            "ci95_hi": 0.99862
+          },
+          "macro_patent_f1": {
+            "point": 0.949692,
+            "ci95_lo": 0.891773,
+            "ci95_hi": 0.996925
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.975169,
+            "ci95_lo": 0.940967,
+            "ci95_hi": 0.99788
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 0.993674,
+            "ci95_lo": 0.981963,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.984335,
+            "ci95_lo": 0.964228,
+            "ci95_hi": 0.99862
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.024831,
+            "ci95_lo": 0.00212,
+            "ci95_hi": 0.059033
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.024831,
+            "ci95_lo": 0.00212,
+            "ci95_hi": 0.059033
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.916667,
+            "ci95_lo": 0.75,
+            "ci95_hi": 1.0
+          }
+        },
+        "corpus_wide_verified_impact": {
+          "v3_ab_stage1_forbidden_groups": 49,
+          "v3_ab_stage1_forbidden_rows": 318,
+          "v4_pep_stage1_forbidden_rows": 18,
+          "v4_sm_unit_scaling_bugs_rows": 24,
+          "v3_v4_examples": "Biacore RU (127), Octet Loading nm (70), k_d s^-1 (8), KD Error/Std (47), % Blocking/MCF/IC25 (67), V4 %BE/StDev (18), US12679839B2 pIC50-as-nM (6), US12692261B2 1000x mol/l (18)"
+        }
+      },
+      {
+        "gate_id": "wo_macrocycle_ring_and_pep_integrity",
+        "title": "w/o Macrocycle Ring-Closure / 2-SH Thiol & Peptide Integrity Gate",
+        "gold60_affected_patents": 5,
+        "gold60_leaked_rows": 322,
+        "gold60_metrics": {
+          "counts": {
+            "total_pred": 3881,
+            "total_gold": 3636,
+            "total_tp": 3559,
+            "total_fp": 322,
+            "total_fn": 77
+          },
+          "precision": {
+            "point": 0.917032,
+            "ci95_lo": 0.796306,
+            "ci95_hi": 0.998161
+          },
+          "recall": {
+            "point": 0.978823,
+            "ci95_lo": 0.926889,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 0.94692,
+            "ci95_lo": 0.862518,
+            "ci95_hi": 0.998606
+          },
+          "macro_patent_f1": {
+            "point": 0.916667,
+            "ci95_lo": 0.85,
+            "ci95_hi": 0.983333
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.936872,
+            "ci95_lo": 0.829842,
+            "ci95_hi": 0.99971
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.967407,
+            "ci95_lo": 0.907009,
+            "ci95_hi": 0.999855
+          },
+          "chem_seq_validity": {
+            "point": 0.927854,
+            "ci95_lo": 0.815822,
+            "ci95_hi": 0.998161
+          },
+          "defect_escape_rate": {
+            "point": 0.082968,
+            "ci95_lo": 0.001839,
+            "ci95_hi": 0.203694
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.082968,
+            "ci95_lo": 0.001839,
+            "ci95_hi": 0.203694
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.75,
+            "ci95_lo": 0.5,
+            "ci95_hi": 1.0
+          }
+        },
+        "corpus_wide_verified_impact": {
+          "v4_pep_stage1_2sh_thiol_rows": 471,
+          "v4_pep_stage1_2sh_thiol_patents": 16,
+          "v4_pep_stage1_doubled_seq_rows": 19,
+          "v4_pep_stage1_inn_drug_rows": 1,
+          "v3_pep_novartis_macrocycles_compiled": 45
+        }
+      },
+      {
+        "gate_id": "wo_ig_domain_and_vhvl_join",
+        "title": "w/o Ig Domain Classifier & Cross-Table VH/VL Join Gate",
+        "gold60_affected_patents": 18,
+        "gold60_leaked_rows": 994,
+        "gold60_metrics": {
+          "counts": {
+            "total_pred": 3711,
+            "total_gold": 3636,
+            "total_tp": 2717,
+            "total_fp": 994,
+            "total_fn": 919
+          },
+          "precision": {
+            "point": 0.732148,
+            "ci95_lo": 0.612894,
+            "ci95_hi": 0.829239
+          },
+          "recall": {
+            "point": 0.74725,
+            "ci95_lo": 0.627597,
+            "ci95_hi": 0.846861
+          },
+          "f1": {
+            "point": 0.739622,
+            "ci95_lo": 0.622467,
+            "ci95_hi": 0.837596
+          },
+          "macro_patent_f1": {
+            "point": 0.7,
+            "ci95_lo": 0.666667,
+            "ci95_hi": 0.75
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.97979,
+            "ci95_lo": 0.946612,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.989792,
+            "ci95_lo": 0.972574,
+            "ci95_hi": 1.0
+          },
+          "chem_seq_validity": {
+            "point": 0.752358,
+            "ci95_lo": 0.635053,
+            "ci95_hi": 0.851451
+          },
+          "defect_escape_rate": {
+            "point": 0.267852,
+            "ci95_lo": 0.170761,
+            "ci95_hi": 0.387106
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.267852,
+            "ci95_lo": 0.170761,
+            "ci95_hi": 0.387106
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 0.833333,
+            "ci95_lo": 0.615385,
+            "ci95_hi": 1.0
+          }
+        },
+        "corpus_wide_verified_impact": {
+          "gold60_two_chain_ab_rows_dependent_on_vhvl_join": 919,
+          "gold60_total_ab_gold_rows": 1006,
+          "gold60_vhvl_join_dependency_pct": 91.35,
+          "gold60_stage1_ig_classifier_leaked_rows": 75,
+          "v4_ab_stage1_dropped_patents": 20,
+          "v4_ab_stage1_dropped_rows": 388
+        }
+      },
+      {
+        "gate_id": "wo_cross_family_patent_dedup",
+        "title": "w/o Cross-Family Patent Deduplication (SCFAM + Continuation Guard)",
+        "gold60_affected_patents": 3,
+        "gold60_leaked_rows": 32,
+        "gold60_metrics": {
+          "counts": {
+            "total_pred": 3668,
+            "total_gold": 3636,
+            "total_tp": 3636,
+            "total_fp": 32,
+            "total_fn": 0
+          },
+          "precision": {
+            "point": 0.991276,
+            "ci95_lo": 0.976393,
+            "ci95_hi": 1.0
+          },
+          "recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "f1": {
+            "point": 0.995619,
+            "ci95_lo": 0.988055,
+            "ci95_hi": 1.0
+          },
+          "macro_patent_f1": {
+            "point": 0.983333,
+            "ci95_lo": 0.961111,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_precision": {
+            "point": 0.991276,
+            "ci95_lo": 0.976393,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_recall": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "exact_num_unit_parity_f1": {
+            "point": 0.995619,
+            "ci95_lo": 0.988055,
+            "ci95_hi": 1.0
+          },
+          "chem_seq_validity": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          },
+          "defect_escape_rate": {
+            "point": 0.008724,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.023607
+          },
+          "syntax_valid_phys_defect_rate": {
+            "point": 0.008724,
+            "ci95_lo": 0.0,
+            "ci95_hi": 0.023607
+          },
+          "dropped_patent_rejection_accuracy": {
+            "point": 1.0,
+            "ci95_lo": 1.0,
+            "ci95_hi": 1.0
+          }
+        },
+        "corpus_wide_verified_impact": {
+          "v4_r2_staged_rows": 32201,
+          "v4_r2_live_rows_post_cross_family_dedup": 32155,
+          "v4_r2_cross_family_duplicates_removed": 46,
+          "v4_r2_staged_patents": 800,
+          "v4_r2_live_patents": 791,
+          "v4_r2_per_dataset_cross_family_removed": {
+            "GP_R2_ANTIBODY_PATENTS": 1,
+            "GP_R2_PEPTIDE_PATENTS": 24,
+            "GP_R2_SM_US_EP_PATENTS": 9,
+            "GP_R2_SM_WO_CJK_PATENTS": 12
+          },
+          "v4_ab_continuation_overlap_purged": "US11124577B2 (V3 continuation)",
+          "v4_pep_stage1_us9511134b2_duplicate_halved": 1378
+        }
+      }
+    ]
+  },
+  "defect_taxonomy_v1_to_v4": [
+    {
+      "family_id": "F1",
+      "name": "Sequence & Biological Entity Corruption",
+      "versions_observed": [
+        "V1->V2",
+        "V3",
+        "V4"
+      ],
+      "verified_rows_remediated_or_purged": 878791,
+      "breakdown": {
+        "V1_to_V2_phillips_cr9114_y104s_to_y106s": 98304,
+        "V1_to_V2_phillips_ch65_n25d_to_n26d": 98304,
+        "V1_to_V2_tsuboyama_folding_misclassified_as_binding": 676759,
+        "V1_to_V2_supp_synthesis_qc_and_hash_placeholders": 2254,
+        "V2_P3_corrupt_jglaser_duplicate_collisions": 2849,
+        "V3_pep_ca_cap_affilin_fc_masking_leaks": 28,
+        "V4_pep_inn_rimegepant_and_xx_doubling": 20,
+        "V4_ab_dropped_vl_vhh_and_linkerless_scfv": 9,
+        "V1_to_V2_misc_placeholder_rows_repaired": 264
+      },
+      "gate_eliminating_defect": "Ig domain classifier (seq1>=95, seq2>=85, VH!=VL) + Folding_Stability scope isolator + AA20/INN/X+X doubling guards",
+      "post_qa_live_escapes": 0
+    },
+    {
+      "family_id": "F2",
+      "name": "Chemical Structure, Macrocycle & Synthesis-Step Mismapping",
+      "versions_observed": [
+        "V3",
+        "V4"
+      ],
+      "verified_rows_remediated_or_purged": 1574,
+      "breakdown": {
+        "V3_sm_markush_spiro_indane_and_intermediate_namespace": 145,
+        "V3_pep_novartis_macrocycle_bridges_compiled": 45,
+        "V4_sm_isonitrile_surechembl_inversion_rows_13_pats": 352,
+        "V4_sm_ntfa_boc_imine_dibenzyl_intermediates_and_lcms_mismatches": 634,
+        "V4_pep_uncyclized_2sh_free_thiol_and_stripped_biotin_peg4": 398
+      },
+      "gate_eliminating_defect": "DOM heading anchoring + LC-MS [M+H]+ exact-mass balance (10 adducts + 37Cl/81Br) + SMARTS intermediate & [C-]#[N+] isonitrile quarantine + macrocycle ring>=9 & 0-2SH check",
+      "post_qa_live_escapes": 0
+    },
+    {
+      "family_id": "F3",
+      "name": "Non-Affinity Column, Table-Colspan & Kinetic-Metric Leakage",
+      "versions_observed": [
+        "V3",
+        "V4"
+      ],
+      "verified_rows_remediated_or_purged": 421,
+      "breakdown": {
+        "V3_ab_biacore_bound_ru": 127,
+        "V3_ab_octet_antibody_loading_nm": 70,
+        "V3_ab_kinetic_offrate_kd_s_inv": 8,
+        "V3_ab_kd_error_std_rel_ic50_multiple": 47,
+        "V3_ab_pct_blocking_mcf_velocity_ic25": 67,
+        "V4_pep_pct_be_stdev_colspan_shift": 18,
+        "V4_ab_her2_tfr_colspan_and_redundant_spr_cols": 84
+      },
+      "gate_eliminating_defect": "2D colspan/rowspan HTML grid expander + FORBIDDEN_ASSAY_COL_RE guard",
+      "post_qa_live_escapes": 0
+    },
+    {
+      "family_id": "F4",
+      "name": "Unit-Scaling, Inequality-Sign & Symbolic-Binning Defects",
+      "versions_observed": [
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "verified_rows_remediated_or_purged": 158,
+      "breakdown": {
+        "V2_kothiwal_flab_spr_molar_vs_nm": 45,
+        "V3_ab_us11970543b2_400uM_atp_1000x_shift": 71,
+        "V3_ab_us12630625b2_pic50_inequality_inversion": 11,
+        "V3_sm_us12325701b2_decade_bin_midpoints_and_uspto_typo": 7,
+        "V4_sm_us12679839b2_raw_pic50_as_nm": 6,
+        "V4_sm_us12692261b2_1000x_mol_per_l_shift": 18
+      },
+      "gate_eliminating_defect": "Substrate-conc-aware unit parser + V2 3-state binding_label (;rel=> right-censoring) + bin-midpoint & constant-column trap detector + thermodynamic parity check",
+      "post_qa_live_escapes": 0
+    },
+    {
+      "family_id": "F5",
+      "name": "Target, Species, Ortholog, Allele & Clinical-Mutant Mismapping",
+      "versions_observed": [
+        "V1->V2",
+        "V3",
+        "V4"
+      ],
+      "verified_rows_remediated_or_purged": 69137,
+      "breakdown": {
+        "V1_to_V2_ca9_to_cdk2_and_lgals3_to_cona": 68522,
+        "V3_ab_nonhuman_orthologs_and_bispecific_arms": 16,
+        "V3_pep_7_hla_drb1_alleles_resolved_via_imgt": 7,
+        "V4_ab_5_patents_target_species_mismaps_incl_tl1a_pdgf_il6r": 252,
+        "V4_pep_9_receptor_species_mismaps_incl_klk5_glp2r": 46,
+        "V4_sm_7_patents_target_mutant_heteromer_mismaps_incl_fxia_mertk_kras": 294
+      },
+      "gate_eliminating_defect": "Canonical target bank + IPD-IMGT/HLA heterodimer resolver + WT residue-verified clinical mutant check + live HTML target spot-check",
+      "post_qa_live_escapes": 0
+    },
+    {
+      "family_id": "F6",
+      "name": "Provenance Opacity, Aggregator Disguises & Curator Leaks",
+      "versions_observed": [
+        "V2->V2-P3",
+        "V4"
+      ],
+      "verified_rows_remediated_or_purged": 222238,
+      "breakdown": {
+        "V2_to_V2P3_unresolved_secondary_rescued_to_primary": 194701,
+        "V2P3_numeric_pubchem_depositor_ids_purged": 15873,
+        "V2P3_bindingdb_depositor_and_csar_d3r_resolved": 3068,
+        "V2P3_chembl3638030_cav12_split_to_primary_pmids": 91,
+        "V2P3_embl_ebi_and_anne_hersey_curator_leaks_purged": 4303,
+        "V2P3_author_affiliation_unlisted_enriched": 4250,
+        "V2P3_false_positive_biolipox_restored": 44
+      },
+      "gate_eliminating_defect": "ResolveLineage multi-stage cascade + FORBIDDEN_GPAT_ORIGIN_RE & BAD_ORIGIN_RE anti-aggregator sanitizer",
+      "post_qa_live_escapes": 0
+    },
+    {
+      "family_id": "F7",
+      "name": "Cross-Family, Continuation & Cross-Jurisdiction Patent Duplication",
+      "versions_observed": [
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "verified_rows_remediated_or_purged": 1004916,
+      "breakdown": {
+        "V2_exact_candidate_dedup": 1003492,
+        "V4_pep_stage1_duplicate_rows_us9511134b2": 1378,
+        "V4_r2_cross_family_patent_dedup_us_ep_cn_wo": 46
+      },
+      "gate_eliminating_defect": "StreamingDeduplicator (16B BLAKE2b) + CrossFamilyPatentDeduplicator (SCFAM: + (binder, target, metric, sig4_val)) + US/EP > WO/CJK priority",
+      "post_qa_live_escapes": 0
+    }
+  ],
+  "swarm_stage1_to_stage2_telemetry": {
+    "v3_round1_swarm": {
+      "n_miners": 3,
+      "miners_failed_first_submission": 3,
+      "first_pass_rejection_rate": 1.0,
+      "rounds_to_zero_error_convergence": 2,
+      "live_spot_checked_patents": 60,
+      "miners": [
+        {
+          "miner": "ab-patent-miner",
+          "modality": "Antibody",
+          "stage1_rows": 3536,
+          "stage1_patents": 155,
+          "stage1_verdict": "REJECTED",
+          "stage2_verified_rows": 3188,
+          "stage2_verified_patents": 147,
+          "live_promoted_rows": 3188,
+          "stage2_verdict": "PASS",
+          "stage2_errors": 0
+        },
+        {
+          "miner": "pep-patent-miner",
+          "modality": "Peptide",
+          "stage1_rows": 3243,
+          "stage1_patents": 32,
+          "stage1_verdict": "REJECTED",
+          "stage2_verified_rows": 3333,
+          "stage2_verified_patents": 29,
+          "live_promoted_rows": 3333,
+          "stage2_verdict": "PASS",
+          "stage2_errors": 0
+        },
+        {
+          "miner": "sm-patent-miner",
+          "modality": "Small Molecule",
+          "stage1_rows": 9240,
+          "stage1_patents": 80,
+          "stage1_verdict": "REJECTED",
+          "stage2_verified_rows": 9240,
+          "stage2_verified_patents": 80,
+          "live_promoted_rows": 9240,
+          "stage2_verdict": "PASS",
+          "stage2_errors": 0
+        }
+      ],
+      "total_live_promoted_rows": 15761,
+      "total_live_promoted_patents": 256
+    },
+    "v4_round2_swarm": {
+      "n_miners": 4,
+      "miners_failed_first_submission": 3,
+      "first_pass_rejection_rate": 0.75,
+      "rounds_to_zero_error_convergence": 2,
+      "live_spot_checked_patents": 143,
+      "stage1_submitted_rows_total": 34338,
+      "stage1_submitted_patents_total": 851,
+      "stage1_to_stage2_rows_pruned_or_rebuilt": 2137,
+      "stage1_to_stage2_patents_pruned": 51,
+      "stage2_verified_rows_total": 32201,
+      "stage2_verified_patents_total": 800,
+      "cross_family_dedup_removed_rows": 46,
+      "live_promoted_rows_total": 32155,
+      "live_promoted_patents_total": 791,
+      "live_jurisdiction_patents": {
+        "US": 477,
+        "CN": 199,
+        "EP": 60,
+        "WO": 55
+      },
+      "live_jurisdiction_rows": {
+        "US": 26129,
+        "EP": 3447,
+        "CN": 1832,
+        "WO": 747
+      },
+      "miners": [
+        {
+          "miner": "ab-miner-r2",
+          "modality": "Antibody",
+          "stage1_rows": 6118,
+          "stage1_patents": 312,
+          "stage1_verdict": "REJECTED",
+          "stage2_verified_rows": 5730,
+          "stage2_verified_patents": 292,
+          "live_promoted_rows": 5729,
+          "stage2_verdict": "PASS",
+          "stage2_errors": 0
+        },
+        {
+          "miner": "pep-miner-r2",
+          "modality": "Peptide",
+          "stage1_rows": 10710,
+          "stage1_patents": 168,
+          "stage1_verdict": "REJECTED",
+          "stage2_verified_rows": 10241,
+          "stage2_verified_patents": 143,
+          "live_promoted_rows": 10217,
+          "stage2_verdict": "PASS",
+          "stage2_errors": 0
+        },
+        {
+          "miner": "sm-miner-r2-us-ep",
+          "modality": "Small Molecule (US/EP)",
+          "stage1_rows": 15112,
+          "stage1_patents": 135,
+          "stage1_raw_prefilter_rows": 28513,
+          "stage1_verdict": "REJECTED",
+          "stage2_verified_rows": 13832,
+          "stage2_verified_patents": 129,
+          "live_promoted_rows": 13823,
+          "stage2_verdict": "PASS",
+          "stage2_errors": 0
+        },
+        {
+          "miner": "sm-miner-r2-wo-cjk",
+          "modality": "Small Molecule (WO/CJK)",
+          "stage1_rows": 2398,
+          "stage1_patents": 236,
+          "stage1_verdict": "PASSED_FIRST_TRY",
+          "stage2_verified_rows": 2398,
+          "stage2_verified_patents": 236,
+          "live_promoted_rows": 2386,
+          "stage2_verdict": "PASS",
+          "stage2_errors": 0
+        }
+      ]
+    },
+    "combined_v3_v4_first_pass_rejection_rate": 0.8571,
+    "combined_v3_v4_live_spot_checks": 203,
+    "post_promotion_live_errors": 0
+  }
+}

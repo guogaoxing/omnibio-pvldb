@@ -1,0 +1,27 @@
+% Auto-generated from results/exp3_provenance_and_blinding_audit.json & results/exp2_patent_extraction_ablation.json
+\begin{table*}[t]
+\centering
+\caption{Longitudinal \textsc{OmniBio} corpus evolution (V1--V4; 0 frozen-code drift across V2-P3$\rightarrow$V3$\rightarrow$V4) and the 7-family defect taxonomy intercepted across V1--V4 ($>$2.17M rows fixed; 0 post-QA live escapes across 7 families).}
+\label{tab:corpus_defects}
+\scriptsize
+\setlength{\tabcolsep}{3.9pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Snapshot} & \textbf{Unified Rows} & \textbf{DS} & \textbf{Patents} & \textbf{Primary (\%)} & \textbf{OA (\%)} & \textbf{\texttt{TGT\_}} & \textbf{\texttt{SRC\_}} & \textbf{\texttt{ORG\_}} & \textbf{Drift} \\
+\midrule
+V1 (Baseline, 19 cols) & 9,794,271 & 57 & -- & -- & -- & -- & -- & -- & -- \\
+V2-Init (Bulk+Repair, 39 cols) & 14,092,349 & 107 & -- & 98.57\% & -- & -- & -- & -- & -- \\
+V2-P3 (8-Stage Rescue) & 14,089,500 & 107 & 15,310 & 99.955\% & 87.82\% & 51,950 & 80,313 & 44,802 & 0 \\
+V3 (Patents Round 1) & 14,105,261 & 110 & 15,566 & 99.955\% & 87.84\% & 52,064 & 80,561 & 44,941 & 0 \\
+\textbf{V4 Live (Global R2, 39/44 cols)} & \textbf{14,137,416} & \textbf{114} & \textbf{16,357} & \textbf{99.9551\%} & \textbf{87.86\%} & \textbf{52,188} & \textbf{81,321} & \textbf{45,245} & \textbf{0} \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{7-Family V1--V4 Defect Taxonomy (2,177,235 Rows Remediated/Purged, 0 Live Escapes) \& Read-Only Swarm QA Telemetry}} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{F1 Seq/Entity} (Ig/INN/folding gates): \textbf{878,791}} & \multicolumn{6}{l@{}}{\textbf{F5 Target/Species} (Target bank/IMGT/WT): \textbf{69,137}} \\
+\multicolumn{4}{@{}l}{\textbf{F2 Chem/Macro.} (LC-MS/SMARTS/2-SH): \textbf{1,574}} & \multicolumn{6}{l@{}}{\textbf{F6 Provenance} (8-stage DAG/anti-agg.): \textbf{222,238}} \\
+\multicolumn{4}{@{}l}{\textbf{F3 Non-Aff./Grid} (2D grid/RU/nm/$k_d$): \textbf{421}} & \multicolumn{6}{l@{}}{\textbf{F7 Cross-Fam Dedup} (128b/\texttt{SCFAM:}): \textbf{1,004,916}} \\
+\multicolumn{4}{@{}l}{\textbf{F4 Unit/Sign/Bin} (pIC50 inv./bin-trap): \textbf{158}} & \multicolumn{6}{l@{}}{\textbf{Swarm QA (V3+V4):} 1st-pass reject \textbf{6/7 (85.7\%)}; 203 live audits $\rightarrow$ \textbf{0} live errors} \\
+\bottomrule
+\end{tabular}
+\end{table*}
