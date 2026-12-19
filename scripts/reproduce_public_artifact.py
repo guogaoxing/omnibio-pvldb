@@ -69,20 +69,51 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
+def _download_file(url: str, dst: Path) -> None:
+    """Download URL atomically using curl (trying IPv4 first to avoid broken IPv6 routes) or chunked urllib."""
+    tmp = dst.with_suffix(dst.suffix + ".part")
+    if tmp.exists():
+        tmp.unlink()
+    curl_bin = shutil.which("curl")
+    if curl_bin:
+        for extra in (["-4"], []):
+            if tmp.exists():
+                tmp.unlink()
+            res = subprocess.run(
+                [curl_bin, "-fL", *extra, "--retry", "2", "--connect-timeout", "15", "--max-time", "300", "-sS", "-o", str(tmp), url],
+                capture_output=True,
+                text=True,
+            )
+            if res.returncode == 0 and tmp.exists() and tmp.stat().st_size > 0:
+                tmp.replace(dst)
+                return
+    req = urllib.request.Request(url, headers={"User-Agent": "OmniBio-PVLDB-Reproducer/4.0"})
+    with urllib.request.urlopen(req, timeout=90) as resp, open(tmp, "wb") as out:
+        shutil.copyfileobj(resp, out, length=1 << 20)
+    tmp.replace(dst)
+
+
 def ensure_sample_files(sample_dir: Path) -> dict[str, Path]:
+    from concurrent.futures import ThreadPoolExecutor
+
     manifest_p = PAPER_DIR / "metadata" / "public_oa_sample_manifest.json"
     manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
     sample_dir.mkdir(parents=True, exist_ok=True)
-    paths: dict[str, Path] = {}
-    for key, finfo in manifest["files"].items():
+
+    def _fetch_one(item: tuple[str, dict]) -> tuple[str, Path]:
+        key, finfo = item
         dst = sample_dir / finfo["name"]
         if not dst.exists() or sha256_file(dst) != finfo["sha256"]:
             url = finfo["contentUrl"]
-            print(f"  [Download] {url} -> {dst.name} ({finfo['contentSizeBytes'] / 1e6:.2f} MB)...", flush=True)
-            urllib.request.urlretrieve(url, str(dst))
+            print(f"  [Download] {dst.name} ({finfo['contentSizeBytes'] / 1e6:.2f} MB) from Release v4.0...", flush=True)
+            _download_file(url, dst)
         got_sha = sha256_file(dst)
         assert got_sha == finfo["sha256"], f"SHA-256 mismatch for {dst.name}: {got_sha} != {finfo['sha256']}"
-        paths[key] = dst
+        print(f"  [OK] {dst.name} verified (SHA-256 {got_sha[:12]}...)", flush=True)
+        return key, dst
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        paths = dict(ex.map(_fetch_one, manifest["files"].items()))
     print("  [PASS] All 4 OA sample Parquets verified (exact SHA-256 match).", flush=True)
     return paths
 
